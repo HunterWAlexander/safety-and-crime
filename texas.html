@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Texas safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas covers too much ground for one answer to fit. Safety varies dramatically between a ZIP code in suburban Sugar Land and one in downtown Houston, or between rural West Texas and central Dallas. Look up your specific ZIP code for a real read, and pair it with hazard data — flood, wildfire, hurricane exposure — for the full picture."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What part of Texas has the lowest crime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, suburban and exurban areas outside the major metro cores — places like Highland Park near Dallas, West Lake Hills near Austin, and Alamo Heights near San Antonio — tend to show stronger safety scores than the urban core. That pattern correlates with income and density more than anything unique to Texas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Texas flood a lot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Coastal and Gulf-adjacent metros, especially Houston, see significant flood risk from both tropical storms and heavy regional rainfall. Central Texas, sometimes called Flash Flood Alley, is also prone to fast-moving flash floods because of the terrain around Austin and the Hill Country. Check the flood tool for FEMA flood zone data on any specific ZIP code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to worry about tornadoes in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "North and Central Texas sit at the southern edge of Tornado Alley, with severe storm season typically running March through June. Coastal and South Texas see fewer tornadoes but more hurricane exposure instead. Check the weather tool for current watches and warnings on a specific ZIP code."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -181,10 +239,72 @@
           <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Texas</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~31 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Austin</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Houston</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">None</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov (Gulf Coast)</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Mar – Jun (North TX)</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in Texas</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Texas is the second-largest state by both area and population, encompassing wildly different regional economies and safety landscapes. The state's major metros — Houston, Dallas, San Antonio, and Austin — each have distinct crime patterns shaped by rapid suburban growth, while smaller cities and rural areas tend to show different trends entirely. Texas's lack of statewide zoning regulation has led to some of the most sprawling metro areas in the country, which often correlates with wide safety score variation even between neighboring ZIP codes.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Because Texas cities have grown so quickly over the past two decades, many of the newest suburban ZIP codes on the edges of Houston, Dallas, and Austin tend to show stronger safety profiles than older urban cores. When researching a move within Texas, it's worth comparing several nearby ZIP codes rather than relying on city-wide reputation alone.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Crime is only part of the equation in a state this size — the bigger differentiator between Texas regions is often which natural hazard you're signing up for, not just a safety score. Gulf Coast metros carry hurricane and flood exposure most of the country doesn't deal with, North Texas sits at the edge of Tornado Alley, and the Hill Country around Austin is prone to fast-moving flash floods because of its terrain. Those risks show up in homeowners insurance costs too — Texas premiums are among the highest in the country, driven largely by hail and hurricane claims along the coast.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Texas has no state income tax, which is a real factor in relocation math, but property tax rates run well above the national average to make up for it. If you're comparing Texas against a move from a state with income tax, the actual cost of living can look different than the "no income tax" headline suggests — our income calculator below breaks down what you'd actually need to earn to live comfortably in a given ZIP code.</p>
+
+      <h2 class="section-h2">Texas by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Gulf Coast (Houston, Galveston, Corpus Christi)</h4>
+          <p>Hurricane and tropical storm season runs June through November. Houston in particular has flooded seriously multiple times in the last decade from both storms and heavy regional rainfall — flood zone matters as much as ZIP code here.</p>
+        </div>
+        <div class="region-card">
+          <h4>North Texas (Dallas–Fort Worth)</h4>
+          <p>Sits at the southern edge of Tornado Alley. Severe thunderstorm and tornado season typically runs March through June, with hail being the more frequent (and expensive) event most years.</p>
+        </div>
+        <div class="region-card">
+          <h4>Hill Country (Austin, San Antonio)</h4>
+          <p>Known locally as Flash Flood Alley — the terrain funnels heavy rain into fast-rising creeks and low-water crossings. Fewer hurricanes than the coast, but flash flooding is a real and recurring risk.</p>
+        </div>
+        <div class="region-card">
+          <h4>West Texas</h4>
+          <p>Arid and sparsely populated, with wildfire risk climbing in dry years. Far less hurricane or tornado exposure than the rest of the state, but drought conditions are a persistent backdrop.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for Texas Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture. These jump straight into hazard data for major Texas metros — swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=77002" class="tool-link">🌦️ Houston Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=77002" class="tool-link">🌊 Houston Flood Risk</a>
+        <a href="/weather.html?zip=75201" class="tool-link">🌪️ DFW Weather &amp; Storm Alerts</a>
+        <a href="/flood.html?zip=78701" class="tool-link">💧 Austin Flash Flood Risk</a>
+        <a href="/wildfire.html" class="tool-link">🔥 Statewide Wildfire Map</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/safest-neighborhoods-texas.html" class="tool-link">📖 Full Texas Neighborhood Guide</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Texas</h2>
+      <details class="faq-item">
+        <summary>Is Texas safe to live in?</summary>
+        <p>Texas covers too much ground for a single answer. Safety varies dramatically between a ZIP code in suburban Sugar Land and one in downtown Houston, or between rural West Texas and central Dallas. Look up your specific ZIP code above for a real read, and pair it with hazard data — flood, wildfire, hurricane exposure — for the full picture.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What part of Texas has the lowest crime?</summary>
+        <p>Based on the ZIP-level data in this tool, suburban and exurban areas outside the major metro cores — places like Highland Park near Dallas, West Lake Hills near Austin, and Alamo Heights near San Antonio — tend to show stronger safety scores than the urban core. That pattern tracks with income and density more than anything unique to Texas itself.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Texas flood a lot?</summary>
+        <p>Coastal and Gulf-adjacent metros, especially Houston, see significant flood risk from both tropical storms and heavy regional rainfall. Central Texas — Flash Flood Alley, around Austin and the Hill Country — is also prone to fast-moving flash floods because of the terrain. Check the flood tool for FEMA flood zone data on any specific ZIP code.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need to worry about tornadoes in Texas?</summary>
+        <p>North and Central Texas sit at the southern edge of Tornado Alley, with severe storm season typically running March through June. Coastal and South Texas see fewer tornadoes but more hurricane exposure instead. Check the weather tool for current watches and warnings on a specific ZIP code.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

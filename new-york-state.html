@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is New York State safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Safety varies drastically between New York City's five boroughs and the state's much less dense upstate regions like Buffalo, Albany, and the Hudson Valley. Treating New York as a single unit doesn't tell you much — look up specific ZIP codes for a real comparison."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What's the safest area of New York State?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, upstate residential neighborhoods and outer-borough areas farther from Manhattan's dense commercial core tend to show stronger scores than the city center, though it still varies block by block."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Buffalo really get that much snow?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Buffalo sits downwind of Lake Erie and regularly sees intense lake-effect snowstorms that can drop feet of snow in a single event — a very different climate reality than NYC or Long Island face."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is New York State expensive to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends heavily on where. Manhattan and its downstate suburbs like Long Island and Westchester are among the most expensive housing markets in the country with correspondingly high property taxes, while much of upstate New York is significantly more affordable."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -181,10 +239,70 @@
           <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in New York State</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~19.5 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Albany</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">New York City</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes</div></div>
+        <div class="qf-item"><div class="qf-label">Lake-Effect Snow Season</div><div class="qf-value">Nov – Mar (Buffalo area)</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Storm Season</div><div class="qf-value">Jun – Nov (NYC/Long Island)</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in New York State</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">New York State is anchored by New York City but also includes diverse upstate regions like Buffalo, Albany, and the Hudson Valley, each with very different safety profiles. NYC's five boroughs see significant variation between dense Manhattan ZIP codes and more residential areas in the outer boroughs, while upstate cities like Buffalo and Albany tend to show patterns more typical of mid-sized Rust Belt cities.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">New York's population density is among the highest of any state, concentrated heavily in the NYC metro area, which means ZIP-code-level research is especially valuable given how much safety can vary within just a few blocks in the city. Upstate New York generally sees lower population density and correspondingly different crime patterns compared to the five boroughs.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Climate risk splits sharply along the same downstate/upstate line as everything else. Western New York, especially Buffalo, sits downwind of Lake Erie and regularly sees intense lake-effect snowstorms that can dump feet of snow in a single event — a very different reality than NYC or Long Island, where the bigger seasonal concern is coastal storms and, in years like 2012 with Hurricane Sandy, direct flooding.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Cost of living follows the same divide. Manhattan and its downstate suburbs — Long Island, Westchester — are among the most expensive housing markets in the country, with property taxes to match. Much of upstate New York is significantly more affordable, which is worth factoring in alongside safety scores if you're comparing where in the state actually makes sense. Our income calculator breaks down what you'd need to earn for a specific ZIP code rather than a statewide average.</p>
+
+      <h2 class="section-h2">New York by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>NYC Metro &amp; Long Island</h4>
+          <p>The most expensive and densest part of the state, with real coastal flood exposure — Hurricane Sandy flooded parts of all five boroughs in 2012. Safety and cost of living both vary block by block.</p>
+        </div>
+        <div class="region-card">
+          <h4>Hudson Valley</h4>
+          <p>A mix of suburban and rural character between NYC and the Capital Region. River flooding is a more relevant hazard here than coastal storm surge.</p>
+        </div>
+        <div class="region-card">
+          <h4>Capital Region (Albany)</h4>
+          <p>Anchored by state government employment, with a more moderate cost of living than downstate. Safety patterns closer to a typical mid-sized Northeast city.</p>
+        </div>
+        <div class="region-card">
+          <h4>Western NY (Buffalo)</h4>
+          <p>Lake-effect snow off Lake Erie is the defining seasonal hazard, sometimes dropping feet of snow in a single storm. Housing costs run well below the state average.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard &amp; Cost Data Across New York</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">These jump straight into weather, flood, and income data for major NY metros. Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=10001" class="tool-link">🌦️ NYC Weather &amp; Alerts</a>
+        <a href="/weather.html?zip=14202" class="tool-link">❄️ Buffalo Weather &amp; Snow Alerts</a>
+        <a href="/flood.html?zip=10007" class="tool-link">🌊 Lower Manhattan Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/new-york" class="tool-link">🏙️ Full NYC Borough Breakdown</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in New York State</h2>
+      <details class="faq-item">
+        <summary>Is New York State safe to live in?</summary>
+        <p>Safety varies drastically between New York City's five boroughs and the state's much less dense upstate regions like Buffalo, Albany, and the Hudson Valley. Treating New York as a single unit doesn't tell you much — look up specific ZIP codes for a real comparison.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What's the safest area of New York State?</summary>
+        <p>Based on the ZIP-level data in this tool, upstate residential neighborhoods and outer-borough areas farther from Manhattan's dense commercial core tend to show stronger scores than the city center, though it still varies block by block.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Buffalo really get that much snow?</summary>
+        <p>Yes. Buffalo sits downwind of Lake Erie and regularly sees intense lake-effect snowstorms that can drop feet of snow in a single event — a very different climate reality than NYC or Long Island face.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is New York State expensive to live in?</summary>
+        <p>It depends heavily on where. Manhattan and its downstate suburbs like Long Island and Westchester are among the most expensive housing markets in the country with correspondingly high property taxes, while much of upstate New York is significantly more affordable.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects
+# Format: source  destination  status-code
+
+# Consolidated duplicate NYC page (Phase 3, Priority 1) — new-york-city.html
+# covered the same city as new-york.html with overlapping ZIP data.
+# Content merged into /new-york; this 301s the old URL so any existing
+# links or indexing carry over instead of 404ing.
+/new-york-city  /new-york  301

@@ -4,17 +4,57 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>New York, NY ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="New York City is the largest city in the U.S. Look up safety scores and crime statistics for any NYC ZIP code." />
-  <meta name="keywords" content="new york zip code safety, safest neighborhoods new york, new york crime statistics, new york neighborhood safety scores" />
+  <meta name="description" content="New York City is the largest city in the U.S. Look up safety scores and crime statistics for ZIP codes across all five boroughs — Manhattan, Brooklyn, Queens, the Bronx, and Staten Island." />
+  <meta name="keywords" content="new york city zip code safety, safest neighborhoods nyc, new york crime statistics, nyc borough safety scores" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/new-york" />
-  <meta property="og:title" content="New York ZIP Code Safety Scores" />
-  <meta property="og:description" content="New York City is the largest city in the U.S. Look up safety scores and crime statistics for any NYC ZIP code." />
+  <meta property="og:title" content="New York City ZIP Code Safety Scores" />
+  <meta property="og:description" content="New York City is the largest city in the U.S. Look up safety scores and crime statistics for ZIP codes across all five boroughs — Manhattan, Brooklyn, Queens, the Bronx, and Staten Island." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is New York City safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Crime in NYC has declined dramatically since its early-1990s peak, but safety varies enormously by block, not just by neighborhood. A single ZIP code can include both a quiet residential stretch and a busy commercial corridor with very different numbers. Look up your specific ZIP code rather than relying on borough-wide reputation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the safest borough in NYC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, Staten Island and parts of eastern Queens tend to show stronger safety scores, generally correlating with lower density and more suburban housing stock than the rest of the city. Manhattan and parts of the Bronx show more variation block to block."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does New York City flood?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Coastal neighborhoods across all five boroughs are exposed, not just waterfront suburbs. Hurricane Sandy in 2012 flooded parts of Lower Manhattan, Red Hook in Brooklyn, the Rockaways in Queens, and Staten Island's East Shore. Check the flood tool for FEMA flood zone data on any specific ZIP code, even ones that don't feel coastal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do I need to earn to live comfortably in NYC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends heavily on borough and ZIP code. Manhattan rents run far above the national average, while parts of the outer boroughs are more attainable. Use the income calculator to see an estimate based on Census rent data for a specific ZIP code rather than a citywide average that can be misleading in either direction."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+    .city-wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
     .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
     .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
     .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
@@ -50,6 +90,25 @@
       .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
       .zip-score, .zip-risk { grid-column: span 1; }
     }
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .zip-group-label{font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -59,11 +118,11 @@
     <div class="city-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
       <h1>New York, NY — ZIP Code Safety Scores</h1>
-      <p class="sub">New York City is the largest city in the U.S. Look up safety scores and crime statistics for any NYC ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <p class="sub">New York City is the largest city in the U.S. Look up safety scores and crime statistics for ZIP codes across all five boroughs. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
 
       <div class="city-links">
         <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-linkactive">New York</a>
+        <a href="/new-york" class="city-link active">New York</a>
         <a href="/los-angeles" class="city-link">Los Angeles</a>
         <a href="/chicago" class="city-link">Chicago</a>
         <a href="/phoenix" class="city-link">Phoenix</a>
@@ -75,7 +134,7 @@
       </div>
 
       <div class="zip-table">
-        
+        <div class="zip-group-label">Manhattan</div>
         <div class="zip-row medium" onclick="window.location='/crime.html?zip=10001'" style="cursor:pointer;">
           <div class="zip-num">10001</div>
           <div class="zip-hood">Chelsea / Midtown</div>
@@ -106,12 +165,8 @@
           <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10128'" style="cursor:pointer;">
-          <div class="zip-num">10128</div>
-          <div class="zip-hood">Upper East Side</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+
+        <div class="zip-group-label">Brooklyn</div>
         <div class="zip-row medium" onclick="window.location='/crime.html?zip=11201'" style="cursor:pointer;">
           <div class="zip-num">11201</div>
           <div class="zip-hood">Brooklyn Heights</div>
@@ -124,19 +179,165 @@
           <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11217'" style="cursor:pointer;">
+          <div class="zip-num">11217</div>
+          <div class="zip-hood">Gowanus</div>
+          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11231'" style="cursor:pointer;">
+          <div class="zip-num">11231</div>
+          <div class="zip-hood">Carroll Gardens</div>
+          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11238'" style="cursor:pointer;">
+          <div class="zip-num">11238</div>
+          <div class="zip-hood">Prospect Heights</div>
+          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+
+        <div class="zip-group-label">Queens</div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11354'" style="cursor:pointer;">
+          <div class="zip-num">11354</div>
+          <div class="zip-hood">Flushing</div>
+          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11375'" style="cursor:pointer;">
+          <div class="zip-num">11375</div>
+          <div class="zip-hood">Forest Hills</div>
+          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11385'" style="cursor:pointer;">
+          <div class="zip-num">11385</div>
+          <div class="zip-hood">Ridgewood</div>
+          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11415'" style="cursor:pointer;">
+          <div class="zip-num">11415</div>
+          <div class="zip-hood">Kew Gardens</div>
+          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11432'" style="cursor:pointer;">
+          <div class="zip-num">11432</div>
+          <div class="zip-hood">Jamaica</div>
+          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+
+        <div class="zip-group-label">The Bronx</div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10451'" style="cursor:pointer;">
+          <div class="zip-num">10451</div>
+          <div class="zip-hood">Mott Haven</div>
+          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10452'" style="cursor:pointer;">
+          <div class="zip-num">10452</div>
+          <div class="zip-hood">Melrose</div>
+          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10453'" style="cursor:pointer;">
+          <div class="zip-num">10453</div>
+          <div class="zip-hood">Morris Heights</div>
+          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10456'" style="cursor:pointer;">
+          <div class="zip-num">10456</div>
+          <div class="zip-hood">Morrisania</div>
+          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10467'" style="cursor:pointer;">
+          <div class="zip-num">10467</div>
+          <div class="zip-hood">Norwood</div>
+          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
+          <div class="zip-risk medium-text">Medium Risk</div>
+        </div>
+
+        <div class="zip-group-label">Staten Island</div>
         <div class="zip-row medium" onclick="window.location='/crime.html?zip=10301'" style="cursor:pointer;">
           <div class="zip-num">10301</div>
           <div class="zip-hood">Staten Island</div>
           <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11354'" style="cursor:pointer;">
-          <div class="zip-num">11354</div>
-          <div class="zip-hood">Flushing, Queens</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
+      </div>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~8.3 million</div></div>
+        <div class="qf-item"><div class="qf-label">Boroughs</div><div class="qf-value">5</div></div>
+        <div class="qf-item"><div class="qf-label">Density</div><div class="qf-value">~29,000/sq mi</div></div>
+        <div class="qf-item"><div class="qf-label">Transit</div><div class="qf-value">Largest U.S. subway system</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Flood Risk</div><div class="qf-value">Yes — see 2012 Sandy</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (+ NYC local tax)</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in New York City</h2>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">New York City represents the most populous urban area in the United States, with each of its five boroughs showing distinct safety characteristics shaped by population density, housing types, and economic factors. Manhattan's commercial core differs significantly from the more residential character of Staten Island, despite falling under the same citywide jurisdiction.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">NYC has experienced significant long-term declines in violent crime since the 1990s, though conditions can still vary considerably block by block given how densely the city's neighborhoods are packed compared to almost any other U.S. metro area.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Cost of living is tightly linked to the safety conversation here — Manhattan rents run far above the national average, which pushes a lot of the safety-versus-affordability tradeoff out into the outer boroughs. Before assuming a "safer" neighborhood is out of reach, it's worth running the actual numbers for a specific ZIP code rather than going off borough reputation alone.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Flood risk is also easy to underestimate in a city this dense. Hurricane Sandy in 2012 flooded parts of Lower Manhattan, Red Hook in Brooklyn, the Rockaways in Queens, and Staten Island's East Shore — a reminder that "coastal flood risk" isn't just a concern for beach towns. Checking FEMA flood zone data alongside crime data is worth doing even for ZIP codes that don't feel waterfront.</p>
+
+      <h2 class="section-h2">Notable Neighborhoods by Borough</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Manhattan</h4>
+          <p>The dense commercial and residential core, with the city's highest cost of living. Wide range from ultra-busy Midtown corridors to quieter Upper West and Upper East Side blocks.</p>
+        </div>
+        <div class="region-card">
+          <h4>Brooklyn</h4>
+          <p>The most populous borough. Huge range from gentrified Park Slope and Williamsburg to more affordable neighborhoods farther from Manhattan — price and safety score often track distance from the core.</p>
+        </div>
+        <div class="region-card">
+          <h4>Queens</h4>
+          <p>The most ethnically diverse county in the country. Density and character vary sharply, from Long Island City's high-rises to the quieter residential streets of eastern Queens.</p>
+        </div>
+        <div class="region-card">
+          <h4>The Bronx</h4>
+          <p>A mix of revitalizing waterfront areas like Mott Haven and historically higher-poverty neighborhoods. The north Bronx, including Riverdale, is comparatively suburban.</p>
+        </div>
+        <div class="region-card">
+          <h4>Staten Island</h4>
+          <p>By far the most suburban of the five boroughs — lower density, different crime patterns than the rest of the city, and only reachable from Manhattan by ferry or a long drive through Brooklyn.</p>
         </div>
       </div>
+
+      <h2 class="section-h2">Check Hazard &amp; Cost Data for NYC</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture — these jump straight into weather, flood, and income data. Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=10001" class="tool-link">🌦️ NYC Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=10007" class="tool-link">🌊 Lower Manhattan Flood Risk</a>
+        <a href="/flood.html?zip=10301" class="tool-link">🌊 Staten Island Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/new-york-state" class="tool-link">🗺️ Statewide NY Data (Buffalo, Albany)</a>
+        <a href="/blog/research-neighborhood-before-moving.html" class="tool-link">📖 How to Research a Neighborhood</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in New York City</h2>
+      <details class="faq-item">
+        <summary>Is New York City safe?</summary>
+        <p>Crime in NYC has declined dramatically since its early-1990s peak, but safety varies enormously by block, not just by neighborhood. A single ZIP code can include both a quiet residential stretch and a busy commercial corridor with very different numbers. Look up your specific ZIP code above rather than relying on borough-wide reputation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the safest borough in NYC?</summary>
+        <p>Based on the ZIP-level data in this tool, Staten Island and parts of eastern Queens tend to show stronger safety scores, generally correlating with lower density and more suburban housing stock than the rest of the city. Manhattan and parts of the Bronx show more variation block to block.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does New York City flood?</summary>
+        <p>Yes. Coastal neighborhoods across all five boroughs are exposed, not just waterfront suburbs. Hurricane Sandy in 2012 flooded parts of Lower Manhattan, Red Hook in Brooklyn, the Rockaways in Queens, and Staten Island's East Shore. Check the flood tool for FEMA flood zone data on any specific ZIP code, even ones that don't feel coastal.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much do I need to earn to live comfortably in NYC?</summary>
+        <p>It depends heavily on borough and ZIP code. Manhattan rents run far above the national average, while parts of the outer boroughs are more attainable. Use the income calculator to see an estimate based on Census rent data for a specific ZIP code rather than a citywide average that can be misleading in either direction.</p>
+      </details>
 
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
