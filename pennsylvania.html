@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Pennsylvania safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Philadelphia and Pittsburgh sit at opposite ends of the state with very different safety profiles, and rural Pennsylvania is different again. Look up your specific ZIP code rather than treating the whole state as one data point."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Philadelphia or Pittsburgh safer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, several Pittsburgh neighborhoods score somewhat better than Philadelphia's urban core, though both cities show real variation block by block. Pittsburgh's more compact geography and economic revitalization over recent decades have shaped a different safety profile than Philadelphia's older, denser core."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Pittsburgh flood?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pittsburgh sits at the confluence of three rivers — the Allegheny, Monongahela, and Ohio — and has a real history of river flooding, particularly in low-lying neighborhoods near the water. Check the flood tool for FEMA flood zone data on a specific ZIP code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Pennsylvania affordable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It varies by region. Philadelphia's suburbs and parts of the Lehigh Valley run closer to national averages, while much of rural and western Pennsylvania is significantly more affordable. Pennsylvania's flat 3.07% state income tax is also one of the lowest flat rates in the country."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -151,10 +209,68 @@
           <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Pennsylvania</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~13 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Harrisburg</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Philadelphia</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat 3.07%)</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Storm Season</div><div class="qf-value">Nov – Mar</div></div>
+        <div class="qf-item"><div class="qf-label">River Flood Risk</div><div class="qf-value">Yes (Pittsburgh area)</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in Pennsylvania</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Pennsylvania's safety landscape is shaped largely by its two major metros, Philadelphia and Pittsburgh, which sit at opposite ends of the state and have very different economic histories. Philadelphia's dense historic neighborhoods see typical big-city crime patterns near the urban core, while Pittsburgh's more compact geography and economic revitalization over recent decades have shaped a somewhat different safety profile.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Smaller Pennsylvania cities like Allentown also factor into the state's overall safety picture, often showing crime patterns more in line with mid-sized industrial cities elsewhere in the Northeast and Midwest. As with most states, suburban ZIP codes surrounding Philadelphia and Pittsburgh tend to show more favorable safety scores than the urban cores.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Geography plays a bigger role in Pennsylvania hazard exposure than most people expect. Pittsburgh sits at the confluence of three rivers — the Allegheny, Monongahela, and Ohio — and has a real history of river flooding in low-lying neighborhoods, a risk that isn't obvious from crime data alone. The rest of the state deals more with a standard Northeast winter storm pattern: heavy snow and ice from November through March, with occasional Nor'easters bringing significant accumulation.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Pennsylvania's flat 3.07% state income tax is one of the lowest flat rates in the country, which factors into affordability alongside the state's wide range in cost of living — Philadelphia's core runs closer to other Northeast metros, while much of rural and western Pennsylvania is significantly more affordable. Our income calculator can help translate that into what you'd actually need to earn for a specific ZIP code.</p>
+
+      <h2 class="section-h2">Pennsylvania by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Philadelphia Metro</h4>
+          <p>Dense, historic East Coast urban core with typical big-city crime patterns downtown and generally stronger safety scores in the surrounding suburbs.</p>
+        </div>
+        <div class="region-card">
+          <h4>Pittsburgh</h4>
+          <p>Compact geography with real river flood risk at the confluence of three rivers. Economic revitalization over recent decades has shaped a different safety profile than the Rust Belt reputation might suggest.</p>
+        </div>
+        <div class="region-card">
+          <h4>Lehigh Valley (Allentown)</h4>
+          <p>Mid-sized former industrial cities with crime patterns more typical of comparable Northeast and Midwest metros than either Philadelphia or Pittsburgh.</p>
+        </div>
+        <div class="region-card">
+          <h4>Rural Pennsylvania</h4>
+          <p>Much of the state outside the two major metros is Appalachian in character — more affordable, lower density, and a meaningfully different economy than the urban cores.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for Pennsylvania Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">These jump straight into weather, flood, and income data for major PA metros. Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=19102" class="tool-link">🌦️ Philadelphia Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=15201" class="tool-link">🌊 Pittsburgh River Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Pennsylvania</h2>
+      <details class="faq-item">
+        <summary>Is Pennsylvania safe to live in?</summary>
+        <p>Philadelphia and Pittsburgh sit at opposite ends of the state with very different safety profiles, and rural Pennsylvania is different again. Look up your specific ZIP code rather than treating the whole state as one data point.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Philadelphia or Pittsburgh safer?</summary>
+        <p>Based on the ZIP-level data in this tool, several Pittsburgh neighborhoods score somewhat better than Philadelphia's urban core, though both cities show real variation block by block. Pittsburgh's more compact geography and economic revitalization over recent decades have shaped a different safety profile than Philadelphia's older, denser core.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Pittsburgh flood?</summary>
+        <p>Pittsburgh sits at the confluence of three rivers — the Allegheny, Monongahela, and Ohio — and has a real history of river flooding, particularly in low-lying neighborhoods near the water. Check the flood tool for FEMA flood zone data on a specific ZIP code.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Pennsylvania affordable?</summary>
+        <p>It varies by region. Philadelphia's suburbs and parts of the Lehigh Valley run closer to national averages, while much of rural and western Pennsylvania is significantly more affordable. Pennsylvania's flat 3.07% state income tax is also one of the lowest flat rates in the country.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

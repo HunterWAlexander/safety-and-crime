@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Illinois safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Illinois safety statistics are dominated by Chicago, but Chicago itself shows some of the widest ZIP-to-ZIP variation of any major U.S. metro. Downstate Illinois and Chicago's suburbs look very different again. Look up your specific ZIP code rather than a citywide or statewide reputation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What part of Illinois has the lowest crime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, suburban communities in areas like Naperville and the broader DuPage County region consistently show stronger safety scores than Chicago's urban core."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Chicago show such wide safety score variation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chicago's North Side, South Side, and West Side have well-documented differences in crime patterns tied to decades of differing economic investment and housing density. A single citywide crime statistic tends to obscure just how differently individual neighborhoods, and even individual ZIP codes, actually perform."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What's severe weather season like in Illinois?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Illinois sees a real tornado and severe thunderstorm season, typically spring through early summer, along with harsh winter conditions including extreme cold and heavy snow, especially near Lake Michigan. Check the weather tool for current alerts on a specific ZIP code."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -144,17 +202,69 @@
           <div class="zip-hood">West Naperville</div>
           <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=60540'">
-          <div class="zip-num">60540</div>
-          <div class="zip-hood">Naperville Center</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Illinois</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~12.5 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Springfield</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Chicago</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat 4.95%)</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Spring – early summer</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Harsh, worse near Lake Michigan</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in Illinois</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Illinois's safety statistics are heavily influenced by Chicago, the state's dominant metro area and third-largest city in the country. Chicago's well-documented variation between North Side, South Side, and West Side neighborhoods means the city alone shows some of the widest safety score ranges of any major U.S. metro, while downstate Illinois cities like Springfield show patterns more typical of smaller Midwestern communities.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Suburban Chicago communities, particularly in areas like Naperville and the broader DuPage County region, consistently rank among the safer ZIP codes in the state. When researching Illinois safety data, it's important to recognize how much Chicago's internal variation can skew perceptions of the city and state as a whole.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Weather is a real factor too, not just crime. Illinois sits in a genuine severe thunderstorm and tornado corridor, with the highest activity typically in spring and early summer, and winters can turn harsh fast — especially near Lake Michigan, where lake-effect conditions can intensify snowfall along the Chicago shoreline. It's worth checking current weather alerts alongside crime data if you're relocating.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Illinois's flat 4.95% state income tax applies statewide, but cost of living otherwise varies enormously between Chicago's core, its suburbs, and downstate communities like Springfield. Our income calculator can help translate that gap into what you'd actually need to earn for a specific ZIP code rather than relying on statewide averages.</p>
+
+      <h2 class="section-h2">Illinois by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Chicago Metro</h4>
+          <p>Some of the widest ZIP-to-ZIP safety score variation of any major U.S. city, tied to decades of differing investment across the North, South, and West Sides.</p>
+        </div>
+        <div class="region-card">
+          <h4>Chicago Suburbs (Naperville, DuPage County)</h4>
+          <p>Consistently among the state's safer ZIP codes, with a suburban housing stock and lower density than the urban core.</p>
+        </div>
+        <div class="region-card">
+          <h4>Downstate Illinois (Springfield)</h4>
+          <p>The state capital and much of downstate Illinois show crime patterns more typical of smaller Midwestern communities than a major metro.</p>
+        </div>
+        <div class="region-card">
+          <h4>Rural Illinois</h4>
+          <p>Heavily agricultural, lower density, and more affordable than the Chicago metro, with less severe weather exposure than the lakefront.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for Illinois Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture in a state with real tornado and winter storm exposure. Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=60601" class="tool-link">🌦️ Chicago Weather &amp; Alerts</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/safest-cities" class="tool-link">🏆 Safest Cities Ranking</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Illinois</h2>
+      <details class="faq-item">
+        <summary>Is Illinois safe to live in?</summary>
+        <p>Illinois safety statistics are dominated by Chicago, but Chicago itself shows some of the widest ZIP-to-ZIP variation of any major U.S. metro. Downstate Illinois and Chicago's suburbs look very different again. Look up your specific ZIP code rather than a citywide or statewide reputation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What part of Illinois has the lowest crime?</summary>
+        <p>Based on the ZIP-level data in this tool, suburban communities in areas like Naperville and the broader DuPage County region consistently show stronger safety scores than Chicago's urban core.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does Chicago show such wide safety score variation?</summary>
+        <p>Chicago's North Side, South Side, and West Side have well-documented differences in crime patterns tied to decades of differing economic investment and housing density. A single citywide crime statistic tends to obscure just how differently individual neighborhoods, and even individual ZIP codes, actually perform.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What's severe weather season like in Illinois?</summary>
+        <p>Illinois sees a real tornado and severe thunderstorm season, typically spring through early summer, along with harsh winter conditions including extreme cold and heavy snow, especially near Lake Michigan. Check the weather tool for current alerts on a specific ZIP code.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

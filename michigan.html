@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Michigan safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Detroit, Grand Rapids, and Ann Arbor have different economic histories and safety patterns, and even within one city ZIP-level scores can look surprising compared to general reputation. Look up your specific ZIP code rather than relying on citywide impressions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the safest city in Michigan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the specific ZIP code more than the city as a whole. Some Detroit ZIP codes actually show stronger scores in this tool than certain Ann Arbor ZIP codes, which runs counter to a lot of people's assumptions — a good example of why ZIP-level research beats city reputation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Ann Arbor's ZIP data look different than expected?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's a fair question, and one this site's methodology page addresses directly: these are modeled estimates, not official crime statistics, and college towns can produce results that surprise people. Rather than adjust the story to fit assumptions, we'd rather show the data as it is and point to the methodology behind it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How bad are Michigan winters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends heavily on location. West Michigan, especially Grand Rapids, sits downwind of Lake Michigan and sees significant lake-effect snow, often more than Detroit gets in a typical winter. Northern Michigan sees the harshest and longest winters in the state."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -151,10 +209,69 @@
           <div class="zip-score" style="color:#dc2626;">34 <span class="zip-grade">D</span></div>
           <div class="zip-risk high-text">High Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Michigan</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Michigan's safety landscape is heavily shaped by Detroit's long economic history, including periods of significant population decline and more recent revitalization efforts in areas like Midtown and the riverfront. Grand Rapids and Ann Arbor, by contrast, have maintained more stable economic bases tied to manufacturing diversification and higher education, generally correlating with different safety patterns than Detroit.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Michigan's smaller cities and suburban communities surrounding Detroit often show meaningfully different safety profiles than the city's urban core, reflecting decades of differing economic investment. Ann Arbor's university-driven economy in particular tends to support some of the more favorable safety statistics in the state.</p>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~10 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Lansing</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Detroit</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat 4.25%)</div></div>
+        <div class="qf-item"><div class="qf-label">Lake-Effect Snow</div><div class="qf-value">Worst in West Michigan</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Season</div><div class="qf-value">Nov – Mar, longer up north</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in Michigan</h2>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Michigan's safety landscape is heavily shaped by Detroit's long economic history, including periods of significant population decline and more recent revitalization efforts in areas like Midtown and the riverfront. Grand Rapids, by contrast, has maintained a more stable economic base tied to manufacturing diversification and healthcare.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">A fact worth knowing before you dig into ZIP codes: Lansing, not Detroit or Ann Arbor, is Michigan's state capital — a common point of confusion. Detroit remains the state's largest city by population, while Ann Arbor's identity is shaped almost entirely by the University of Michigan.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Here's something worth being upfront about: in the ZIP-level data on this page, several Ann Arbor ZIP codes score worse than most of Detroit's, which runs counter to a lot of people's assumptions about the two cities. We'd rather show that plainly than smooth it over to match expectations — these are modeled estimates, not official statistics, and college towns in particular can produce results that surprise people. If a specific ZIP code's score looks off to you, our methodology page walks through exactly how these numbers are built and where their limitations are.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Weather-wise, Michigan splits along a lake-effect line more than most people expect. West Michigan, especially Grand Rapids, sits downwind of Lake Michigan and often sees more total snowfall than Detroit in a typical winter, while northern Michigan deals with the longest and harshest winter season in the state.</p>
+
+      <h2 class="section-h2">Michigan by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Detroit Metro</h4>
+          <p>A long revitalization story, with real progress in areas like Midtown and the riverfront alongside a still-uneven recovery across the wider city.</p>
+        </div>
+        <div class="region-card">
+          <h4>Grand Rapids (West Michigan)</h4>
+          <p>Manufacturing and healthcare-driven economy with heavier lake-effect snow off Lake Michigan than Detroit typically sees.</p>
+        </div>
+        <div class="region-card">
+          <h4>Ann Arbor</h4>
+          <p>A university town whose economy and population are shaped almost entirely by the University of Michigan — check the specific ZIP code here rather than assuming based on the city's general reputation.</p>
+        </div>
+        <div class="region-card">
+          <h4>Northern Michigan</h4>
+          <p>Rural and tourism-driven, with the longest and harshest winters in the state and a much smaller year-round population than the southern metros.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for Michigan Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=48226" class="tool-link">🌦️ Detroit Weather &amp; Alerts</a>
+        <a href="/weather.html?zip=49501" class="tool-link">❄️ Grand Rapids Lake-Effect Snow Alerts</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/methodology.html" class="tool-link">📋 How These Scores Are Built</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Michigan</h2>
+      <details class="faq-item">
+        <summary>Is Michigan safe to live in?</summary>
+        <p>Detroit, Grand Rapids, and Ann Arbor have different economic histories and safety patterns, and even within one city ZIP-level scores can look surprising compared to general reputation. Look up your specific ZIP code rather than relying on citywide impressions.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the safest city in Michigan?</summary>
+        <p>It depends on the specific ZIP code more than the city as a whole. Some Detroit ZIP codes actually show stronger scores in this tool than certain Ann Arbor ZIP codes, which runs counter to a lot of people's assumptions — a good example of why ZIP-level research beats city reputation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does Ann Arbor's ZIP data look different than expected?</summary>
+        <p>It's a fair question, and one this site's methodology page addresses directly: these are modeled estimates, not official crime statistics, and college towns can produce results that surprise people. Rather than adjust the story to fit assumptions, we'd rather show the data as it is and point to the methodology behind it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How bad are Michigan winters?</summary>
+        <p>It depends heavily on location. West Michigan, especially Grand Rapids, sits downwind of Lake Michigan and sees significant lake-effect snow, often more than Detroit gets in a typical winter. Northern Michigan sees the harshest and longest winters in the state.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

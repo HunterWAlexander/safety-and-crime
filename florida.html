@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Florida safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Florida covers everything from dense tourist-heavy urban cores to quiet retirement communities, so a statewide answer doesn't tell you much. Look up your specific ZIP code, and factor in hurricane exposure alongside crime data since both vary a lot depending on where in the state you land."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What part of Florida has the lowest crime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, newer planned communities away from tourist and entertainment districts, especially in Central Florida, tend to show stronger safety scores than dense downtown areas like Downtown Miami or Brickell."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is hurricane season in Florida?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Atlantic hurricane season runs June through November, with the peak typically in August and September. Coastal metros like Miami and Tampa face the most direct storm surge risk, though inland areas like Orlando can still see serious wind and flooding impacts from a storm's path."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Florida homeowners insurance really that expensive?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For many Florida homeowners, yes. Repeated hurricane losses and rising litigation costs pushed several private insurers to stop writing new policies or leave the state entirely in recent years, leaving the state-backed Citizens Property Insurance as a fallback for many homeowners in high-risk areas."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -181,10 +239,70 @@
           <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Florida</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~23 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Tallahassee</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Jacksonville</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">None</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov</div></div>
+        <div class="qf-item"><div class="qf-label">Homeowners Insurance</div><div class="qf-value">Among highest in U.S.</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in Florida</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Florida's population has grown rapidly over the past decade, particularly in metro areas like Orlando, Tampa, and the broader Miami region. Tourist-heavy areas near beaches and entertainment districts often see elevated property crime statistics due to high foot traffic, while residential suburbs further from tourist zones tend to show stronger safety profiles. The state's year-round warm climate and lack of state income tax have driven significant migration, reshaping the safety landscape of many ZIP codes.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Florida's geography spans everything from dense urban cores in Miami to quiet retirement communities and rapidly developing suburbs around Orlando and Tampa, meaning safety scores can vary considerably even within the same county. Newer planned communities, especially in Central Florida, frequently show some of the more favorable safety statistics in the state.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">A quick fact that surprises a lot of newcomers: Jacksonville, not Miami, is Florida's largest city by population within city limits — Miami's metro area is bigger, but the city itself is comparatively small. That matters for research because "Miami" often gets used as shorthand for the whole South Florida region when the actual ZIP codes involved can behave very differently.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Hurricane exposure is the other major factor that sets Florida apart from most of the country, and it isn't limited to the coast — a storm's wind and rain impact can reach well inland even after landfall. Repeated hurricane losses have also reshaped the insurance market: several private insurers stopped writing new policies or left the state entirely in recent years, leaving the state-backed Citizens Property Insurance as the fallback for many homeowners in higher-risk areas. It's worth checking flood zone and hurricane history alongside crime data, not instead of it.</p>
+
+      <h2 class="section-h2">Florida by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>South Florida (Miami)</h4>
+          <p>The most direct hurricane and storm surge exposure in the state, plus the densest urban core. Tourist and entertainment districts tend to show elevated property crime tied to foot traffic.</p>
+        </div>
+        <div class="region-card">
+          <h4>Central Florida (Orlando)</h4>
+          <p>Tourism-driven economy with rapidly developing suburbs. Less direct storm surge risk than the coast, but still exposed to wind and heavy rainfall from a storm's inland path.</p>
+        </div>
+        <div class="region-card">
+          <h4>Tampa Bay</h4>
+          <p>Storm surge risk from barrier islands and a bay that can funnel water inland during a direct hit — the region has had several close calls with major hurricanes in recent years.</p>
+        </div>
+        <div class="region-card">
+          <h4>North Florida (Jacksonville)</h4>
+          <p>Florida's largest city by population, geographically closer to Georgia than to South Florida in both climate and culture, with less of the tourist-driven crime pattern seen further south.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for Florida Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture in a hurricane state. Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/flood.html?zip=33101" class="tool-link">🌊 Miami Flood &amp; Storm Surge Risk</a>
+        <a href="/flood.html?zip=33601" class="tool-link">🌊 Tampa Flood Risk</a>
+        <a href="/weather.html?zip=32801" class="tool-link">🌦️ Orlando Weather &amp; Alerts</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/safest-neighborhoods-florida.html" class="tool-link">📖 Full Florida Neighborhood Guide</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Florida</h2>
+      <details class="faq-item">
+        <summary>Is Florida safe to live in?</summary>
+        <p>Florida covers everything from dense tourist-heavy urban cores to quiet retirement communities, so a statewide answer doesn't tell you much. Look up your specific ZIP code, and factor in hurricane exposure alongside crime data since both vary a lot depending on where in the state you land.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What part of Florida has the lowest crime?</summary>
+        <p>Based on the ZIP-level data in this tool, newer planned communities away from tourist and entertainment districts, especially in Central Florida, tend to show stronger safety scores than dense downtown areas like Downtown Miami or Brickell.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When is hurricane season in Florida?</summary>
+        <p>Atlantic hurricane season runs June through November, with the peak typically in August and September. Coastal metros like Miami and Tampa face the most direct storm surge risk, though inland areas like Orlando can still see serious wind and flooding impacts from a storm's path.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Florida homeowners insurance really that expensive?</summary>
+        <p>For many Florida homeowners, yes. Repeated hurricane losses and rising litigation costs pushed several private insurers to stop writing new policies or leave the state entirely in recent years, leaving the state-backed Citizens Property Insurance as a fallback for many homeowners in high-risk areas.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

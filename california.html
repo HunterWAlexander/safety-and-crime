@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is California safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "California is too large and geographically varied for one answer. A ZIP code in a master-planned Orange County suburb can look completely different from one in a dense downtown core, even within the same metro area. Look up your specific ZIP code and pair it with wildfire and earthquake data for the full picture."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What part of California has the lowest crime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, newer suburban developments in Orange County and parts of the Bay Area suburbs tend to show stronger safety scores than dense urban cores like downtown LA or San Francisco's Tenderloin, generally tracking with income and housing age more than anything else."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does California have a lot of wildfires?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, especially in the wildland-urban interface where suburban development meets dry hillside vegetation. Wildfire season generally runs May through November, though dry conditions have pushed serious fires into other months as well. Check the wildfire tool for current fire activity near a specific ZIP code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need earthquake insurance in California?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard homeowners insurance in California does not cover earthquake damage, so it's a separate decision to make regardless of where in the state you live, since most of California sits within reach of an active fault system. It's worth researching alongside wildfire risk when comparing ZIP codes, not just crime data."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -181,10 +239,70 @@
           <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in California</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~39 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Sacramento</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Los Angeles</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (highest top rate in U.S.)</div></div>
+        <div class="qf-item"><div class="qf-label">Wildfire Season</div><div class="qf-value">May – Nov</div></div>
+        <div class="qf-item"><div class="qf-label">Earthquake Risk</div><div class="qf-value">Statewide (San Andreas Fault)</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in California</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">California is the most populous U.S. state, and its safety landscape varies enormously between its iconic coastal cities, inland valleys, and rural mountain communities. Los Angeles and the Bay Area both contain a mix of affluent low-crime neighborhoods and denser urban cores with elevated crime statistics, often within just a few miles of each other. The state's high cost of living has also pushed development into newer suburban areas that frequently show favorable safety scores compared to historic urban centers.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">California's diverse geography means safety research really needs to happen at the ZIP code level rather than relying on city or even neighborhood reputation, since conditions can shift block by block in dense coastal cities. Master-planned communities in areas like Orange County and parts of the Bay Area suburbs consistently rank among the safer ZIP codes statewide.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Crime is only one part of the safety picture here — California carries real wildfire and earthquake exposure that most states don't. Wildland-urban interface neighborhoods, where suburban development backs up against dry hillside vegetation, have seen some of the most destructive fires in state history in recent years. That risk has reshaped the insurance market too: several major insurers have pulled back from writing new homeowners policies in high wildfire-risk areas, pushing more homeowners toward the state's FAIR Plan as a last resort.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Earthquake risk is statewide rather than tied to any one metro, since standard homeowners insurance doesn't cover earthquake damage regardless of ZIP code. Between wildfire, earthquake, and California's high cost of living, it's worth treating hazard and affordability data as seriously as crime scores when comparing neighborhoods — our income calculator can help translate California's above-average housing costs into what you'd actually need to earn for a specific ZIP code.</p>
+
+      <h2 class="section-h2">California by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>LA Metro</h4>
+          <p>Sprawling and diverse, with real wildland-urban interface wildfire risk in the hills bordering many suburbs. Safety and cost both vary sharply by neighborhood, sometimes block by block.</p>
+        </div>
+        <div class="region-card">
+          <h4>Bay Area</h4>
+          <p>Tech-driven economy with some of the highest housing costs in the country. Earthquake exposure is a constant backdrop given the San Andreas Fault's proximity to the region.</p>
+        </div>
+        <div class="region-card">
+          <h4>San Diego</h4>
+          <p>More moderate cost of living than LA or the Bay Area, with a mix of dense urban neighborhoods and master-planned suburban communities that tend to show stronger safety scores.</p>
+        </div>
+        <div class="region-card">
+          <h4>Central Valley &amp; Inland</h4>
+          <p>More affordable than the coast, with a different climate profile — extreme summer heat and a heavier agricultural economy, plus its own wildfire exposure in surrounding foothills.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for California Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture in a state with this much wildfire and earthquake exposure. Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/wildfire.html" class="tool-link">🔥 Statewide Wildfire Map</a>
+        <a href="/earthquake.html?zip=94102" class="tool-link">🌎 San Francisco Earthquake Risk</a>
+        <a href="/weather.html?zip=90012" class="tool-link">🌦️ Los Angeles Weather &amp; Alerts</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/safest-neighborhoods-california.html" class="tool-link">📖 Full California Neighborhood Guide</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in California</h2>
+      <details class="faq-item">
+        <summary>Is California safe to live in?</summary>
+        <p>California is too large and geographically varied for one answer. A ZIP code in a master-planned Orange County suburb can look completely different from one in a dense downtown core, even within the same metro area. Look up your specific ZIP code and pair it with wildfire and earthquake data for the full picture.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What part of California has the lowest crime?</summary>
+        <p>Based on the ZIP-level data in this tool, newer suburban developments in Orange County and parts of the Bay Area suburbs tend to show stronger safety scores than dense urban cores like downtown LA or San Francisco's Tenderloin, generally tracking with income and housing age more than anything else.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does California have a lot of wildfires?</summary>
+        <p>Yes, especially in the wildland-urban interface where suburban development meets dry hillside vegetation. Wildfire season generally runs May through November, though dry conditions have pushed serious fires into other months as well. Check the wildfire tool for current fire activity near a specific ZIP code.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need earthquake insurance in California?</summary>
+        <p>Standard homeowners insurance in California does not cover earthquake damage, so it's a separate decision to make regardless of where in the state you live, since most of California sits within reach of an active fault system. It's worth researching alongside wildfire risk when comparing ZIP codes, not just crime data.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

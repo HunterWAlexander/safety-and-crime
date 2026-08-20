@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Georgia safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Metro Atlanta's rapid sprawl means newer suburban ZIP codes and the historic urban core can look very different, and Savannah or Augusta look different again. Look up your specific ZIP code rather than a statewide reputation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What part of Georgia has the lowest crime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, newer suburban developments on Metro Atlanta's edges tend to show stronger safety scores than the historic urban core, reflecting newer housing stock and lower density."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does coastal Georgia get hurricanes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Savannah and the rest of coastal Georgia sit within the Atlantic hurricane belt, with the season running June through November. It's a real factor to weigh alongside crime data for anyone considering the coast."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Atlanta's sprawl affect safety research?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Metro Atlanta has grown into one of the most sprawling regions in the country, so \"Atlanta\" as a single label covers a huge range of very different ZIP codes. Comparing specific ZIP codes rather than relying on the city's overall reputation matters more here than in most metros."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -60,7 +118,7 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link active">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;"><a href="/houston" style="color:var(--green);text-decoration:none;">Atlanta</a></div>
+      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Atlanta</div>
         <div class="zip-row medium" onclick="window.location='/crime.html?zip=30301'">
           <div class="zip-num">30301</div>
           <div class="zip-hood">Downtown Atlanta</div>
@@ -151,10 +209,68 @@
           <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Georgia</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~11 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital &amp; Largest City</div><div class="qf-value">Atlanta</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat ~5.39%)</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov (coastal)</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Spring (statewide)</div></div>
+        <div class="qf-item"><div class="qf-label">Population Growth</div><div class="qf-value">Among fastest in U.S.</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in Georgia</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Georgia's safety statistics are dominated by the Atlanta metro area, one of the fastest-growing regions in the entire country over the past two decades. Atlanta's rapid suburban sprawl has created significant variation between newer planned communities on the metro's edges and the historic urban core, while smaller Georgia cities like Savannah and Augusta show different patterns tied to tourism and historic preservation.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Georgia's continued population growth, driven partly by business-friendly tax policy, means new ZIP codes and developments continue to emerge across the Atlanta metro, often showing favorable safety profiles reflecting newer housing stock and lower density compared to established urban neighborhoods.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Weather risk splits along a coastal/inland line similar to other Southeastern states. Savannah and the rest of coastal Georgia sit within the Atlantic hurricane belt, with the season running June through November, while Atlanta and the rest of inland Georgia deal more with spring severe thunderstorm season than direct hurricane landfall — though the remnants of Gulf and Atlantic storms can still bring heavy rain and wind well inland.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Georgia's flat ~5.39% state income tax applies statewide, but with sprawl this significant, Atlanta metro cost of living varies a lot between the urban core and outer suburbs. Our income calculator can help translate that gap into what you'd actually need to earn for a specific ZIP code.</p>
+
+      <h2 class="section-h2">Georgia by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Metro Atlanta</h4>
+          <p>One of the most sprawling metro areas in the country, with sharp variation between the historic urban core and newer suburban developments on the edges.</p>
+        </div>
+        <div class="region-card">
+          <h4>Savannah &amp; Coastal Georgia</h4>
+          <p>Real hurricane exposure June through November, plus a tourism and historic-preservation economy that shapes crime patterns differently than inland Georgia.</p>
+        </div>
+        <div class="region-card">
+          <h4>Augusta (CSRA)</h4>
+          <p>Smaller metro on the Georgia-South Carolina border, with crime patterns generally more moderate than Atlanta's urban core.</p>
+        </div>
+        <div class="region-card">
+          <h4>North Georgia (Mountains)</h4>
+          <p>A different climate and much lower density than Atlanta or the coast, with a more rural economy.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for Georgia Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=30301" class="tool-link">🌦️ Atlanta Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=31401" class="tool-link">🌊 Savannah Coastal Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Georgia</h2>
+      <details class="faq-item">
+        <summary>Is Georgia safe to live in?</summary>
+        <p>Metro Atlanta's rapid sprawl means newer suburban ZIP codes and the historic urban core can look very different, and Savannah or Augusta look different again. Look up your specific ZIP code rather than a statewide reputation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What part of Georgia has the lowest crime?</summary>
+        <p>Based on the ZIP-level data in this tool, newer suburban developments on Metro Atlanta's edges tend to show stronger safety scores than the historic urban core, reflecting newer housing stock and lower density.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does coastal Georgia get hurricanes?</summary>
+        <p>Yes. Savannah and the rest of coastal Georgia sit within the Atlantic hurricane belt, with the season running June through November. It's a real factor to weigh alongside crime data for anyone considering the coast.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Atlanta's sprawl affect safety research?</summary>
+        <p>Metro Atlanta has grown into one of the most sprawling regions in the country, so "Atlanta" as a single label covers a huge range of very different ZIP codes. Comparing specific ZIP codes rather than relying on the city's overall reputation matters more here than in most metros.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>

@@ -12,6 +12,46 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is North Carolina safe to live in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Charlotte, Raleigh-Durham, the coast, and the western mountains all have different safety and hazard profiles, so a single statewide answer doesn't tell you much. Look up your specific ZIP code and pair it with hazard data relevant to that region."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What part of North Carolina has the lowest crime?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Based on the ZIP-level data in this tool, established residential neighborhoods like Myers Park in Charlotte and North Hills in Raleigh tend to show stronger safety scores than downtown cores, generally tracking with income and housing age."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happened with Hurricane Helene in North Carolina?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In September 2024, Hurricane Helene brought catastrophic, record-breaking flooding to western North Carolina, particularly around Asheville, killing over 100 people in the state and causing tens of billions of dollars in damage. It was a stark reminder that inland, mountainous areas can face severe flood risk from a storm's remnants, not just the coast."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Charlotte vs Raleigh: what's the safety difference?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both metros show similar patterns of established close-in neighborhoods scoring better than newer, still-developing areas, and both have grown quickly enough that safety scores can shift as new development continues. Charlotte's economy leans more toward banking and finance, while Raleigh-Durham is anchored by the tech and research-driven Research Triangle."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -42,6 +82,24 @@
     .rank-badge.silver{background:#f1f5f9;color:#475569;}
     .rank-badge.bronze{background:#fef3c7;color:#92400e;}
     @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
@@ -151,10 +209,68 @@
           <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
           <div class="zip-risk medium-text">Medium Risk</div>
         </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in North Carolina</h2>
+
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~10.9 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Raleigh</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Charlotte</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat ~4.5%)</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov (coastal)</div></div>
+        <div class="qf-item"><div class="qf-label">Mountain Flood Risk</div><div class="qf-value">Real — see 2024 Helene</div></div>
+      </div>
+
+      <h2 class="section-h2">About Safety Research in North Carolina</h2>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">North Carolina has experienced some of the fastest population growth of any state over the past decade, concentrated heavily in the Charlotte and Raleigh-Durham metro areas. This growth has been driven by a strong banking and technology sector presence, particularly around the Research Triangle, which has reshaped safety patterns as new suburban developments continue to emerge.</p>
       <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Charlotte's rapid growth has created notable variation between its established neighborhoods like Myers Park and newer developing areas, while Raleigh and Durham's tech-driven economy has supported generally favorable safety trends in much of the metro area compared to historic urban cores.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">North Carolina's hazard exposure is more varied than most states because of its geography. Coastal areas around the Outer Banks face direct hurricane risk during the June-to-November season, but the bigger recent wake-up call came from inland: in September 2024, Hurricane Helene brought catastrophic, record-breaking flooding to the western mountains around Asheville, killing over 100 people in the state and causing tens of billions of dollars in damage. It was a stark reminder that mountainous inland areas, previously seen by some as a climate haven, can face severe flood risk from a storm's remnants long after it makes landfall elsewhere.</p>
+      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Neither Charlotte nor the Research Triangle sits directly in the highest-risk zones for either hurricane storm surge or mountain flash flooding, but it's worth checking flood and severe weather history for any specific ZIP code, not just crime data, especially given how much the state's hazard landscape has shifted in recent years.</p>
+
+      <h2 class="section-h2">North Carolina by Region: What Actually Changes</h2>
+      <div class="region-grid">
+        <div class="region-card">
+          <h4>Charlotte Metro</h4>
+          <p>North Carolina's largest city and a major banking hub, with sharp variation between established close-in neighborhoods and newer, still-developing suburbs.</p>
+        </div>
+        <div class="region-card">
+          <h4>Raleigh-Durham (Research Triangle)</h4>
+          <p>Tech and research-driven economy anchored by Duke, UNC, and NC State, generally supporting favorable safety trends compared to the state's older urban cores.</p>
+        </div>
+        <div class="region-card">
+          <h4>Coastal NC (Outer Banks)</h4>
+          <p>Direct hurricane and storm surge exposure June through November, with a much smaller year-round population than the Piedmont metros.</p>
+        </div>
+        <div class="region-card">
+          <h4>Western NC (Appalachians)</h4>
+          <p>Mountain terrain that showed real catastrophic flood risk in 2024's Hurricane Helene — a hazard that had been underappreciated in the region before that storm.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Check Hazard Data for North Carolina Metros</h2>
+      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Swap the ZIP for your own once you're on the tool page.</p>
+      <div class="tool-links">
+        <a href="/weather.html?zip=28202" class="tool-link">🌦️ Charlotte Weather &amp; Alerts</a>
+        <a href="/flood.html" class="tool-link">🌊 Check Flood Risk (Any NC ZIP)</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in North Carolina</h2>
+      <details class="faq-item">
+        <summary>Is North Carolina safe to live in?</summary>
+        <p>Charlotte, Raleigh-Durham, the coast, and the western mountains all have different safety and hazard profiles, so a single statewide answer doesn't tell you much. Look up your specific ZIP code and pair it with hazard data relevant to that region.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What part of North Carolina has the lowest crime?</summary>
+        <p>Based on the ZIP-level data in this tool, established residential neighborhoods like Myers Park in Charlotte and North Hills in Raleigh tend to show stronger safety scores than downtown cores, generally tracking with income and housing age.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What happened with Hurricane Helene in North Carolina?</summary>
+        <p>In September 2024, Hurricane Helene brought catastrophic, record-breaking flooding to western North Carolina, particularly around Asheville, killing over 100 people in the state and causing tens of billions of dollars in damage. It was a stark reminder that inland, mountainous areas can face severe flood risk from a storm's remnants, not just the coast.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Charlotte vs Raleigh: what's the safety difference?</summary>
+        <p>Both metros show similar patterns of established close-in neighborhoods scoring better than newer, still-developing areas, and both have grown quickly enough that safety scores can shift as new development continues. Charlotte's economy leans more toward banking and finance, while Raleigh-Durham is anchored by the tech and research-driven Research Triangle.</p>
+      </details>
+
       <div class="search-cta">
         <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
