@@ -58,29 +58,46 @@
     </div>
 
     <div class="method-card">
-      <span class="source-tag est-tag">Modeled Estimate · Not Official Statistics</span>
+      <span class="source-tag">Official Source · FBI Crime Data Explorer</span>
       <h2>Safety Scores &amp; Crime Rates</h2>
       <p>
-        <strong>Our safety scores and crime rate figures are statistical estimates, not official police data.</strong>
-        The United States has no unified, publicly available database of crime statistics at the ZIP code level — police
-        agencies report at the department or jurisdiction level, coverage is voluntary and incomplete, and ZIP codes don't
-        align with police district boundaries. Any website showing "crime by ZIP code" is modeling, whether it says so or not.
-        We say so.
+        <strong>Where we have FBI data, the crime figures are real, reported numbers, but they describe a whole city, not a ZIP code.</strong>
+        The FBI collects crime data from police departments, and there is no free public database of crime by ZIP code.
+        ZIP codes don't line up with police boundaries, and agency reporting is voluntary and sometimes incomplete. So for a
+        covered city, every ZIP in that city shows the same crime figures, and the page says so.
       </p>
-      <h3>How the estimates work</h3>
+      <h3>Where the numbers come from</h3>
       <p>
-        Our model assigns each ZIP code a baseline derived from the crime profile of its broader region (using the ZIP's
-        prefix, which groups geographically related areas), adjusted for population density patterns and urban/suburban/rural
-        classification. Violent and property crime figures are expressed per 100,000 residents to make areas comparable. The
-        Safety Score (0–100) and letter grade summarize these estimates relative to national patterns — a score of 64 means
-        the model places that ZIP as safer than roughly 64% of U.S. ZIP codes.
+        For covered cities we pull offense counts for the city's police department from the FBI's Crime Data Explorer
+        (summarized UCR/NIBRS data) and refresh them monthly. We use the most recent 12 months that have settled. Police
+        departments report with a delay and the newest months are often partly filled in, so we stop four months before the
+        current date and measure every city over the same window. Rates are per 100,000 residents, using the department's own
+        reported population, and each is compared with the U.S. rate for the same 12 months. Covered cities today: Houston,
+        New York City, Los Angeles, Phoenix, Philadelphia, San Antonio, San Diego, Dallas and San Jose. Chicago is being verified
+        before we publish its figures.
       </p>
-      <h3>What the estimates are good for — and not</h3>
+      <h3>How the Safety Score is calculated</h3>
       <p>
-        These estimates are useful for getting a general sense of how an area compares to national patterns and for
-        side-by-side comparisons of regions. They are <em>not</em> suitable for insurance, legal, lending, or security
-        decisions, and they cannot capture block-by-block variation within a ZIP code. For official statistics, we recommend
-        the FBI's Crime Data Explorer and your local police department's published reports, both linked from our
+        <strong>Score = 100 ÷ (1 + crime index).</strong> The crime index is 70% violent crime and 30% property crime. Each part is
+        the city's rate divided by the U.S. rate for the same period. A city exactly at the U.S. average has an index of 1.0 and a
+        score of 50; a city with twice the U.S. rate in both categories has an index of 2.0 and a score of 33. The letter grade and
+        Risk Level are bands of that score. Because large cities generally report more crime per resident than the national
+        average, which includes many small towns and suburbs, most big cities score below 50. The year-over-year trend compares
+        total reported violent and property offenses in the latest 12 months with the 12 months before.
+      </p>
+      <h3>Everywhere else: labeled estimates</h3>
+      <p>
+        For ZIP codes outside our covered cities we show a rough regional estimate based on the ZIP's three-digit prefix. It is not
+        a measurement for that ZIP, so the page labels it "Estimate" and every ZIP in the same region gets the same figures. We
+        don't show a trend for estimated areas. We're adding FBI city data for more cities over time.
+      </p>
+      <h3>What the numbers are good for — and not</h3>
+      <p>
+        City-level crime rates help you compare cities and see whether reported crime is rising or falling. They are
+        <em>not</em> suitable for insurance, legal, lending, or security decisions, and they can't capture differences between
+        neighborhoods or blocks. Reporting changes can also move the numbers: a department that changes how it classifies or
+        submits offenses can show a jump or drop that isn't a real change in crime. For official statistics, see the FBI's Crime
+        Data Explorer and your local police department's published reports, both linked from our
         <a href="/about.html">About page</a>.
       </p>
     </div>
@@ -186,8 +203,8 @@
       <h2>Corrections &amp; Updates</h2>
       <p>
         Live data (weather, earthquakes, flood alerts, river gauges) refreshes on every search. Census figures update when
-        the Census Bureau publishes new ACS releases, typically annually. Our regional crime estimates are reviewed and
-        recalibrated periodically. If you believe any figure on this site is wrong or misleading, we genuinely want to know —
+        the Census Bureau publishes new ACS releases, typically annually. Our FBI crime figures are refreshed monthly, and the regional
+        estimates are reviewed periodically. If you believe any figure on this site is wrong or misleading, we genuinely want to know —
         reach out via the contact information on our <a href="/about.html">About page</a> and we'll investigate.
       </p>
     </div>

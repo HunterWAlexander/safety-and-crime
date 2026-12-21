@@ -1,0 +1,303 @@
+/**
+ * FBI Crime Data Pull Script — SafetyAndCrime.com
+ * ------------------------------------------------
+ * Pulls real FBI UCR/NIBRS crime data for a list of agencies (police departments)
+ * and saves it to one JSON file you commit to your repo and load statically from
+ * script.js. This does NOT run live per visitor: you (or a GitHub Action) run it
+ * periodically (monthly is plenty).
+ *
+ * REQUIREMENTS: Node.js 18+ (built-in fetch, no npm install).
+ *
+ * HOW TO RUN (from the repo root):
+ *   node scripts/pull-fbi-data.js
+ *
+ * Output (in the folder you ran it from):
+ *   fbi-crime-data.json   the cleaned numbers for the site
+ *   fbi-raw-sample.json   one raw API response, for debugging
+ *
+ * THE API KEY IS NOT STORED IN THIS FILE. Put it in scripts/fbi-key.txt (just the key,
+ * one line, nothing else). That file is in .gitignore so it never goes to GitHub.
+ * On GitHub Actions the key comes from the FBI_API_KEY secret instead.
+ *
+ * HOW THE NUMBERS ARE BUILT
+ *   The API returns one row per month, and fills months the FBI hasn't published
+ *   yet with zeros. So we first find the last month that really has data
+ *   ("data_through"), then total the 12 months ending there (trailing 12 months,
+ *   "ttm") and the 12 months before that, to get a year-over-year change.
+ *   Rates are per 100,000 residents, calculated from the agency's own population.
+ */
+
+const fs = require("fs");
+
+// Key lookup order: 1) FBI_API_KEY environment variable (used by GitHub Actions),
+// 2) a local file scripts/fbi-key.txt containing just the key (listed in .gitignore, never committed)
+function loadKey() {
+  if (process.env.FBI_API_KEY) return process.env.FBI_API_KEY.trim();
+  const path = require("path");
+  for (const p of [path.join(__dirname, "fbi-key.txt"), path.join(process.cwd(), "scripts", "fbi-key.txt")]) {
+    try {
+      const k = fs.readFileSync(p, "utf8").trim();
+      if (k) return k;
+    } catch (e) { /* try next */ }
+  }
+  return "PASTE_YOUR_REAL_KEY_HERE";
+}
+const API_KEY = loadKey(); // free key: https://api.data.gov/signup/
+const BASE = "https://api.usa.gov/crime/fbi/cde/summarized/agency";
+
+// Police departments report to the FBI late, so the newest months are only partly filled in.
+// We stop this many months before today so every city is measured over the same settled window.
+const LAG_MONTHS = 4;
+
+// V must stay first: it decides the "last month with real data" for every offense.
+const OFFENSES = ["V", "P", "HOM", "RPE", "ROB", "ASS", "BUR", "LAR", "MVT", "ARS"];
+
+const OFFENSE_LABELS = {
+  V: "violent_crime",
+  P: "property_crime",
+  HOM: "homicide",
+  RPE: "rape",
+  ROB: "robbery",
+  ASS: "aggravated_assault",
+  BUR: "burglary",
+  LAR: "larceny_theft",
+  MVT: "motor_vehicle_theft",
+  ARS: "arson",
+};
+
+// ---- ADD YOUR AGENCIES HERE ----
+// city: how you group ZIPs on your pages
+// ori:  the agency's FBI ORI code (find via /cde/agency/byStateAbbr/{state})
+const AGENCIES = [
+  { city: "Houston", state: "TX", ori: "TXHPD0000" },
+  { city: "New York", state: "NY", ori: "NY0303000" },
+  { city: "Los Angeles", state: "CA", ori: "CA0194200" },
+  { city: "Chicago", state: "IL", ori: "ILCPD0000" },
+  { city: "Phoenix", state: "AZ", ori: "AZ0072300" },
+  { city: "Philadelphia", state: "PA", ori: "PAPEP0000" },
+  { city: "San Antonio", state: "TX", ori: "TXSPD0000" },
+  { city: "San Diego", state: "CA", ori: "CA0371100" },
+  { city: "Dallas", state: "TX", ori: "TXDPD0000" },
+  { city: "San Jose", state: "CA", ori: "CA0431300" },
+];
+
+// ---------- helpers ----------
+
+// "MM-YYYY" -> sortable number (YYYYMM)
+const monthNum = (k) => {
+  const [m, y] = k.split("-").map(Number);
+  return y * 100 + m;
+};
+const sortMonths = (keys) => [...keys].sort((a, b) => monthNum(a) - monthNum(b));
+
+// Go forward/back n months from a "MM-YYYY" key, returns "MM-YYYY"
+function shiftMonth(key, n) {
+  const [m, y] = key.split("-").map(Number);
+  const idx = y * 12 + (m - 1) + n;
+  const ny = Math.floor(idx / 12);
+  const nm = (idx % 12) + 1;
+  return `${String(nm).padStart(2, "0")}-${ny}`;
+}
+
+// The 12 month keys ending at `end` (shifted back by monthsBack)
+function windowKeys(end, monthsBack = 0) {
+  const last = shiftMonth(end, -monthsBack);
+  return Array.from({ length: 12 }, (_, i) => shiftMonth(last, -11 + i));
+}
+
+function sumKeys(obj, keys) {
+  let total = 0;
+  let missing = 0;
+  for (const k of keys) {
+    const v = obj?.[k];
+    if (typeof v === "number") total += v;
+    else missing++;
+  }
+  return { total, missing };
+}
+
+function getDateRange() {
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  // 6 years back so we always have two full 12-month windows plus history
+  return { from: `${mm}-${now.getFullYear() - 6}`, to: `${mm}-${now.getFullYear()}` };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const round = (n, d = 2) => (n == null ? null : Math.round(n * 10 ** d) / 10 ** d);
+
+// ---------- parsing ----------
+
+// Find the agency / state labels inside one API response
+function findLabels(json) {
+  const actuals = json.offenses?.actuals ?? {};
+  const rates = json.offenses?.rates ?? {};
+  const agencyKey = Object.keys(actuals).find((k) => k.endsWith(" Offenses"));
+  const agency = agencyKey?.replace(" Offenses", "");
+  const stateKey = Object.keys(rates).find(
+    (k) => k.endsWith(" Offenses") && k !== agencyKey && !k.startsWith("United States")
+  );
+  const state = stateKey?.replace(" Offenses", "") ?? null;
+  return { agency, state };
+}
+
+// Last month with real data: the latest month at or before `maxMonth` where the agency
+// reported a count > 0. (Months after maxMonth are too fresh to trust.)
+function findDataThrough(actualsOffenses, maxMonth = null) {
+  const months = sortMonths(Object.keys(actualsOffenses));
+  for (let i = months.length - 1; i >= 0; i--) {
+    if (maxMonth && monthNum(months[i]) > monthNum(maxMonth)) continue;
+    if (actualsOffenses[months[i]] > 0) return months[i];
+  }
+  return null;
+}
+
+// "MM-YYYY" for the newest month we trust: LAG_MONTHS before today
+function settledCutoff() {
+  const now = new Date();
+  const thisMonth = `${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+  return shiftMonth(thisMonth, -LAG_MONTHS);
+}
+
+// Turn one offense response into clean numbers, using a fixed `through` month
+function summarize(json, labels, through) {
+  const actuals = json.offenses.actuals[`${labels.agency} Offenses`] ?? {};
+  const clearances = json.offenses.actuals[`${labels.agency} Clearances`] ?? {};
+  const stateRates = labels.state ? json.offenses.rates[`${labels.state} Offenses`] ?? {} : {};
+  const usRates = json.offenses.rates["United States Offenses"] ?? {};
+  const pop = json.populations?.population?.[labels.agency] ?? {};
+
+  const ttmKeys = windowKeys(through, 0);
+  const priorKeys = windowKeys(through, 12);
+
+  const ttm = sumKeys(actuals, ttmKeys);
+  const prior = sumKeys(actuals, priorKeys);
+  const population = pop[through] ?? null;
+
+  // Full calendar years that are completely published
+  const years = {};
+  const allYears = [...new Set(Object.keys(actuals).map((k) => Number(k.split("-")[1])))].sort();
+  for (const y of allYears) {
+    const keys = Array.from({ length: 12 }, (_, i) => `${String(i + 1).padStart(2, "0")}-${y}`);
+    if (keys.every((k) => monthNum(k) <= monthNum(through)) && keys.every((k) => typeof actuals[k] === "number")) {
+      years[y] = sumKeys(actuals, keys).total;
+    }
+  }
+
+  return {
+    ttm_count: ttm.total,
+    prior_ttm_count: prior.total,
+    yoy_change_pct: prior.total > 0 ? round(((ttm.total - prior.total) / prior.total) * 100, 1) : null,
+    ttm_rate_per_100k: population ? round((ttm.total / population) * 100000, 1) : null,
+    state_ttm_rate_per_100k: round(sumKeys(stateRates, ttmKeys).total, 1),
+    us_ttm_rate_per_100k: round(sumKeys(usRates, ttmKeys).total, 1),
+    clearances_ttm: sumKeys(clearances, ttmKeys).total,
+    full_years: years,
+    months_missing_in_ttm: ttm.missing,
+  };
+}
+
+function extractPopulation(json, labels, through) {
+  const pop = json.populations?.population?.[labels.agency]?.[through] ?? null;
+  const part = json.populations?.participated_population?.[labels.agency]?.[through] ?? null;
+  return {
+    population: pop,
+    coverage_pct: pop && part ? round((part / pop) * 100, 1) : null,
+  };
+}
+
+// ---------- pulling ----------
+
+let rawSaved = false;
+
+async function fetchOffense(ori, code, range) {
+  const url = `${BASE}/${ori}/${code}?from=${range.from}&to=${range.to}&API_KEY=${API_KEY}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function pullAgency(agency, range) {
+  console.log(`\nPulling data for ${agency.city} (${agency.ori})...`);
+  const out = {
+    city: agency.city,
+    state: agency.state,
+    ori: agency.ori,
+    agency_name: null,
+    data_through: null,
+    population: null,
+    coverage_pct: null,
+    offenses: {},
+    pulled_at: new Date().toISOString(),
+  };
+
+  let labels = null;
+  let through = null;
+
+  for (const code of OFFENSES) {
+    const label = OFFENSE_LABELS[code];
+    try {
+      const json = await fetchOffense(agency.ori, code, range);
+
+      if (!rawSaved) {
+        fs.writeFileSync("fbi-raw-sample.json", JSON.stringify(json, null, 2));
+        rawSaved = true;
+      }
+
+      if (!labels) {
+        labels = findLabels(json);
+        if (!labels.agency) {
+          console.log("  Couldn't find agency data in the response. Check fbi-raw-sample.json.");
+          break;
+        }
+        out.agency_name = labels.agency;
+      }
+
+      // Decide the cutoff month once, from violent crime (first offense in the list)
+      if (!through) {
+        through = findDataThrough(json.offenses.actuals[`${labels.agency} Offenses`] ?? {}, settledCutoff());
+        if (!through) {
+          console.log("  No months with data found for this agency.");
+          break;
+        }
+        out.data_through = through;
+        Object.assign(out, extractPopulation(json, labels, through));
+        console.log(`  Latest month with real data: ${through}`);
+      }
+
+      const s = summarize(json, labels, through);
+      out.offenses[label] = s;
+      console.log(
+        `  ${label}: ${s.ttm_count} in last 12 months (${s.ttm_rate_per_100k}/100k, ` +
+          `${s.yoy_change_pct ?? "n/a"}% vs prior yr, state ${s.state_ttm_rate_per_100k}, US ${s.us_ttm_rate_per_100k})`
+      );
+    } catch (err) {
+      console.log(`  ${label}: error - ${err.message}`);
+    }
+    await sleep(300); // be polite to the API
+  }
+  return out;
+}
+
+async function main() {
+  if (API_KEY === "PASTE_YOUR_REAL_KEY_HERE") {
+    console.error("\nNo API key found. Create scripts/fbi-key.txt containing just your key (or set FBI_API_KEY).\n");
+    process.exit(1);
+  }
+  const range = getDateRange();
+  console.log(`Date range: ${range.from} to ${range.to}`);
+  console.log(`Agencies to pull: ${AGENCIES.length}`);
+  console.log(`Settled-data cutoff: ${settledCutoff()} (${LAG_MONTHS} months back)`);
+
+  const output = {};
+  for (const agency of AGENCIES) {
+    output[agency.ori] = await pullAgency(agency, range);
+  }
+  fs.writeFileSync("fbi-crime-data.json", JSON.stringify(output, null, 2));
+  console.log(`\nDone. Saved to fbi-crime-data.json (${AGENCIES.length} agencies)`);
+}
+
+// Lets us test the parsing on a saved response without calling the API
+module.exports = { findLabels, findDataThrough, settledCutoff, summarize, extractPopulation };
+
+if (require.main === module) main();

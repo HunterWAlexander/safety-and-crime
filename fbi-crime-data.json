@@ -1,0 +1,1782 @@
+{
+  "TXHPD0000": {
+    "city": "Houston",
+    "state": "TX",
+    "ori": "TXHPD0000",
+    "agency_name": "Houston Police Department",
+    "data_through": "08-2026",
+    "population": 2413559,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 18948,
+        "prior_ttm_count": 23641,
+        "yoy_change_pct": -19.9,
+        "ttm_rate_per_100k": 785.1,
+        "state_ttm_rate_per_100k": 329,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 5276,
+        "full_years": {
+          "2021": 28858,
+          "2022": 26403,
+          "2023": 25529,
+          "2024": 26810,
+          "2025": 21429
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 87441,
+        "prior_ttm_count": 95805,
+        "yoy_change_pct": -8.7,
+        "ttm_rate_per_100k": 3622.9,
+        "state_ttm_rate_per_100k": 1693.6,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 4487,
+        "full_years": {
+          "2021": 97075,
+          "2022": 105569,
+          "2023": 104888,
+          "2024": 100378,
+          "2025": 92618
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 204,
+        "prior_ttm_count": 317,
+        "yoy_change_pct": -35.6,
+        "ttm_rate_per_100k": 8.5,
+        "state_ttm_rate_per_100k": 4.1,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 172,
+        "full_years": {
+          "2021": 475,
+          "2022": 437,
+          "2023": 354,
+          "2024": 334,
+          "2025": 275
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 1258,
+        "prior_ttm_count": 1556,
+        "yoy_change_pct": -19.2,
+        "ttm_rate_per_100k": 52.1,
+        "state_ttm_rate_per_100k": 48.6,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 350,
+        "full_years": {
+          "2021": 1386,
+          "2022": 1320,
+          "2023": 1546,
+          "2024": 1761,
+          "2025": 1415
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 3892,
+        "prior_ttm_count": 5540,
+        "yoy_change_pct": -29.7,
+        "ttm_rate_per_100k": 161.3,
+        "state_ttm_rate_per_100k": 45.4,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 629,
+        "full_years": {
+          "2021": 7756,
+          "2022": 6977,
+          "2023": 6820,
+          "2024": 6361,
+          "2025": 4860
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 13594,
+        "prior_ttm_count": 16228,
+        "yoy_change_pct": -16.2,
+        "ttm_rate_per_100k": 563.2,
+        "state_ttm_rate_per_100k": 230.9,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 4125,
+        "full_years": {
+          "2021": 19241,
+          "2022": 17669,
+          "2023": 16809,
+          "2024": 18354,
+          "2025": 14879
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 10800,
+        "prior_ttm_count": 12907,
+        "yoy_change_pct": -16.3,
+        "ttm_rate_per_100k": 447.5,
+        "state_ttm_rate_per_100k": 228.3,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 651,
+        "full_years": {
+          "2021": 14813,
+          "2022": 15105,
+          "2023": 14036,
+          "2024": 15028,
+          "2025": 11768
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 65372,
+        "prior_ttm_count": 69062,
+        "yoy_change_pct": -5.3,
+        "ttm_rate_per_100k": 2708.5,
+        "state_ttm_rate_per_100k": 1243.2,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 3042,
+        "full_years": {
+          "2021": 66096,
+          "2022": 72549,
+          "2023": 70330,
+          "2024": 68710,
+          "2025": 68049
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 11130,
+        "prior_ttm_count": 13621,
+        "yoy_change_pct": -18.3,
+        "ttm_rate_per_100k": 461.1,
+        "state_ttm_rate_per_100k": 214.9,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 765,
+        "full_years": {
+          "2021": 15698,
+          "2022": 17455,
+          "2023": 20124,
+          "2024": 16404,
+          "2025": 12609
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 139,
+        "prior_ttm_count": 215,
+        "yoy_change_pct": -35.3,
+        "ttm_rate_per_100k": 5.8,
+        "state_ttm_rate_per_100k": 7.2,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 29,
+        "full_years": {
+          "2021": 468,
+          "2022": 460,
+          "2023": 398,
+          "2024": 236,
+          "2025": 192
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:46:57.468Z"
+  },
+  "NY0303000": {
+    "city": "New York",
+    "state": "NY",
+    "ori": "NY0303000",
+    "agency_name": "New York City Police Department",
+    "data_through": "08-2026",
+    "population": 8496850,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 52493,
+        "prior_ttm_count": 57042,
+        "yoy_change_pct": -8,
+        "ttm_rate_per_100k": 617.8,
+        "state_ttm_rate_per_100k": 379.7,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 37830,
+        "full_years": {
+          "2021": 0,
+          "2022": 61293,
+          "2023": 55866,
+          "2024": 57638,
+          "2025": 56133
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 184415,
+        "prior_ttm_count": 198999,
+        "yoy_change_pct": -7.3,
+        "ttm_rate_per_100k": 2170.4,
+        "state_ttm_rate_per_100k": 1622.2,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 55714,
+        "full_years": {
+          "2021": 0,
+          "2022": 176361,
+          "2023": 200121,
+          "2024": 200536,
+          "2025": 195640
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 246,
+        "prior_ttm_count": 341,
+        "yoy_change_pct": -27.9,
+        "ttm_rate_per_100k": 2.9,
+        "state_ttm_rate_per_100k": 2.4,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 214,
+        "full_years": {
+          "2021": 0,
+          "2022": 438,
+          "2023": 405,
+          "2024": 368,
+          "2025": 289
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 1780,
+        "prior_ttm_count": 3690,
+        "yoy_change_pct": -51.8,
+        "ttm_rate_per_100k": 20.9,
+        "state_ttm_rate_per_100k": 18.2,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 917,
+        "full_years": {
+          "2021": 0,
+          "2022": 2619,
+          "2023": 2382,
+          "2024": 2307,
+          "2025": 3560
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 13688,
+        "prior_ttm_count": 15350,
+        "yoy_change_pct": -10.8,
+        "ttm_rate_per_100k": 161.1,
+        "state_ttm_rate_per_100k": 90.4,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 8412,
+        "full_years": {
+          "2021": 0,
+          "2022": 17433,
+          "2023": 16805,
+          "2024": 16567,
+          "2025": 14913
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 36779,
+        "prior_ttm_count": 37661,
+        "yoy_change_pct": -2.3,
+        "ttm_rate_per_100k": 432.9,
+        "state_ttm_rate_per_100k": 268.7,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 28287,
+        "full_years": {
+          "2021": 0,
+          "2022": 40803,
+          "2023": 36274,
+          "2024": 38396,
+          "2025": 37371
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 11598,
+        "prior_ttm_count": 13093,
+        "yoy_change_pct": -11.4,
+        "ttm_rate_per_100k": 136.5,
+        "state_ttm_rate_per_100k": 123,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 6152,
+        "full_years": {
+          "2021": 0,
+          "2022": 14553,
+          "2023": 13791,
+          "2024": 13228,
+          "2025": 12814
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 157378,
+        "prior_ttm_count": 168964,
+        "yoy_change_pct": -6.9,
+        "ttm_rate_per_100k": 1852.2,
+        "state_ttm_rate_per_100k": 1359.1,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 46722,
+        "full_years": {
+          "2021": 0,
+          "2022": 147831,
+          "2023": 166861,
+          "2024": 169663,
+          "2025": 166550
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 14855,
+        "prior_ttm_count": 16208,
+        "yoy_change_pct": -8.3,
+        "ttm_rate_per_100k": 174.8,
+        "state_ttm_rate_per_100k": 133.5,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 2607,
+        "full_years": {
+          "2021": 0,
+          "2022": 13977,
+          "2023": 18558,
+          "2024": 16775,
+          "2025": 15623
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 584,
+        "prior_ttm_count": 734,
+        "yoy_change_pct": -20.4,
+        "ttm_rate_per_100k": 6.9,
+        "state_ttm_rate_per_100k": 6.5,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 233,
+        "full_years": {
+          "2021": 0,
+          "2022": 0,
+          "2023": 911,
+          "2024": 870,
+          "2025": 653
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:04.374Z"
+  },
+  "CA0194200": {
+    "city": "Los Angeles",
+    "state": "CA",
+    "ori": "CA0194200",
+    "agency_name": "Los Angeles Police Department",
+    "data_through": "08-2026",
+    "population": 3874484,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 25259,
+        "prior_ttm_count": 26518,
+        "yoy_change_pct": -4.7,
+        "ttm_rate_per_100k": 651.9,
+        "state_ttm_rate_per_100k": 411.8,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 9704,
+        "full_years": {
+          "2022": 31772,
+          "2023": 31047,
+          "2024": 26380,
+          "2025": 25978
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 81961,
+        "prior_ttm_count": 70886,
+        "yoy_change_pct": 15.6,
+        "ttm_rate_per_100k": 2115.4,
+        "state_ttm_rate_per_100k": 1669.4,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 5833,
+        "full_years": {
+          "2022": 105052,
+          "2023": 107956,
+          "2024": 55306,
+          "2025": 87524
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 224,
+        "prior_ttm_count": 222,
+        "yoy_change_pct": 0.9,
+        "ttm_rate_per_100k": 5.8,
+        "state_ttm_rate_per_100k": 3.1,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 183,
+        "full_years": {
+          "2022": 387,
+          "2023": 324,
+          "2024": 246,
+          "2025": 227
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 1414,
+        "prior_ttm_count": 1509,
+        "yoy_change_pct": -6.3,
+        "ttm_rate_per_100k": 36.5,
+        "state_ttm_rate_per_100k": 32.7,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 405,
+        "full_years": {
+          "2022": 2083,
+          "2023": 1945,
+          "2024": 1524,
+          "2025": 1443
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 7046,
+        "prior_ttm_count": 7385,
+        "yoy_change_pct": -4.6,
+        "ttm_rate_per_100k": 181.9,
+        "state_ttm_rate_per_100k": 85,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 1700,
+        "full_years": {
+          "2022": 9124,
+          "2023": 8711,
+          "2024": 7537,
+          "2025": 7224
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 16575,
+        "prior_ttm_count": 17402,
+        "yoy_change_pct": -4.8,
+        "ttm_rate_per_100k": 427.8,
+        "state_ttm_rate_per_100k": 291,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 7416,
+        "full_years": {
+          "2022": 20178,
+          "2023": 20067,
+          "2024": 17073,
+          "2025": 17084
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 10034,
+        "prior_ttm_count": 12809,
+        "yoy_change_pct": -21.7,
+        "ttm_rate_per_100k": 259,
+        "state_ttm_rate_per_100k": 225.1,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 1034,
+        "full_years": {
+          "2022": 15013,
+          "2023": 15385,
+          "2024": 13537,
+          "2025": 11993
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 54254,
+        "prior_ttm_count": 42537,
+        "yoy_change_pct": 27.5,
+        "ttm_rate_per_100k": 1400.3,
+        "state_ttm_rate_per_100k": 1165.8,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 3695,
+        "full_years": {
+          "2022": 62665,
+          "2023": 66798,
+          "2024": 31503,
+          "2025": 54871
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 17192,
+        "prior_ttm_count": 14999,
+        "yoy_change_pct": 14.6,
+        "ttm_rate_per_100k": 443.7,
+        "state_ttm_rate_per_100k": 262.6,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 922,
+        "full_years": {
+          "2022": 25493,
+          "2023": 25594,
+          "2024": 9879,
+          "2025": 20137
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 481,
+        "prior_ttm_count": 541,
+        "yoy_change_pct": -11.1,
+        "ttm_rate_per_100k": 12.4,
+        "state_ttm_rate_per_100k": 15.9,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 182,
+        "full_years": {
+          "2022": 1881,
+          "2023": 179,
+          "2024": 387,
+          "2025": 523
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:11.037Z"
+  },
+  "ILCPD0000": {
+    "city": "Chicago",
+    "state": "IL",
+    "ori": "ILCPD0000",
+    "agency_name": "Chicago Police Department",
+    "data_through": "04-2026",
+    "population": 2715488,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 10607,
+        "prior_ttm_count": 13411,
+        "yoy_change_pct": -20.9,
+        "ttm_rate_per_100k": 390.6,
+        "state_ttm_rate_per_100k": 247.4,
+        "us_ttm_rate_per_100k": 325.2,
+        "clearances_ttm": 1973,
+        "full_years": {
+          "2022": 14321,
+          "2023": 15952,
+          "2024": 14245,
+          "2025": 11417
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 77941,
+        "prior_ttm_count": 89209,
+        "yoy_change_pct": -12.6,
+        "ttm_rate_per_100k": 2870.2,
+        "state_ttm_rate_per_100k": 1519.5,
+        "us_ttm_rate_per_100k": 1505.7,
+        "clearances_ttm": 6461,
+        "full_years": {
+          "2022": 83242,
+          "2023": 90427,
+          "2024": 92088,
+          "2025": 80265
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 345,
+        "prior_ttm_count": 446,
+        "yoy_change_pct": -22.6,
+        "ttm_rate_per_100k": 12.7,
+        "state_ttm_rate_per_100k": 4.5,
+        "us_ttm_rate_per_100k": 4.2,
+        "clearances_ttm": 73,
+        "full_years": {
+          "2022": 604,
+          "2023": 499,
+          "2024": 461,
+          "2025": 346
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 1598,
+        "prior_ttm_count": 1617,
+        "yoy_change_pct": -1.2,
+        "ttm_rate_per_100k": 58.8,
+        "state_ttm_rate_per_100k": 45.9,
+        "us_ttm_rate_per_100k": 36.8,
+        "clearances_ttm": 127,
+        "full_years": {
+          "2022": 1374,
+          "2023": 1244,
+          "2024": 1551,
+          "2025": 1651
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 5178,
+        "prior_ttm_count": 7775,
+        "yoy_change_pct": -33.4,
+        "ttm_rate_per_100k": 190.7,
+        "state_ttm_rate_per_100k": 59,
+        "us_ttm_rate_per_100k": 47.3,
+        "clearances_ttm": 741,
+        "full_years": {
+          "2022": 8948,
+          "2023": 10840,
+          "2024": 8847,
+          "2025": 5672
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 3486,
+        "prior_ttm_count": 3573,
+        "yoy_change_pct": -2.4,
+        "ttm_rate_per_100k": 128.4,
+        "state_ttm_rate_per_100k": 138,
+        "us_ttm_rate_per_100k": 237,
+        "clearances_ttm": 1032,
+        "full_years": {
+          "2022": 3395,
+          "2023": 3369,
+          "2024": 3386,
+          "2025": 3748
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 5865,
+        "prior_ttm_count": 7341,
+        "yoy_change_pct": -20.1,
+        "ttm_rate_per_100k": 216,
+        "state_ttm_rate_per_100k": 156,
+        "us_ttm_rate_per_100k": 186.6,
+        "clearances_ttm": 453,
+        "full_years": {
+          "2022": 7626,
+          "2023": 7364,
+          "2024": 7778,
+          "2025": 6182
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 53389,
+        "prior_ttm_count": 60914,
+        "yoy_change_pct": -12.4,
+        "ttm_rate_per_100k": 1966.1,
+        "state_ttm_rate_per_100k": 1105.7,
+        "us_ttm_rate_per_100k": 1123.8,
+        "clearances_ttm": 5363,
+        "full_years": {
+          "2022": 54273,
+          "2023": 56411,
+          "2024": 61185,
+          "2025": 55692
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 18349,
+        "prior_ttm_count": 20504,
+        "yoy_change_pct": -10.5,
+        "ttm_rate_per_100k": 675.7,
+        "state_ttm_rate_per_100k": 248.6,
+        "us_ttm_rate_per_100k": 186,
+        "clearances_ttm": 601,
+        "full_years": {
+          "2022": 21191,
+          "2023": 26483,
+          "2024": 22663,
+          "2025": 18027
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 338,
+        "prior_ttm_count": 450,
+        "yoy_change_pct": -24.9,
+        "ttm_rate_per_100k": 12.4,
+        "state_ttm_rate_per_100k": 9.3,
+        "us_ttm_rate_per_100k": 9.4,
+        "clearances_ttm": 44,
+        "full_years": {
+          "2022": 152,
+          "2023": 169,
+          "2024": 462,
+          "2025": 364
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:17.545Z"
+  },
+  "AZ0072300": {
+    "city": "Phoenix",
+    "state": "AZ",
+    "ori": "AZ0072300",
+    "agency_name": "Phoenix Police Department",
+    "data_through": "08-2026",
+    "population": 1688662,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 11957,
+        "prior_ttm_count": 12483,
+        "yoy_change_pct": -4.2,
+        "ttm_rate_per_100k": 708.1,
+        "state_ttm_rate_per_100k": 392,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 3531,
+        "full_years": {
+          "2022": 13515,
+          "2023": 13033,
+          "2024": 13296,
+          "2025": 11777
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 33393,
+        "prior_ttm_count": 35955,
+        "yoy_change_pct": -7.1,
+        "ttm_rate_per_100k": 1977.5,
+        "state_ttm_rate_per_100k": 1487.8,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 3464,
+        "full_years": {
+          "2022": 47787,
+          "2023": 41432,
+          "2024": 38892,
+          "2025": 34665
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 116,
+        "prior_ttm_count": 119,
+        "yoy_change_pct": -2.5,
+        "ttm_rate_per_100k": 6.9,
+        "state_ttm_rate_per_100k": 4.5,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 74,
+        "full_years": {
+          "2022": 217,
+          "2023": 191,
+          "2024": 139,
+          "2025": 127
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 1068,
+        "prior_ttm_count": 1028,
+        "yoy_change_pct": 3.9,
+        "ttm_rate_per_100k": 63.2,
+        "state_ttm_rate_per_100k": 40.8,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 60,
+        "full_years": {
+          "2022": 1105,
+          "2023": 1089,
+          "2024": 1069,
+          "2025": 1048
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 2242,
+        "prior_ttm_count": 2744,
+        "yoy_change_pct": -18.3,
+        "ttm_rate_per_100k": 132.8,
+        "state_ttm_rate_per_100k": 50.8,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 633,
+        "full_years": {
+          "2022": 3207,
+          "2023": 2803,
+          "2024": 3020,
+          "2025": 2415
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 8531,
+        "prior_ttm_count": 8592,
+        "yoy_change_pct": -0.7,
+        "ttm_rate_per_100k": 505.2,
+        "state_ttm_rate_per_100k": 295.9,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 2764,
+        "full_years": {
+          "2022": 8986,
+          "2023": 8950,
+          "2024": 9068,
+          "2025": 8187
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 4440,
+        "prior_ttm_count": 4665,
+        "yoy_change_pct": -4.8,
+        "ttm_rate_per_100k": 262.9,
+        "state_ttm_rate_per_100k": 164.4,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 445,
+        "full_years": {
+          "2022": 6266,
+          "2023": 5690,
+          "2024": 5274,
+          "2025": 4522
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 23657,
+        "prior_ttm_count": 24520,
+        "yoy_change_pct": -3.5,
+        "ttm_rate_per_100k": 1400.9,
+        "state_ttm_rate_per_100k": 1159.2,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 2659,
+        "full_years": {
+          "2022": 33631,
+          "2023": 26195,
+          "2024": 26308,
+          "2025": 24053
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 5130,
+        "prior_ttm_count": 6590,
+        "yoy_change_pct": -22.2,
+        "ttm_rate_per_100k": 303.8,
+        "state_ttm_rate_per_100k": 156.6,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 324,
+        "full_years": {
+          "2022": 7633,
+          "2023": 9364,
+          "2024": 7084,
+          "2025": 5933
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 166,
+        "prior_ttm_count": 180,
+        "yoy_change_pct": -7.8,
+        "ttm_rate_per_100k": 9.8,
+        "state_ttm_rate_per_100k": 7.6,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 36,
+        "full_years": {
+          "2022": 257,
+          "2023": 183,
+          "2024": 226,
+          "2025": 157
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:24.038Z"
+  },
+  "PAPEP0000": {
+    "city": "Philadelphia",
+    "state": "PA",
+    "ori": "PAPEP0000",
+    "agency_name": "Philadelphia Police Department",
+    "data_through": "08-2026",
+    "population": 1562379,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 12640,
+        "prior_ttm_count": 13453,
+        "yoy_change_pct": -6,
+        "ttm_rate_per_100k": 809,
+        "state_ttm_rate_per_100k": 225.7,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 5850,
+        "full_years": {
+          "2021": 15834,
+          "2022": 16394,
+          "2023": 15387,
+          "2024": 14212,
+          "2025": 13035
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 65336,
+        "prior_ttm_count": 68932,
+        "yoy_change_pct": -5.2,
+        "ttm_rate_per_100k": 4181.8,
+        "state_ttm_rate_per_100k": 1301.8,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 6410,
+        "full_years": {
+          "2021": 52140,
+          "2022": 68208,
+          "2023": 79431,
+          "2024": 71514,
+          "2025": 68065
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 193,
+        "prior_ttm_count": 239,
+        "yoy_change_pct": -19.2,
+        "ttm_rate_per_100k": 12.4,
+        "state_ttm_rate_per_100k": 4.2,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 163,
+        "full_years": {
+          "2021": 575,
+          "2022": 521,
+          "2023": 413,
+          "2024": 271,
+          "2025": 232
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 650,
+        "prior_ttm_count": 747,
+        "yoy_change_pct": -13,
+        "ttm_rate_per_100k": 41.6,
+        "state_ttm_rate_per_100k": 25.7,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 383,
+        "full_years": {
+          "2021": 938,
+          "2022": 874,
+          "2023": 795,
+          "2024": 760,
+          "2025": 690
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 3340,
+        "prior_ttm_count": 3838,
+        "yoy_change_pct": -13,
+        "ttm_rate_per_100k": 213.8,
+        "state_ttm_rate_per_100k": 42.1,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 1049,
+        "full_years": {
+          "2021": 4924,
+          "2022": 5808,
+          "2023": 5215,
+          "2024": 4259,
+          "2025": 3589
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 8457,
+        "prior_ttm_count": 8629,
+        "yoy_change_pct": -2,
+        "ttm_rate_per_100k": 541.3,
+        "state_ttm_rate_per_100k": 153.7,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 4255,
+        "full_years": {
+          "2021": 9397,
+          "2022": 9191,
+          "2023": 8964,
+          "2024": 8922,
+          "2025": 8524
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 4377,
+        "prior_ttm_count": 4780,
+        "yoy_change_pct": -8.4,
+        "ttm_rate_per_100k": 280.1,
+        "state_ttm_rate_per_100k": 97.9,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 989,
+        "full_years": {
+          "2021": 5907,
+          "2022": 6512,
+          "2023": 5666,
+          "2024": 4969,
+          "2025": 4671
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 45417,
+        "prior_ttm_count": 47415,
+        "yoy_change_pct": -4.2,
+        "ttm_rate_per_100k": 2906.9,
+        "state_ttm_rate_per_100k": 1015,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 4421,
+        "full_years": {
+          "2021": 36683,
+          "2022": 48428,
+          "2023": 49274,
+          "2024": 50170,
+          "2025": 46798
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 14980,
+        "prior_ttm_count": 16111,
+        "yoy_change_pct": -7,
+        "ttm_rate_per_100k": 958.8,
+        "state_ttm_rate_per_100k": 179.8,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 897,
+        "full_years": {
+          "2021": 8909,
+          "2022": 12733,
+          "2023": 23795,
+          "2024": 15651,
+          "2025": 16012
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 562,
+        "prior_ttm_count": 626,
+        "yoy_change_pct": -10.2,
+        "ttm_rate_per_100k": 36,
+        "state_ttm_rate_per_100k": 9.1,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 103,
+        "full_years": {
+          "2021": 641,
+          "2022": 535,
+          "2023": 696,
+          "2024": 724,
+          "2025": 584
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:30.402Z"
+  },
+  "TXSPD0000": {
+    "city": "San Antonio",
+    "state": "TX",
+    "ori": "TXSPD0000",
+    "agency_name": "San Antonio Police Department",
+    "data_through": "08-2026",
+    "population": 1549306,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 8301,
+        "prior_ttm_count": 8531,
+        "yoy_change_pct": -2.7,
+        "ttm_rate_per_100k": 535.8,
+        "state_ttm_rate_per_100k": 329,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 2156,
+        "full_years": {
+          "2021": 11220,
+          "2022": 13111,
+          "2023": 10443,
+          "2024": 9185,
+          "2025": 8262
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 57669,
+        "prior_ttm_count": 63237,
+        "yoy_change_pct": -8.8,
+        "ttm_rate_per_100k": 3722.2,
+        "state_ttm_rate_per_100k": 1693.6,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 4146,
+        "full_years": {
+          "2021": 61561,
+          "2022": 74788,
+          "2023": 80796,
+          "2024": 70664,
+          "2025": 60722
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 95,
+        "prior_ttm_count": 114,
+        "yoy_change_pct": -16.7,
+        "ttm_rate_per_100k": 6.1,
+        "state_ttm_rate_per_100k": 4.1,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 50,
+        "full_years": {
+          "2021": 164,
+          "2022": 233,
+          "2023": 163,
+          "2024": 126,
+          "2025": 106
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 1223,
+        "prior_ttm_count": 1273,
+        "yoy_change_pct": -3.9,
+        "ttm_rate_per_100k": 78.9,
+        "state_ttm_rate_per_100k": 48.6,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 158,
+        "full_years": {
+          "2021": 1385,
+          "2022": 1678,
+          "2023": 1537,
+          "2024": 1365,
+          "2025": 1261
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 1329,
+        "prior_ttm_count": 1435,
+        "yoy_change_pct": -7.4,
+        "ttm_rate_per_100k": 85.8,
+        "state_ttm_rate_per_100k": 45.4,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 307,
+        "full_years": {
+          "2021": 1723,
+          "2022": 1721,
+          "2023": 1795,
+          "2024": 1656,
+          "2025": 1380
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 5654,
+        "prior_ttm_count": 5709,
+        "yoy_change_pct": -1,
+        "ttm_rate_per_100k": 364.9,
+        "state_ttm_rate_per_100k": 230.9,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 1641,
+        "full_years": {
+          "2021": 7948,
+          "2022": 9479,
+          "2023": 6948,
+          "2024": 6038,
+          "2025": 5515
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 7009,
+        "prior_ttm_count": 7486,
+        "yoy_change_pct": -6.4,
+        "ttm_rate_per_100k": 452.4,
+        "state_ttm_rate_per_100k": 228.3,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 323,
+        "full_years": {
+          "2021": 7593,
+          "2022": 9360,
+          "2023": 8165,
+          "2024": 7573,
+          "2025": 7284
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 41830,
+        "prior_ttm_count": 45707,
+        "yoy_change_pct": -8.5,
+        "ttm_rate_per_100k": 2699.9,
+        "state_ttm_rate_per_100k": 1243.2,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 3432,
+        "full_years": {
+          "2021": 44778,
+          "2022": 52769,
+          "2023": 53306,
+          "2024": 50134,
+          "2025": 43756
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 8700,
+        "prior_ttm_count": 9891,
+        "yoy_change_pct": -12,
+        "ttm_rate_per_100k": 561.5,
+        "state_ttm_rate_per_100k": 214.9,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 366,
+        "full_years": {
+          "2021": 8912,
+          "2022": 12404,
+          "2023": 19092,
+          "2024": 12777,
+          "2025": 9534
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 130,
+        "prior_ttm_count": 153,
+        "yoy_change_pct": -15,
+        "ttm_rate_per_100k": 8.4,
+        "state_ttm_rate_per_100k": 7.2,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 25,
+        "full_years": {
+          "2021": 278,
+          "2022": 255,
+          "2023": 233,
+          "2024": 180,
+          "2025": 148
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:36.815Z"
+  },
+  "CA0371100": {
+    "city": "San Diego",
+    "state": "CA",
+    "ori": "CA0371100",
+    "agency_name": "San Diego Police Department",
+    "data_through": "08-2026",
+    "population": 1409432,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 5473,
+        "prior_ttm_count": 5453,
+        "yoy_change_pct": 0.4,
+        "ttm_rate_per_100k": 388.3,
+        "state_ttm_rate_per_100k": 411.8,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 2512,
+        "full_years": {
+          "2021": 5793,
+          "2022": 5984,
+          "2023": 5861,
+          "2024": 5761,
+          "2025": 5310
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 22074,
+        "prior_ttm_count": 21521,
+        "yoy_change_pct": 2.6,
+        "ttm_rate_per_100k": 1566.2,
+        "state_ttm_rate_per_100k": 1669.4,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 1338,
+        "full_years": {
+          "2021": 27900,
+          "2022": 25365,
+          "2023": 25246,
+          "2024": 23530,
+          "2025": 21941
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 38,
+        "prior_ttm_count": 26,
+        "yoy_change_pct": 46.2,
+        "ttm_rate_per_100k": 2.7,
+        "state_ttm_rate_per_100k": 3.1,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 30,
+        "full_years": {
+          "2021": 66,
+          "2022": 53,
+          "2023": 43,
+          "2024": 37,
+          "2025": 26
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 309,
+        "prior_ttm_count": 335,
+        "yoy_change_pct": -7.8,
+        "ttm_rate_per_100k": 21.9,
+        "state_ttm_rate_per_100k": 32.7,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 23,
+        "full_years": {
+          "2021": 515,
+          "2022": 439,
+          "2023": 324,
+          "2024": 312,
+          "2025": 339
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 933,
+        "prior_ttm_count": 855,
+        "yoy_change_pct": 9.1,
+        "ttm_rate_per_100k": 66.2,
+        "state_ttm_rate_per_100k": 85,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 333,
+        "full_years": {
+          "2021": 1106,
+          "2022": 1292,
+          "2023": 1206,
+          "2024": 1069,
+          "2025": 848
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 4193,
+        "prior_ttm_count": 4237,
+        "yoy_change_pct": -1,
+        "ttm_rate_per_100k": 297.5,
+        "state_ttm_rate_per_100k": 291,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 2126,
+        "full_years": {
+          "2021": 4106,
+          "2022": 4200,
+          "2023": 4288,
+          "2024": 4343,
+          "2025": 4097
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 1708,
+        "prior_ttm_count": 2404,
+        "yoy_change_pct": -29,
+        "ttm_rate_per_100k": 121.2,
+        "state_ttm_rate_per_100k": 225.1,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 300,
+        "full_years": {
+          "2021": 3544,
+          "2022": 3308,
+          "2023": 2802,
+          "2024": 2629,
+          "2025": 2071
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 16565,
+        "prior_ttm_count": 14495,
+        "yoy_change_pct": 14.3,
+        "ttm_rate_per_100k": 1175.3,
+        "state_ttm_rate_per_100k": 1165.8,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 643,
+        "full_years": {
+          "2021": 17617,
+          "2022": 15198,
+          "2023": 15509,
+          "2024": 15249,
+          "2025": 15538
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 3679,
+        "prior_ttm_count": 4479,
+        "yoy_change_pct": -17.9,
+        "ttm_rate_per_100k": 261,
+        "state_ttm_rate_per_100k": 262.6,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 336,
+        "full_years": {
+          "2021": 6583,
+          "2022": 6683,
+          "2023": 6797,
+          "2024": 5515,
+          "2025": 4208
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 122,
+        "prior_ttm_count": 143,
+        "yoy_change_pct": -14.7,
+        "ttm_rate_per_100k": 8.7,
+        "state_ttm_rate_per_100k": 15.9,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 59,
+        "full_years": {
+          "2021": 156,
+          "2022": 176,
+          "2023": 138,
+          "2024": 137,
+          "2025": 124
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:43.393Z"
+  },
+  "TXDPD0000": {
+    "city": "Dallas",
+    "state": "TX",
+    "ori": "TXDPD0000",
+    "agency_name": "Dallas Police Department",
+    "data_through": "08-2026",
+    "population": 1331217,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 7340,
+        "prior_ttm_count": 7963,
+        "yoy_change_pct": -7.8,
+        "ttm_rate_per_100k": 551.4,
+        "state_ttm_rate_per_100k": 329,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 2409,
+        "full_years": {
+          "2021": 11183,
+          "2022": 10257,
+          "2023": 9027,
+          "2024": 8751,
+          "2025": 7683
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 39915,
+        "prior_ttm_count": 41581,
+        "yoy_change_pct": -4,
+        "ttm_rate_per_100k": 2998.4,
+        "state_ttm_rate_per_100k": 1693.6,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 1775,
+        "full_years": {
+          "2021": 46993,
+          "2022": 49223,
+          "2023": 52642,
+          "2024": 45114,
+          "2025": 40987
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 144,
+        "prior_ttm_count": 135,
+        "yoy_change_pct": 6.7,
+        "ttm_rate_per_100k": 10.8,
+        "state_ttm_rate_per_100k": 4.1,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 97,
+        "full_years": {
+          "2021": 210,
+          "2022": 212,
+          "2023": 244,
+          "2024": 181,
+          "2025": 140
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 371,
+        "prior_ttm_count": 428,
+        "yoy_change_pct": -13.3,
+        "ttm_rate_per_100k": 27.9,
+        "state_ttm_rate_per_100k": 48.6,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 122,
+        "full_years": {
+          "2021": 631,
+          "2022": 553,
+          "2023": 561,
+          "2024": 508,
+          "2025": 376
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 1811,
+        "prior_ttm_count": 2082,
+        "yoy_change_pct": -13,
+        "ttm_rate_per_100k": 136,
+        "state_ttm_rate_per_100k": 45.4,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 442,
+        "full_years": {
+          "2021": 2444,
+          "2022": 2178,
+          "2023": 2133,
+          "2024": 2235,
+          "2025": 2020
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 5014,
+        "prior_ttm_count": 5318,
+        "yoy_change_pct": -5.7,
+        "ttm_rate_per_100k": 376.6,
+        "state_ttm_rate_per_100k": 230.9,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 1748,
+        "full_years": {
+          "2021": 7898,
+          "2022": 7314,
+          "2023": 6089,
+          "2024": 5827,
+          "2025": 5147
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 5464,
+        "prior_ttm_count": 5752,
+        "yoy_change_pct": -5,
+        "ttm_rate_per_100k": 410.5,
+        "state_ttm_rate_per_100k": 228.3,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 312,
+        "full_years": {
+          "2021": 6958,
+          "2022": 6803,
+          "2023": 6197,
+          "2024": 6187,
+          "2025": 5652
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 25000,
+        "prior_ttm_count": 23639,
+        "yoy_change_pct": 5.8,
+        "ttm_rate_per_100k": 1878,
+        "state_ttm_rate_per_100k": 1243.2,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 1019,
+        "full_years": {
+          "2021": 27980,
+          "2022": 28931,
+          "2023": 27837,
+          "2024": 24218,
+          "2025": 24015
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 9298,
+        "prior_ttm_count": 12046,
+        "yoy_change_pct": -22.8,
+        "ttm_rate_per_100k": 698.5,
+        "state_ttm_rate_per_100k": 214.9,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 410,
+        "full_years": {
+          "2021": 11818,
+          "2022": 13299,
+          "2023": 18457,
+          "2024": 14558,
+          "2025": 11168
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 153,
+        "prior_ttm_count": 144,
+        "yoy_change_pct": 6.3,
+        "ttm_rate_per_100k": 11.5,
+        "state_ttm_rate_per_100k": 7.2,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 34,
+        "full_years": {
+          "2021": 237,
+          "2022": 190,
+          "2023": 151,
+          "2024": 151,
+          "2025": 152
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:50.391Z"
+  },
+  "CA0431300": {
+    "city": "San Jose",
+    "state": "CA",
+    "ori": "CA0431300",
+    "agency_name": "San Jose Police Department",
+    "data_through": "08-2026",
+    "population": 994435,
+    "coverage_pct": 100,
+    "offenses": {
+      "violent_crime": {
+        "ttm_count": 4557,
+        "prior_ttm_count": 5487,
+        "yoy_change_pct": -16.9,
+        "ttm_rate_per_100k": 458.3,
+        "state_ttm_rate_per_100k": 411.8,
+        "us_ttm_rate_per_100k": 316.6,
+        "clearances_ttm": 1833,
+        "full_years": {
+          "2022": 5046,
+          "2023": 6047,
+          "2024": 5850,
+          "2025": 5027
+        },
+        "months_missing_in_ttm": 0
+      },
+      "property_crime": {
+        "ttm_count": 23629,
+        "prior_ttm_count": 24597,
+        "yoy_change_pct": -3.9,
+        "ttm_rate_per_100k": 2376.1,
+        "state_ttm_rate_per_100k": 1669.4,
+        "us_ttm_rate_per_100k": 1452.6,
+        "clearances_ttm": 1619,
+        "full_years": {
+          "2022": 25539,
+          "2023": 24437,
+          "2024": 25273,
+          "2025": 23911
+        },
+        "months_missing_in_ttm": 0
+      },
+      "homicide": {
+        "ttm_count": 26,
+        "prior_ttm_count": 21,
+        "yoy_change_pct": 23.8,
+        "ttm_rate_per_100k": 2.6,
+        "state_ttm_rate_per_100k": 3.1,
+        "us_ttm_rate_per_100k": 3.9,
+        "clearances_ttm": 17,
+        "full_years": {
+          "2022": 35,
+          "2023": 35,
+          "2024": 26,
+          "2025": 23
+        },
+        "months_missing_in_ttm": 0
+      },
+      "rape": {
+        "ttm_count": 497,
+        "prior_ttm_count": 625,
+        "yoy_change_pct": -20.5,
+        "ttm_rate_per_100k": 50,
+        "state_ttm_rate_per_100k": 32.7,
+        "us_ttm_rate_per_100k": 35.5,
+        "clearances_ttm": 65,
+        "full_years": {
+          "2022": 894,
+          "2023": 855,
+          "2024": 759,
+          "2025": 558
+        },
+        "months_missing_in_ttm": 0
+      },
+      "robbery": {
+        "ttm_count": 934,
+        "prior_ttm_count": 1270,
+        "yoy_change_pct": -26.5,
+        "ttm_rate_per_100k": 93.9,
+        "state_ttm_rate_per_100k": 85,
+        "us_ttm_rate_per_100k": 44.4,
+        "clearances_ttm": 344,
+        "full_years": {
+          "2022": 1264,
+          "2023": 1293,
+          "2024": 1346,
+          "2025": 1106
+        },
+        "months_missing_in_ttm": 0
+      },
+      "aggravated_assault": {
+        "ttm_count": 3100,
+        "prior_ttm_count": 3571,
+        "yoy_change_pct": -13.2,
+        "ttm_rate_per_100k": 311.7,
+        "state_ttm_rate_per_100k": 291,
+        "us_ttm_rate_per_100k": 232.8,
+        "clearances_ttm": 1407,
+        "full_years": {
+          "2022": 2853,
+          "2023": 3864,
+          "2024": 3719,
+          "2025": 3340
+        },
+        "months_missing_in_ttm": 0
+      },
+      "burglary": {
+        "ttm_count": 2890,
+        "prior_ttm_count": 3593,
+        "yoy_change_pct": -19.6,
+        "ttm_rate_per_100k": 290.6,
+        "state_ttm_rate_per_100k": 225.1,
+        "us_ttm_rate_per_100k": 176.2,
+        "clearances_ttm": 272,
+        "full_years": {
+          "2022": 3884,
+          "2023": 3619,
+          "2024": 4102,
+          "2025": 3369
+        },
+        "months_missing_in_ttm": 0
+      },
+      "larceny_theft": {
+        "ttm_count": 15882,
+        "prior_ttm_count": 15531,
+        "yoy_change_pct": 2.3,
+        "ttm_rate_per_100k": 1597.1,
+        "state_ttm_rate_per_100k": 1165.8,
+        "us_ttm_rate_per_100k": 1096.7,
+        "clearances_ttm": 1017,
+        "full_years": {
+          "2022": 15010,
+          "2023": 13324,
+          "2024": 14879,
+          "2025": 15190
+        },
+        "months_missing_in_ttm": 0
+      },
+      "motor_vehicle_theft": {
+        "ttm_count": 4704,
+        "prior_ttm_count": 5330,
+        "yoy_change_pct": -11.7,
+        "ttm_rate_per_100k": 473,
+        "state_ttm_rate_per_100k": 262.6,
+        "us_ttm_rate_per_100k": 171,
+        "clearances_ttm": 277,
+        "full_years": {
+          "2022": 6469,
+          "2023": 7320,
+          "2024": 6144,
+          "2025": 5177
+        },
+        "months_missing_in_ttm": 0
+      },
+      "arson": {
+        "ttm_count": 153,
+        "prior_ttm_count": 143,
+        "yoy_change_pct": 7,
+        "ttm_rate_per_100k": 15.4,
+        "state_ttm_rate_per_100k": 15.9,
+        "us_ttm_rate_per_100k": 8.8,
+        "clearances_ttm": 53,
+        "full_years": {
+          "2022": 176,
+          "2023": 174,
+          "2024": 148,
+          "2025": 175
+        },
+        "months_missing_in_ttm": 0
+      }
+    },
+    "pulled_at": "2026-12-20T18:47:57.186Z"
+  }
+}

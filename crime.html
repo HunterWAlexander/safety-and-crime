@@ -4,23 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ZIP Code Crime &amp; Safety Lookup | Safety &amp; Crime</title>
-  <meta name="description" content="Look up safety scores, violent crime rates, and property crime statistics for any U.S. ZIP code. Free, instant results with interactive map." />
+  <meta name="description" content="Look up FBI-reported crime rates and a safety score for major U.S. cities by ZIP code, plus Census population, home value and income. Areas without FBI city data are clearly labeled as estimates." />
   <meta name="keywords" content="zip code safety, crime by zip code, neighborhood safety score, is my neighborhood safe, crime statistics by zip code" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/crime.html" />
   <meta property="og:title" content="ZIP Code Crime & Safety Lookup | Safety & Crime" />
-  <meta property="og:description" content="Instant safety scores and crime statistics for any U.S. ZIP code. Free tool with interactive map." />
+  <meta property="og:description" content="FBI-reported crime rates and safety scores by city, with Census data for any U.S. ZIP code. Free tool with interactive map." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://safetyandcrime.com/crime.html" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ZIP Code Crime & Safety Lookup | Safety & Crime" />
-  <meta name="twitter:description" content="Instant safety scores and crime statistics for any U.S. ZIP code." />
+  <meta name="twitter:description" content="FBI-reported crime rates and safety scores by city, with Census data for any U.S. ZIP code." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Safety & Crime ZIP Lookup",
-    "description": "Look up safety scores and crime statistics for any U.S. ZIP code.",
+    "description": "Look up FBI-reported crime rates and safety scores by city, with Census data for any U.S. ZIP code.",
     "url": "https://safetyandcrime.com/crime.html",
     "applicationCategory": "UtilitiesApplication",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -92,6 +92,7 @@
 
         <!-- Stat Cards -->
         <section id="statSection" style="display:none;">
+          <div id="dataNotice" style="display:none;margin:0 0 12px;padding:10px 12px;border:1px solid #fde68a;border-radius:8px;font-size:12.5px;line-height:1.5;background:#fffbeb;color:#78350f;"></div>
           <div class="stat-cards">
 
             <!-- Safety Score -->
@@ -114,13 +115,14 @@
               <div class="expand-body" id="expand-safety">
                 <div class="expand-inner">
                   <div class="expand-row"><span>Risk level</span><span id="ex-safetyRisk">—</span></div>
-                  <div class="expand-row"><span>Safer than</span><span id="ex-safetyPct">—</span></div>
+                  <div class="expand-row"><span>Crime vs. U.S. avg</span><span id="ex-safetyPct">—</span></div>
                   <div class="expand-row"><span>Score range</span><span>0 – 100</span></div>
                   <div class="expand-bar-wrap">
                     <div class="expand-bar-label">Score position</div>
                     <div class="expand-bar-bg"><div class="expand-bar-fill" id="ex-safetyBar" style="width:0%"></div></div>
                     <div class="expand-bar-ends"><span>Dangerous</span><span>Very safe</span></div>
                   </div>
+                  <div class="expand-note" id="ex-safetyNote"></div>
                 </div>
               </div>
             </div>
@@ -134,7 +136,7 @@
               <div class="stat-body">
                 <div class="stat-label">Violent Crime</div>
                 <div class="stat-value red" id="statViolent">—</div>
-                <div class="stat-sub">per 100,000 people</div>
+                <div class="stat-sub" id="statViolentSub">per 100,000 people</div>
               </div>
               <div class="expand-body" id="expand-violent">
                 <div class="expand-inner">
@@ -156,7 +158,7 @@
               <div class="stat-body">
                 <div class="stat-label">Property Crime</div>
                 <div class="stat-value yellow" id="statProperty">—</div>
-                <div class="stat-sub">per 100,000 people</div>
+                <div class="stat-sub" id="statPropertySub">per 100,000 people</div>
               </div>
               <div class="expand-body" id="expand-property">
                 <div class="expand-inner">
@@ -183,9 +185,9 @@
               <div class="expand-body" id="expand-trend">
                 <div class="expand-inner">
                   <div class="expand-row"><span>Direction</span><span id="ex-trendDir">—</span></div>
-                  <div class="expand-row"><span>Est. change</span><span id="ex-trendChg">—</span></div>
-                  <div class="expand-row"><span>Based on</span><span>Regional data</span></div>
-                  <div class="expand-note">Trend is estimated based on regional crime patterns and historical FBI UCR data.</div>
+                  <div class="expand-row"><span>Change</span><span id="ex-trendChg">—</span></div>
+                  <div class="expand-row"><span>Based on</span><span id="ex-trendBasis">—</span></div>
+                  <div class="expand-note" id="ex-trendNote">We only show a crime trend where we have FBI city data.</div>
                 </div>
               </div>
             </div>
@@ -207,7 +209,7 @@
                   <div class="expand-row"><span>Density</span><span id="ex-popDensity">—</span></div>
                   <div class="expand-row"><span>Est. households</span><span id="ex-popHH">—</span></div>
                   <div class="expand-row"><span>Source</span><span id="ex-popSource">—</span></div>
-                  <div class="expand-note">Population estimates based on U.S. Census regional averages by ZIP prefix.</div>
+                  <div class="expand-note">Population comes from the U.S. Census Bureau (ACS 5-Year) for this ZIP when available; otherwise it is a regional estimate.</div>
                 </div>
               </div>
             </div>
@@ -288,14 +290,14 @@
               <div class="stat-body">
                 <div class="stat-label">Data Year</div>
                 <div class="stat-value" id="statYear">—</div>
-                <div class="stat-sub">Latest available data</div>
+                <div class="stat-sub" id="statYearSub">Latest available data</div>
               </div>
               <div class="expand-body" id="expand-year">
                 <div class="expand-inner">
-                  <div class="expand-row"><span>Source</span><span>FBI UCR Program</span></div>
-                  <div class="expand-row"><span>Coverage</span><span>~18,000 agencies</span></div>
-                  <div class="expand-row"><span>Method</span><span>Regional index</span></div>
-                  <div class="expand-note">Scores based on regional historical averages from FBI Uniform Crime Reporting data.</div>
+                  <div class="expand-row"><span>Source</span><span id="ex-yearSource">—</span></div>
+                  <div class="expand-row"><span>Coverage</span><span id="ex-yearCoverage">—</span></div>
+                  <div class="expand-row"><span>Method</span><span id="ex-yearMethod">—</span></div>
+                  <div class="expand-note" id="ex-yearNote"></div>
                 </div>
               </div>
             </div>
@@ -327,11 +329,12 @@
         <!-- Trend Chart -->
         <section class="card" id="trendSection" style="display:none;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="font-size:14px;font-weight:600;">Crime Index Trend</h3>
+            <h3 style="font-size:14px;font-weight:600;" id="trendTitle">Reported crimes per year</h3>
             <span id="trendYearRange" style="font-size:11px;color:#6b7280;"></span>
           </div>
           <div id="trendChartWrap" style="display:flex;align-items:flex-end;gap:8px;height:80px;padding:0 4px;"></div>
           <div id="trendYearLabels" style="display:flex;justify-content:space-between;margin-top:6px;padding:0 4px;"></div>
+          <div id="trendNote" style="font-size:11px;color:#6b7280;margin-top:10px;line-height:1.5;"></div>
         </section>
 
         <!-- Compare Panel -->
@@ -373,15 +376,23 @@
 
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">How is the Safety Score calculated? <span class="faq-arrow">›</span></button>
-            <div class="faq-a">The Safety Score (0–100) is a regional index based on FBI Uniform Crime Reporting (UCR) historical averages for each ZIP code region. Higher scores indicate safer areas relative to the national average.</div>
+            <div class="faq-a">For cities where we have FBI data, the Safety Score (0–100) is built from the city police department's reported violent and property crime rates over the last 12 months, compared with the U.S. rate for the same months. Violent crime counts for 70% and property crime for 30%. A city at the U.S. average scores about 50, and higher is safer. For areas without FBI city data, the score is a rough regional estimate and is labeled that way.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">How current is the data? <span class="faq-arrow">›</span></button>
-            <div class="faq-a">Our Regional Crime Index reflects the most recent FBI UCR data available. The current data year is 2026, based on regional historical averages and crime trend patterns.</div>
+            <div class="faq-a">For covered cities, the crime figures cover the 12 months ending about four months before today. Police departments report to the FBI with a delay, and the newest months are often incomplete, so we stop at a month that has settled. The exact month is shown on the Data Year card for every search.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">What does Risk Level mean? <span class="faq-arrow">›</span></button>
-            <div class="faq-a">Risk Level classifies ZIP codes into three categories: Low Risk (score 70–100) is safer than most U.S. ZIP codes. Medium Risk (40–69) is around the national average. High Risk (0–39) indicates higher crime rates than average.</div>
+            <div class="faq-a">Risk Level groups the score into three bands. Low Risk (70–100) means reported crime well below the U.S. average. Medium Risk (40–69) is around the national average. High Risk (0–39) means reported crime well above the U.S. average. For a covered city this describes the whole city, so it says little about a specific neighborhood.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Why do ZIP codes in the same city show the same crime numbers? <span class="faq-arrow">›</span></button>
+            <div class="faq-a">The FBI collects crime data from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, we show the city-wide figures for every ZIP in a covered city and say so on the page. Census figures such as population, home value and income are real and do differ by ZIP.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Which cities have real FBI data? <span class="faq-arrow">›</span></button>
+            <div class="faq-a">Right now: Houston, New York City, Los Angeles, Phoenix, Philadelphia, San Antonio, San Diego, Dallas and San Jose. Chicago is being verified. We're adding more cities over time. Any ZIP outside these cities shows a clearly labeled regional estimate.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">Can I compare multiple ZIP codes? <span class="faq-arrow">›</span></button>
@@ -473,7 +484,7 @@
           <span>Search any U.S. ZIP code for safety scores, crime rates, home values, and more. Tap › on any card for details.</span>
         </div>
         <footer class="footer card" style="margin-top:8px;">
-          <div>Data: <b>Regional Crime Index</b> · Based on FBI UCR &amp; Census historical averages · For informational purposes only.</div>
+          <div>Data: <b>FBI Crime Data Explorer</b> (city police departments) &amp; <b>U.S. Census</b> · Areas without FBI data show labeled estimates · For informational purposes only.</div>
           <div style="margin-top:8px;">
             <a href="/about.html" style="color:var(--green);font-size:12px;text-decoration:none;margin-right:12px;">About</a>
             <a href="/privacy.html" style="color:var(--green);font-size:12px;text-decoration:none;margin-right:12px;">Privacy Policy</a>
@@ -491,37 +502,39 @@
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
       Choosing where to live, work, or invest involves weighing many factors, and safety is consistently one of the most important
       considerations for individuals and families alike. SafetyAndCrime.com was built to make neighborhood safety research simple,
-      fast, and accessible to everyone — no subscriptions, no paywalls, no complicated reports. Just enter any U.S. ZIP code and get
-      an instant snapshot of the safety landscape in that area.
+      fast, and accessible to everyone — no subscriptions, no paywalls, no complicated reports. Enter any U.S. ZIP code and get
+      a snapshot of the safety landscape in that area, with real FBI crime figures wherever we have them and a clearly labeled
+      estimate where we don't.
     </p>
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
-      Our Regional Crime Index draws on historical patterns from the FBI's Uniform Crime Reporting (UCR) Program, which has tracked
-      crime data across more than 18,000 law enforcement agencies nationwide since 1930. While individual ZIP codes can vary year to
-      year, regional crime patterns tend to be far more stable, which is why we built our scoring model around broader geographic
-      trends rather than single-year snapshots that can be misleading.
+      Our crime figures come from the FBI's Crime Data Explorer, which collects offenses reported by thousands of law enforcement
+      agencies nationwide. That data is organized by police department, not by ZIP code, so for the cities we cover, a ZIP code shows
+      the numbers for the city's police jurisdiction as a whole. We use the most recent 12 months of settled data and compare each
+      city with the national rate for the same period. Single-month figures swing too much to be useful, and the newest months are
+      usually incomplete because departments report with a delay.
     </p>
 
     <h3 style="font-size:17px;font-weight:600;margin:24px 0 10px;">How We Calculate the Safety Score</h3>
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
-      Every ZIP code on our site receives a Safety Score between 0 and 100, where a higher number indicates a safer area relative to
-      the rest of the United States. This score is derived from a weighted combination of violent crime rates (assault, robbery,
-      and related offenses) and property crime rates (burglary, theft, and vehicle-related crimes) for that ZIP code's broader region.
-      Violent crime is weighted more heavily than property crime in our model, reflecting its greater impact on community wellbeing.
+      Each search receives a Safety Score between 0 and 100, where a higher number means lower reported crime relative to the rest of
+      the United States. For a covered city, the score combines the department's violent crime rate (homicide, rape, robbery and
+      aggravated assault) and property crime rate (burglary, larceny and vehicle theft). Each rate is divided by the U.S. rate for the
+      same 12 months, and the two ratios are blended with violent crime counting for 70% and property crime for 30%. A city exactly
+      at the U.S. average has a crime index of 1.0 and a score of 50.
     </p>
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
-      We also factor in population density, since crime rates per capita can look very different in a dense urban core compared to
-      a sparsely populated suburb, even within the same metro area. This is why two ZIP codes just a few miles apart can sometimes
-      show meaningfully different scores — local population, housing density, and regional crime trends all play a role.
+      Large cities usually score below 50 because dense urban areas report more crime per resident than the national average, which
+      includes many small towns and suburbs. Because the score describes a whole city, ZIP codes in the same city share it. Where we
+      don't have FBI data for a city yet, the page shows a rough regional estimate and says so. See our
+      <a href="/methodology.html" style="color:var(--green);">methodology page</a> for the full details.
     </p>
 
     <h3 style="font-size:17px;font-weight:600;margin:24px 0 10px;">What the Risk Levels Mean</h3>
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
-      We classify every ZIP code into one of three risk categories. <strong>Low Risk</strong> (score 70–100) means the area is
-      statistically safer than most U.S. ZIP codes, often correlating with suburban or rural communities with lower population
-      density. <strong>Medium Risk</strong> (score 40–69) represents areas that are roughly in line with the national average —
-      these are extremely common, since most Americans live in areas with moderate crime levels. <strong>High Risk</strong> (score
-      0–39) indicates higher than average crime rates, which is typical of dense urban cores and certain commercial districts where
-      property crime in particular tends to be elevated.
+      We classify every ZIP code into one of three risk categories. <strong>Low Risk</strong> (score 70–100) means reported crime is well
+      below the U.S. average, which is common in suburban and rural communities. <strong>Medium Risk</strong> (score 40–69) is
+      roughly in line with the national average. <strong>High Risk</strong> (score 0–39) means reported crime is well above the
+      U.S. average, which is typical of many large cities, where property crime in particular tends to be elevated.
     </p>
 
     <h3 style="font-size:17px;font-weight:600;margin:24px 0 10px;">Why ZIP Code Safety Research Matters</h3>
@@ -534,7 +547,7 @@
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
       It's worth noting that crime statistics are just one piece of a much larger picture. A ZIP code with a Medium or even High Risk
       classification might still contain individual blocks, developments, or gated communities with very low actual crime exposure —
-      our data reflects ZIP-code-level regional trends, not block-by-block precision. We recommend using our tool as a starting point
+      our crime data describes a whole city, not a neighborhood or a block. We recommend using our tool as a starting point
       for research, then following up with local resources, in-person visits, and conversations with current residents before making
       any major decision.
     </p>
@@ -545,7 +558,7 @@
       it easy to compare neighborhoods within a city or browse safety trends across an entire state. Whether you're researching
       <a href="/houston" style="color:var(--green);">Houston</a>, <a href="/new-york" style="color:var(--green);">New York City</a>,
       <a href="/los-angeles" style="color:var(--green);">Los Angeles</a>, or any of the other major metros we cover, you'll find
-      neighborhood-level breakdowns with the same scoring methodology used throughout the site. Curious which U.S. cities rank
+      neighborhood context and local resources alongside the same city-level data. Curious which U.S. cities rank
       highest for safety overall? Check out our <a href="/safest-cities" style="color:var(--green);">10 Safest Cities in America</a>
       ranking, updated regularly as part of our ongoing data review process.
     </p>
