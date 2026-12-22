@@ -38,13 +38,14 @@ const RAW_SAMPLE_FILE = nodePath.join(REPO_ROOT, "fbi-raw-sample.json");
 
 // Key lookup order: 1) FBI_API_KEY environment variable (used by GitHub Actions),
 // 2) a local file scripts/fbi-key.txt containing just the key (listed in .gitignore, never committed)
+let KEY_SOURCE = "none";
 function loadKey() {
-  if (process.env.FBI_API_KEY) return process.env.FBI_API_KEY.trim();
+  if (process.env.FBI_API_KEY) { KEY_SOURCE = "environment variable / GitHub secret"; return process.env.FBI_API_KEY.trim(); }
   const path = require("path");
   for (const p of [path.join(__dirname, "fbi-key.txt"), path.join(process.cwd(), "scripts", "fbi-key.txt")]) {
     try {
       const k = fs.readFileSync(p, "utf8").trim();
-      if (k) return k;
+      if (k) { KEY_SOURCE = "scripts/fbi-key.txt"; return k; }
     } catch (e) { /* try next */ }
   }
   return "PASTE_YOUR_REAL_KEY_HERE";
@@ -224,7 +225,9 @@ async function fetchOffense(ori, code, range) {
     try {
       const res = await fetch(url);
       if (res.ok) return await res.json();
-      lastErr = new Error(`HTTP ${res.status}`);
+      let detail = "";
+      try { detail = (await res.text()).replace(/\s+/g, " ").replace(API_KEY, "***").slice(0, 160); } catch (e) { /* ignore */ }
+      lastErr = new Error(`HTTP ${res.status}${detail ? ": " + detail : ""}`);
       // Only retry rate limits and server errors; anything else won't fix itself
       if (res.status !== 429 && res.status < 500) throw lastErr;
     } catch (err) {
@@ -303,6 +306,7 @@ async function main() {
     console.error("\nNo API key found. Create scripts/fbi-key.txt containing just your key (or set FBI_API_KEY).\n");
     process.exit(1);
   }
+  console.log(`API key loaded from ${KEY_SOURCE}, ${API_KEY.length} characters (a normal api.data.gov key is 40)`);
   const range = getDateRange();
   console.log(`Date range: ${range.from} to ${range.to}`);
   console.log(`Agencies to pull: ${AGENCIES.length}`);
