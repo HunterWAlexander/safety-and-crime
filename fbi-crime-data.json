@@ -179,7 +179,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:46:57.468Z"
+    "pulled_at": "2026-12-22T03:20:49.898Z"
   },
   "NY0303000": {
     "city": "New York",
@@ -361,7 +361,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:04.374Z"
+    "pulled_at": "2026-12-22T03:21:53.639Z"
   },
   "CA0194200": {
     "city": "Los Angeles",
@@ -533,7 +533,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:11.037Z"
+    "pulled_at": "2026-12-22T03:22:00.614Z"
   },
   "ILCPD0000": {
     "city": "Chicago",
@@ -705,7 +705,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:17.545Z"
+    "pulled_at": "2026-12-22T03:22:06.724Z"
   },
   "AZ0072300": {
     "city": "Phoenix",
@@ -877,7 +877,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:24.038Z"
+    "pulled_at": "2026-12-22T03:22:12.805Z"
   },
   "PAPEP0000": {
     "city": "Philadelphia",
@@ -1059,7 +1059,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:30.402Z"
+    "pulled_at": "2026-12-22T03:22:18.863Z"
   },
   "TXSPD0000": {
     "city": "San Antonio",
@@ -1241,7 +1241,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:36.815Z"
+    "pulled_at": "2026-12-22T03:22:25.393Z"
   },
   "CA0371100": {
     "city": "San Diego",
@@ -1423,7 +1423,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:43.393Z"
+    "pulled_at": "2026-12-22T03:22:31.668Z"
   },
   "TXDPD0000": {
     "city": "Dallas",
@@ -1605,7 +1605,7 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:50.391Z"
+    "pulled_at": "2026-12-22T03:22:37.944Z"
   },
   "CA0431300": {
     "city": "San Jose",
@@ -1777,6 +1777,6 @@
         "months_missing_in_ttm": 0
       }
     },
-    "pulled_at": "2026-12-20T18:47:57.186Z"
+    "pulled_at": "2026-12-22T03:22:44.206Z"
   }
 }
