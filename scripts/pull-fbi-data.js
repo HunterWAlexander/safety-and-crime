@@ -9,7 +9,14 @@
  * REQUIREMENTS: Node.js 18+ (built-in fetch, no npm install).
  *
  * HOW TO RUN (from the repo root):
- *   node scripts/pull-fbi-data.js
+ *   node scripts/pull-fbi-data.js                 full run (all cities, takes ~1.5-2 hours)
+ *   node scripts/pull-fbi-data.js --marquee       just the 10 big cities (about 2 minutes)
+ *   node scripts/pull-fbi-data.js --limit 5       the 10 big cities + the first 5 other cities (test run)
+ *
+ * Two tiers of cities:
+ *   Tier A: the 10 big cities. All 10 offense types.
+ *   Tier B: every other city in scripts/city-agencies.json. Violent and property totals only.
+ * The FBI key allows about 1,000 requests per hour, so a full run is paced to stay under that.
  *
  * Output (always in the repo root, wherever you run it from):
  *   fbi-crime-data.json   the cleaned numbers for the site
@@ -76,7 +83,7 @@ const OFFENSE_LABELS = {
 // ---- ADD YOUR AGENCIES HERE ----
 // city: how you group ZIPs on your pages
 // ori:  the agency's FBI ORI code (find via /cde/agency/byStateAbbr/{state})
-const AGENCIES = [
+const MARQUEE = [
   { city: "Houston", state: "TX", ori: "TXHPD0000" },
   { city: "New York", state: "NY", ori: "NY0303000" },
   { city: "Los Angeles", state: "CA", ori: "CA0194200" },
@@ -88,6 +95,40 @@ const AGENCIES = [
   { city: "Dallas", state: "TX", ori: "TXDPD0000" },
   { city: "San Jose", state: "CA", ori: "CA0431300" },
 ];
+
+// Tier B: the matched list from scripts/find-city-oris.js
+function loadTierB() {
+  try {
+    const rows = JSON.parse(fs.readFileSync(nodePath.join(__dirname, "city-agencies.json"), "utf8"));
+    const have = new Set(MARQUEE.map((a) => a.ori));
+    return rows.filter((r) => !have.has(r.ori)).map((r) => ({ city: r.city, state: r.state, ori: r.ori, tier: "B" }));
+  } catch (e) {
+    console.log("No scripts/city-agencies.json found, pulling the 10 big cities only.");
+    return [];
+  }
+}
+
+const args = process.argv.slice(2);
+const MARQUEE_ONLY = args.includes("--marquee");
+const limitIdx = args.indexOf("--limit");
+const LIMIT = limitIdx >= 0 ? parseInt(args[limitIdx + 1], 10) : null;
+
+let AGENCIES = MARQUEE.map((a) => ({ ...a, tier: "A" }));
+if (!MARQUEE_ONLY) {
+  let b = loadTierB();
+  if (LIMIT != null) b = b.slice(0, LIMIT);
+  AGENCIES = AGENCIES.concat(b);
+}
+const PARTIAL_RUN = MARQUEE_ONLY || LIMIT != null; // a partial run merges into the old file, never replaces it
+
+const TIER_B_OFFENSES = ["V", "P"];
+const offensesFor = (agency) => (agency.tier === "B" ? TIER_B_OFFENSES : OFFENSES);
+
+// Tier B quality filters: a city only goes on the site if its numbers are trustworthy.
+const MIN_COVERAGE_PCT = 95;      // share of the population actually reporting
+const MIN_POPULATION = 40000;
+const MAX_MONTHS_BEHIND = 2;      // data_through may be at most this far behind the settled cutoff
+const MAX_TIER_B_FAIL_SHARE = 0.3;
 
 // ---------- helpers ----------
 
@@ -132,6 +173,16 @@ function getDateRange() {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Keep under the key's ~1,000 requests/hour limit: space requests out when the run is big.
+let nextSlot = 0;
+let MIN_INTERVAL_MS = 300;
+async function throttle() {
+  const now = Date.now();
+  const wait = Math.max(0, nextSlot - now);
+  nextSlot = Math.max(now, nextSlot) + MIN_INTERVAL_MS;
+  if (wait) await sleep(wait);
+}
 const round = (n, d = 2) => (n == null ? null : Math.round(n * 10 ** d) / 10 ** d);
 
 // ---------- parsing ----------
@@ -222,29 +273,34 @@ async function fetchOffense(ori, code, range) {
   const url = `${BASE}/${ori}/${code}?from=${range.from}&to=${range.to}&API_KEY=${API_KEY}`;
   let lastErr;
   for (let attempt = 1; attempt <= 4; attempt++) {
+    let backoff = 2000 * attempt;
     try {
+      await throttle();
       const res = await fetch(url);
       if (res.ok) return await res.json();
       let detail = "";
       try { detail = (await res.text()).replace(/\s+/g, " ").replace(API_KEY, "***").slice(0, 160); } catch (e) { /* ignore */ }
       lastErr = new Error(`HTTP ${res.status}${detail ? ": " + detail : ""}`);
       // Only retry rate limits and server errors; anything else won't fix itself
+      if (res.status === 429) backoff = 60000 * attempt; // rate limited: wait a minute or more
       if (res.status !== 429 && res.status < 500) throw lastErr;
     } catch (err) {
       lastErr = err;
       if (/^HTTP 4(?!29)/.test(err.message)) throw err;
     }
-    await sleep(2000 * attempt);
+    await sleep(backoff);
   }
   throw lastErr;
 }
 
 async function pullAgency(agency, range) {
-  console.log(`\nPulling data for ${agency.city} (${agency.ori})...`);
+  const log = agency.tier === "B" ? () => {} : console.log;
+  log(`\nPulling data for ${agency.city} (${agency.ori})...`);
   const out = {
     city: agency.city,
     state: agency.state,
     ori: agency.ori,
+    tier: agency.tier || "A",
     agency_name: null,
     data_through: null,
     population: null,
@@ -256,7 +312,7 @@ async function pullAgency(agency, range) {
   let labels = null;
   let through = null;
 
-  for (const code of OFFENSES) {
+  for (const code of offensesFor(agency)) {
     const label = OFFENSE_LABELS[code];
     try {
       const json = await fetchOffense(agency.ori, code, range);
@@ -269,7 +325,7 @@ async function pullAgency(agency, range) {
       if (!labels) {
         labels = findLabels(json);
         if (!labels.agency) {
-          console.log("  Couldn't find agency data in the response. Check fbi-raw-sample.json.");
+          log("  Couldn't find agency data in the response. Check fbi-raw-sample.json.");
           break;
         }
         out.agency_name = labels.agency;
@@ -279,24 +335,23 @@ async function pullAgency(agency, range) {
       if (!through) {
         through = findDataThrough(json.offenses.actuals[`${labels.agency} Offenses`] ?? {}, settledCutoff());
         if (!through) {
-          console.log("  No months with data found for this agency.");
+          log("  No months with data found for this agency.");
           break;
         }
         out.data_through = through;
         Object.assign(out, extractPopulation(json, labels, through));
-        console.log(`  Latest month with real data: ${through}`);
+        log(`  Latest month with real data: ${through}`);
       }
 
       const s = summarize(json, labels, through);
       out.offenses[label] = s;
-      console.log(
+      log(
         `  ${label}: ${s.ttm_count} in last 12 months (${s.ttm_rate_per_100k}/100k, ` +
           `${s.yoy_change_pct ?? "n/a"}% vs prior yr, state ${s.state_ttm_rate_per_100k}, US ${s.us_ttm_rate_per_100k})`
       );
     } catch (err) {
-      console.log(`  ${label}: error - ${err.message}`);
+      log(`  ${label}: error - ${err.message}`);
     }
-    await sleep(300); // be polite to the API
   }
   return out;
 }
@@ -308,36 +363,77 @@ async function main() {
   }
   console.log(`API key loaded from ${KEY_SOURCE}, ${API_KEY.length} characters (a normal api.data.gov key is 40)`);
   const range = getDateRange();
+  const cutoff = settledCutoff();
+  const callsPlanned = AGENCIES.reduce((n, a) => n + offensesFor(a).length, 0);
+  if (callsPlanned > 850) MIN_INTERVAL_MS = 3800; // stay under ~1,000 requests/hour
+  const etaMin = Math.round((callsPlanned * MIN_INTERVAL_MS) / 60000);
   console.log(`Date range: ${range.from} to ${range.to}`);
-  console.log(`Agencies to pull: ${AGENCIES.length}`);
-  console.log(`Settled-data cutoff: ${settledCutoff()} (${LAG_MONTHS} months back)`);
+  console.log(`Agencies to pull: ${AGENCIES.length} (${callsPlanned} API calls, roughly ${etaMin} minutes)`);
+  console.log(`Settled-data cutoff: ${cutoff} (${LAG_MONTHS} months back)`);
 
   // Keep the previous file around so a bad run can never replace good data with a broken file.
   let previous = {};
   try { previous = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8")); } catch (e) { /* first run */ }
 
-  const output = {};
-  const problems = [];
+  const output = PARTIAL_RUN ? { ...previous } : {};
+  const problemsA = [];
+  const problemsB = [];
+  const excludedB = [];
+  let doneB = 0;
+  const monthsBehind = (through) => monthNum(cutoff) - monthNum(through);
+
   for (const agency of AGENCIES) {
     const rec = await pullAgency(agency, range);
-    const missing = OFFENSES.map(c => OFFENSE_LABELS[c]).filter(l => !rec.offenses[l]);
-    if (!rec.data_through || !rec.population || missing.length) {
-      problems.push(`${agency.city}: ${!rec.data_through ? "no data" : missing.length ? "missing " + missing.join(", ") : "no population"}`);
-      // fall back to the last good record for this agency, if there is one
+    const wanted = offensesFor(agency).map((c) => OFFENSE_LABELS[c]);
+    const missing = wanted.filter((l) => !rec.offenses[l]);
+    const broken = !rec.data_through || !rec.population || missing.length;
+    const reason = !rec.data_through ? "no data" : missing.length ? "missing " + missing.join(", ") : "no population";
+
+    if (agency.tier === "B") {
+      doneB++;
+      if (doneB % 25 === 0) console.log(`  ...${doneB} other cities done`);
+      if (broken) {
+        problemsB.push(`${agency.city}, ${agency.state}: ${reason}`);
+        if (previous[agency.ori]) output[agency.ori] = { ...previous[agency.ori], stale: true };
+        continue;
+      }
+      // quality filters: leave out anything we can't stand behind
+      const v = rec.offenses.violent_crime, p = rec.offenses.property_crime;
+      const why =
+        rec.coverage_pct == null || rec.coverage_pct < MIN_COVERAGE_PCT ? `coverage ${rec.coverage_pct}%` :
+        rec.population < MIN_POPULATION ? `population ${rec.population}` :
+        monthsBehind(rec.data_through) > MAX_MONTHS_BEHIND ? `data only through ${rec.data_through}` :
+        (v.months_missing_in_ttm || p.months_missing_in_ttm) ? "months missing in the 12-month window" :
+        null;
+      if (why) {
+        excludedB.push(`${agency.city}, ${agency.state}: ${why}`);
+        delete output[agency.ori];
+        continue;
+      }
+      output[agency.ori] = rec;
+    } else if (broken) {
+      problemsA.push(`${agency.city}: ${reason}`);
       if (previous[agency.ori]) output[agency.ori] = { ...previous[agency.ori], stale: true };
     } else {
       output[agency.ori] = rec;
     }
   }
 
-  if (problems.length) {
-    console.error(`\nProblems with ${problems.length} agencies:\n  ${problems.join("\n  ")}`);
+  const tierB = AGENCIES.filter((a) => a.tier === "B").length;
+  console.log(`\nOther cities: ${tierB - problemsB.length - excludedB.length} kept, ${excludedB.length} left out by quality filters, ${problemsB.length} failed`);
+  if (excludedB.length) console.log("Left out:\n  " + excludedB.join("\n  "));
+  if (problemsB.length) console.log("Failed (kept the previous record if there was one):\n  " + problemsB.join("\n  "));
+
+  const tooManyB = tierB > 0 && problemsB.length / tierB > MAX_TIER_B_FAIL_SHARE;
+  if (problemsA.length || tooManyB) {
+    if (problemsA.length) console.error(`\nProblems with big-city agencies:\n  ${problemsA.join("\n  ")}`);
+    if (tooManyB) console.error(`\nMore than ${MAX_TIER_B_FAIL_SHARE * 100}% of the other cities failed.`);
     console.error("\nNOT overwriting fbi-crime-data.json. Fix the problem and rerun.\n");
     process.exit(1);
   }
 
-  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2));
-  console.log(`\nDone. Saved to ${OUTPUT_FILE} (${AGENCIES.length} agencies)`);
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output));
+  console.log(`\nDone. Saved to ${OUTPUT_FILE} (${Object.keys(output).length} agencies)`);
 }
 
 // Lets us test the parsing on a saved response without calling the API

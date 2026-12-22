@@ -1,0 +1,5406 @@
+[
+ {
+  "city": "Jacksonville",
+  "state": "FL",
+  "ori": "FL0160000",
+  "agency_name": "Jacksonville Sheriff's Office",
+  "pop": 1009833
+ },
+ {
+  "city": "Fort Worth",
+  "state": "TX",
+  "ori": "TX2201200",
+  "agency_name": "Fort Worth Police Department",
+  "pop": 1008106
+ },
+ {
+  "city": "Austin",
+  "state": "TX",
+  "ori": "TX2270100",
+  "agency_name": "Austin Police Department",
+  "pop": 974447
+ },
+ {
+  "city": "Columbus",
+  "state": "OH",
+  "ori": "OHCOP0000",
+  "agency_name": "Columbus Police Department",
+  "pop": 913175
+ },
+ {
+  "city": "Charlotte",
+  "state": "NC",
+  "ori": "NC0600100",
+  "agency_name": "Charlotte-Mecklenburg Police Department",
+  "pop": 911311
+ },
+ {
+  "city": "Indianapolis",
+  "state": "IN",
+  "ori": "INIPD0000",
+  "agency_name": "Indianapolis Police Department",
+  "pop": 887642
+ },
+ {
+  "city": "San Francisco",
+  "state": "CA",
+  "ori": "CA0380100",
+  "agency_name": "San Francisco Police Department",
+  "pop": 827526
+ },
+ {
+  "city": "Seattle",
+  "state": "WA",
+  "ori": "WASPD0000",
+  "agency_name": "Seattle Police Department",
+  "pop": 780995
+ },
+ {
+  "city": "Denver",
+  "state": "CO",
+  "ori": "CODPD0000",
+  "agency_name": "Denver Police Department",
+  "pop": 729019
+ },
+ {
+  "city": "Washington",
+  "state": "DC",
+  "ori": "DCMPD0000",
+  "agency_name": "Washington Police Department",
+  "pop": 689545
+ },
+ {
+  "city": "Nashville",
+  "state": "TN",
+  "ori": "TN0190100",
+  "agency_name": "Metropolitan Nashville Police Department",
+  "pop": 689447
+ },
+ {
+  "city": "Oklahoma City",
+  "state": "OK",
+  "ori": "OK0550600",
+  "agency_name": "Oklahoma City Police Department",
+  "pop": 681054
+ },
+ {
+  "city": "El Paso",
+  "state": "TX",
+  "ori": "TX0710200",
+  "agency_name": "El Paso Police Department",
+  "pop": 678815
+ },
+ {
+  "city": "Boston",
+  "state": "MA",
+  "ori": "MA0130100",
+  "agency_name": "Boston Police Department",
+  "pop": 653833
+ },
+ {
+  "city": "Portland",
+  "state": "OR",
+  "ori": "OR0260200",
+  "agency_name": "Portland Police Department",
+  "pop": 652503
+ },
+ {
+  "city": "Detroit",
+  "state": "MI",
+  "ori": "MI8234900",
+  "agency_name": "Detroit Police Department",
+  "pop": 645705
+ },
+ {
+  "city": "Las Vegas",
+  "state": "NV",
+  "ori": "NV0020100",
+  "agency_name": "Las Vegas Metropolitan Police Department",
+  "pop": 641903
+ },
+ {
+  "city": "Memphis",
+  "state": "TN",
+  "ori": "TNMPD0000",
+  "agency_name": "Memphis Police Department",
+  "pop": 633104
+ },
+ {
+  "city": "Louisville",
+  "state": "KY",
+  "ori": "KY0568000",
+  "agency_name": "Louisville Metro Police Department",
+  "pop": 624444
+ },
+ {
+  "city": "Baltimore",
+  "state": "MD",
+  "ori": "MDBPD0000",
+  "agency_name": "Baltimore Police Department",
+  "pop": 585708
+ },
+ {
+  "city": "Albuquerque",
+  "state": "NM",
+  "ori": "NM0010100",
+  "agency_name": "Albuquerque Police Department",
+  "pop": 564559
+ },
+ {
+  "city": "Milwaukee",
+  "state": "WI",
+  "ori": "WIMPD0000",
+  "agency_name": "Milwaukee Police Department",
+  "pop": 563531
+ },
+ {
+  "city": "Tucson",
+  "state": "AZ",
+  "ori": "AZ0100300",
+  "agency_name": "Tucson Police Department",
+  "pop": 542629
+ },
+ {
+  "city": "Fresno",
+  "state": "CA",
+  "ori": "CA0100500",
+  "agency_name": "Fresno Police Department",
+  "pop": 542107
+ },
+ {
+  "city": "Sacramento",
+  "state": "CA",
+  "ori": "CA0340400",
+  "agency_name": "Sacramento Police Department",
+  "pop": 524943
+ },
+ {
+  "city": "Atlanta",
+  "state": "GA",
+  "ori": "GAAPD0000",
+  "agency_name": "Atlanta Police Department",
+  "pop": 510823
+ },
+ {
+  "city": "Miami",
+  "state": "FL",
+  "ori": "FL0130600",
+  "agency_name": "Miami Police Department",
+  "pop": 487014
+ },
+ {
+  "city": "Omaha",
+  "state": "NE",
+  "ori": "NB0280200",
+  "agency_name": "Omaha Police Department",
+  "pop": 486051
+ },
+ {
+  "city": "Raleigh",
+  "state": "NC",
+  "ori": "NC0920100",
+  "agency_name": "Raleigh Police Department",
+  "pop": 482295
+ },
+ {
+  "city": "Kansas City",
+  "state": "MO",
+  "ori": "MOKPD0000",
+  "agency_name": "Kansas City Police Department",
+  "pop": 475378
+ },
+ {
+  "city": "Long Beach",
+  "state": "CA",
+  "ori": "CA0194100",
+  "agency_name": "Long Beach Police Department",
+  "pop": 474140
+ },
+ {
+  "city": "Mesa",
+  "state": "AZ",
+  "ori": "AZ0071700",
+  "agency_name": "Mesa Police Department",
+  "pop": 471825
+ },
+ {
+  "city": "Colorado Springs",
+  "state": "CO",
+  "ori": "CO0210100",
+  "agency_name": "Colorado Springs Police Department",
+  "pop": 456568
+ },
+ {
+  "city": "Virginia Beach",
+  "state": "VA",
+  "ori": "VA1280000",
+  "agency_name": "Virginia Beach Police Department",
+  "pop": 454808
+ },
+ {
+  "city": "Oakland",
+  "state": "CA",
+  "ori": "CA0010900",
+  "agency_name": "Oakland Police Department",
+  "pop": 419267
+ },
+ {
+  "city": "Tampa",
+  "state": "FL",
+  "ori": "FL0290200",
+  "agency_name": "Tampa Police Department",
+  "pop": 414547
+ },
+ {
+  "city": "Tulsa",
+  "state": "OK",
+  "ori": "OK0720500",
+  "agency_name": "Tulsa Police Department",
+  "pop": 413066
+ },
+ {
+  "city": "Minneapolis",
+  "state": "MN",
+  "ori": "MN0271100",
+  "agency_name": "Minneapolis Police Department",
+  "pop": 410939
+ },
+ {
+  "city": "Wichita",
+  "state": "KS",
+  "ori": "KS0870300",
+  "agency_name": "Wichita Police Department",
+  "pop": 396119
+ },
+ {
+  "city": "Arlington",
+  "state": "TX",
+  "ori": "TX2200100",
+  "agency_name": "Arlington Police Department",
+  "pop": 388125
+ },
+ {
+  "city": "Bakersfield",
+  "state": "CA",
+  "ori": "CA0150200",
+  "agency_name": "Bakersfield Police Department",
+  "pop": 373640
+ },
+ {
+  "city": "Cleveland",
+  "state": "OH",
+  "ori": "OHCLP0000",
+  "agency_name": "Cleveland Police Department",
+  "pop": 365379
+ },
+ {
+  "city": "New Orleans",
+  "state": "LA",
+  "ori": "LANPD0000",
+  "agency_name": "New Orleans Police Department",
+  "pop": 362701
+ },
+ {
+  "city": "Aurora",
+  "state": "CO",
+  "ori": "CO0010100",
+  "agency_name": "Aurora Police Department",
+  "pop": 359407
+ },
+ {
+  "city": "Honolulu",
+  "state": "HI",
+  "ori": "HI0020000",
+  "agency_name": "Honolulu Police Department",
+  "pop": 350964
+ },
+ {
+  "city": "Anaheim",
+  "state": "CA",
+  "ori": "CA0300100",
+  "agency_name": "Anaheim Police Department",
+  "pop": 350742
+ },
+ {
+  "city": "Orlando",
+  "state": "FL",
+  "ori": "FL0480400",
+  "agency_name": "Orlando Police Department",
+  "pop": 334854
+ },
+ {
+  "city": "Lexington",
+  "state": "KY",
+  "ori": "KY0340200",
+  "agency_name": "Lexington Police Department",
+  "pop": 320347
+ },
+ {
+  "city": "Riverside",
+  "state": "CA",
+  "ori": "CA0331300",
+  "agency_name": "Riverside Police Department",
+  "pop": 317261
+ },
+ {
+  "city": "Corpus Christi",
+  "state": "TX",
+  "ori": "TX1780200",
+  "agency_name": "Corpus Christi Police Department",
+  "pop": 316239
+ },
+ {
+  "city": "Cincinnati",
+  "state": "OH",
+  "ori": "OHCIP0000",
+  "agency_name": "Cincinnati Police Department",
+  "pop": 311097
+ },
+ {
+  "city": "Santa Ana",
+  "state": "CA",
+  "ori": "CA0301900",
+  "agency_name": "Santa Ana Police Department",
+  "pop": 310227
+ },
+ {
+  "city": "Stockton",
+  "state": "CA",
+  "ori": "CA0390500",
+  "agency_name": "Stockton Police Department",
+  "pop": 305658
+ },
+ {
+  "city": "Pittsburgh",
+  "state": "PA",
+  "ori": "PAPPD0000",
+  "agency_name": "Pittsburgh Bureau of Police",
+  "pop": 304391
+ },
+ {
+  "city": "Saint Paul",
+  "state": "MN",
+  "ori": "MN0620900",
+  "agency_name": "St. Paul Police Department",
+  "pop": 303176
+ },
+ {
+  "city": "Lincoln",
+  "state": "NE",
+  "ori": "NB0550100",
+  "agency_name": "Lincoln Police Department",
+  "pop": 294757
+ },
+ {
+  "city": "Anchorage",
+  "state": "AK",
+  "ori": "AK0010100",
+  "agency_name": "Anchorage Police Department",
+  "pop": 289600
+ },
+ {
+  "city": "Henderson",
+  "state": "NV",
+  "ori": "NV0020300",
+  "agency_name": "Henderson Police Department",
+  "pop": 285667
+ },
+ {
+  "city": "Greensboro",
+  "state": "NC",
+  "ori": "NC0410200",
+  "agency_name": "Greensboro Police Department",
+  "pop": 285342
+ },
+ {
+  "city": "Plano",
+  "state": "TX",
+  "ori": "TX0430600",
+  "agency_name": "Plano Police Department",
+  "pop": 283558
+ },
+ {
+  "city": "Newark",
+  "state": "NJ",
+  "ori": "NJNPD0000",
+  "agency_name": "Newark Police Department",
+  "pop": 281944
+ },
+ {
+  "city": "Madison",
+  "state": "WI",
+  "ori": "WI0130100",
+  "agency_name": "Madison Police Department",
+  "pop": 280305
+ },
+ {
+  "city": "St. Louis",
+  "state": "MO",
+  "ori": "MOSPD0000",
+  "agency_name": "St. Louis Police Department",
+  "pop": 279695
+ },
+ {
+  "city": "Chula Vista",
+  "state": "CA",
+  "ori": "CA0370200",
+  "agency_name": "Chula Vista Police Department",
+  "pop": 265757
+ },
+ {
+  "city": "Toledo",
+  "state": "OH",
+  "ori": "OH0480700",
+  "agency_name": "Toledo Police Department",
+  "pop": 265638
+ },
+ {
+  "city": "Jersey City",
+  "state": "NJ",
+  "ori": "NJ0090600",
+  "agency_name": "Jersey City Police Department",
+  "pop": 264290
+ },
+ {
+  "city": "Reno",
+  "state": "NV",
+  "ori": "NV0160100",
+  "agency_name": "Reno Police Department",
+  "pop": 264165
+ },
+ {
+  "city": "Chandler",
+  "state": "AZ",
+  "ori": "AZ0070500",
+  "agency_name": "Chandler Police Department",
+  "pop": 260828
+ },
+ {
+  "city": "Fort Wayne",
+  "state": "IN",
+  "ori": "IN0020100",
+  "agency_name": "Fort Wayne Police Department",
+  "pop": 260326
+ },
+ {
+  "city": "Buffalo",
+  "state": "NY",
+  "ori": "NY0140100",
+  "agency_name": "Buffalo Police Department",
+  "pop": 258071
+ },
+ {
+  "city": "Durham",
+  "state": "NC",
+  "ori": "NC0320100",
+  "agency_name": "Durham Police Department",
+  "pop": 257636
+ },
+ {
+  "city": "St. Petersburg",
+  "state": "FL",
+  "ori": "FL0521400",
+  "agency_name": "St. Petersburg Police Department",
+  "pop": 257083
+ },
+ {
+  "city": "Irvine",
+  "state": "CA",
+  "ori": "CA0302600",
+  "agency_name": "Irvine Police Department",
+  "pop": 256927
+ },
+ {
+  "city": "Laredo",
+  "state": "TX",
+  "ori": "TX2400100",
+  "agency_name": "Laredo Police Department",
+  "pop": 256153
+ },
+ {
+  "city": "Lubbock",
+  "state": "TX",
+  "ori": "TX1520200",
+  "agency_name": "Lubbock Police Department",
+  "pop": 249042
+ },
+ {
+  "city": "Gilbert",
+  "state": "AZ",
+  "ori": "AZ0071100",
+  "agency_name": "Gilbert Police Department",
+  "pop": 247542
+ },
+ {
+  "city": "Winston-Salem",
+  "state": "NC",
+  "ori": "NC0340200",
+  "agency_name": "Winston-Salem Police Department",
+  "pop": 241218
+ },
+ {
+  "city": "Glendale",
+  "state": "AZ",
+  "ori": "AZ0071300",
+  "agency_name": "Glendale Police Department",
+  "pop": 240126
+ },
+ {
+  "city": "Norfolk",
+  "state": "VA",
+  "ori": "VA1170000",
+  "agency_name": "Norfolk Police Department",
+  "pop": 238005
+ },
+ {
+  "city": "Hialeah",
+  "state": "FL",
+  "ori": "FL0130400",
+  "agency_name": "Hialeah Police Department",
+  "pop": 237069
+ },
+ {
+  "city": "Garland",
+  "state": "TX",
+  "ori": "TX0571100",
+  "agency_name": "Garland Police Department",
+  "pop": 236897
+ },
+ {
+  "city": "Scottsdale",
+  "state": "AZ",
+  "ori": "AZ0072500",
+  "agency_name": "Scottsdale Police Department",
+  "pop": 236839
+ },
+ {
+  "city": "Irving",
+  "state": "TX",
+  "ori": "TX0571500",
+  "agency_name": "Irving Police Department",
+  "pop": 236607
+ },
+ {
+  "city": "Boise",
+  "state": "ID",
+  "ori": "ID0010100",
+  "agency_name": "Boise Police Department",
+  "pop": 235684
+ },
+ {
+  "city": "Chesapeake",
+  "state": "VA",
+  "ori": "VA1030000",
+  "agency_name": "Chesapeake Police Department",
+  "pop": 235429
+ },
+ {
+  "city": "North Las Vegas",
+  "state": "NV",
+  "ori": "NV0020200",
+  "agency_name": "North Las Vegas Police Department",
+  "pop": 234807
+ },
+ {
+  "city": "Fremont",
+  "state": "CA",
+  "ori": "CA0010500",
+  "agency_name": "Fremont Police Department",
+  "pop": 232206
+ },
+ {
+  "city": "Spokane",
+  "state": "WA",
+  "ori": "WA0320400",
+  "agency_name": "Spokane Police Department",
+  "pop": 229447
+ },
+ {
+  "city": "Baton Rouge",
+  "state": "LA",
+  "ori": "LA0170200",
+  "agency_name": "Baton Rouge Police Department",
+  "pop": 227470
+ },
+ {
+  "city": "Richmond",
+  "state": "VA",
+  "ori": "VA1220000",
+  "agency_name": "Richmond Police Department",
+  "pop": 226610
+ },
+ {
+  "city": "Tacoma",
+  "state": "WA",
+  "ori": "WA0270300",
+  "agency_name": "Tacoma Police Department",
+  "pop": 222906
+ },
+ {
+  "city": "San Bernardino",
+  "state": "CA",
+  "ori": "CA0361000",
+  "agency_name": "San Bernardino Police Department",
+  "pop": 216108
+ },
+ {
+  "city": "Salt Lake City",
+  "state": "UT",
+  "ori": "UT0180300",
+  "agency_name": "Salt Lake City Police Department",
+  "pop": 215548
+ },
+ {
+  "city": "Huntsville",
+  "state": "AL",
+  "ori": "AL0470100",
+  "agency_name": "Huntsville Police Department",
+  "pop": 215006
+ },
+ {
+  "city": "Des Moines",
+  "state": "IA",
+  "ori": "IA0770300",
+  "agency_name": "Des Moines Police Department",
+  "pop": 214133
+ },
+ {
+  "city": "Fontana",
+  "state": "CA",
+  "ori": "CA0360400",
+  "agency_name": "Fontana Police Department",
+  "pop": 212704
+ },
+ {
+  "city": "Modesto",
+  "state": "CA",
+  "ori": "CA0500200",
+  "agency_name": "Modesto Police Department",
+  "pop": 211266
+ },
+ {
+  "city": "Rochester",
+  "state": "NY",
+  "ori": "NY0270100",
+  "agency_name": "Rochester Police Department",
+  "pop": 209802
+ },
+ {
+  "city": "Arlington",
+  "state": "VA",
+  "ori": "VA0070100",
+  "agency_name": "Arlington County Police Department",
+  "pop": 207627
+ },
+ {
+  "city": "Oxnard",
+  "state": "CA",
+  "ori": "CA0560400",
+  "agency_name": "Oxnard Police Department",
+  "pop": 207254
+ },
+ {
+  "city": "Columbus",
+  "state": "GA",
+  "ori": "GA1060100",
+  "agency_name": "Columbus Police Department",
+  "pop": 206922
+ },
+ {
+  "city": "Worcester",
+  "state": "MA",
+  "ori": "MA0146000",
+  "agency_name": "Worcester Police Department",
+  "pop": 206518
+ },
+ {
+  "city": "Moreno Valley",
+  "state": "CA",
+  "ori": "CA033320X",
+  "agency_name": "Moreno Valley Police Department",
+  "pop": 204198
+ },
+ {
+  "city": "Little Rock",
+  "state": "AR",
+  "ori": "AR0600200",
+  "agency_name": "Little Rock Police Department",
+  "pop": 202591
+ },
+ {
+  "city": "Fayetteville",
+  "state": "NC",
+  "ori": "NC0260100",
+  "agency_name": "Fayetteville Police Department",
+  "pop": 201963
+ },
+ {
+  "city": "Huntington Beach",
+  "state": "CA",
+  "ori": "CA0301000",
+  "agency_name": "Huntington Beach Police Department",
+  "pop": 201899
+ },
+ {
+  "city": "Tallahassee",
+  "state": "FL",
+  "ori": "FL0370300",
+  "agency_name": "Tallahassee Police Department",
+  "pop": 201731
+ },
+ {
+  "city": "Yonkers",
+  "state": "NY",
+  "ori": "NY0590700",
+  "agency_name": "Yonkers Police Department",
+  "pop": 201116
+ },
+ {
+  "city": "Glendale",
+  "state": "CA",
+  "ori": "CA0192500",
+  "agency_name": "Glendale Police Department",
+  "pop": 201020
+ },
+ {
+  "city": "Aurora",
+  "state": "IL",
+  "ori": "IL0450100",
+  "agency_name": "Aurora Police Department",
+  "pop": 200661
+ },
+ {
+  "city": "Amarillo",
+  "state": "TX",
+  "ori": "TX1880100",
+  "agency_name": "Amarillo Police Department",
+  "pop": 198645
+ },
+ {
+  "city": "Akron",
+  "state": "OH",
+  "ori": "OH0770100",
+  "agency_name": "Akron Police Department",
+  "pop": 197542
+ },
+ {
+  "city": "Vancouver",
+  "state": "WA",
+  "ori": "WA0060300",
+  "agency_name": "Vancouver Police Department",
+  "pop": 196442
+ },
+ {
+  "city": "Birmingham",
+  "state": "AL",
+  "ori": "AL0010200",
+  "agency_name": "Birmingham Police Department",
+  "pop": 196357
+ },
+ {
+  "city": "Montgomery",
+  "state": "AL",
+  "ori": "AL0030100",
+  "agency_name": "Montgomery Police Department",
+  "pop": 195287
+ },
+ {
+  "city": "Grand Rapids",
+  "state": "MI",
+  "ori": "MI4143600",
+  "agency_name": "Grand Rapids Police Department",
+  "pop": 195097
+ },
+ {
+  "city": "Peoria",
+  "state": "AZ",
+  "ori": "AZ0072100",
+  "agency_name": "Peoria Police Department",
+  "pop": 190985
+ },
+ {
+  "city": "Providence",
+  "state": "RI",
+  "ori": "RI0040900",
+  "agency_name": "Providence Police Department",
+  "pop": 190934
+ },
+ {
+  "city": "Knoxville",
+  "state": "TN",
+  "ori": "TN0470100",
+  "agency_name": "Knoxville Police Department",
+  "pop": 190740
+ },
+ {
+  "city": "Grand Prairie",
+  "state": "TX",
+  "ori": "TX0571200",
+  "agency_name": "Grand Prairie Police Department",
+  "pop": 187809
+ },
+ {
+  "city": "Shreveport",
+  "state": "LA",
+  "ori": "LA0090100",
+  "agency_name": "Shreveport Police Department",
+  "pop": 187593
+ },
+ {
+  "city": "Brownsville",
+  "state": "TX",
+  "ori": "TX0310100",
+  "agency_name": "Brownsville Police Department",
+  "pop": 186738
+ },
+ {
+  "city": "Overland Park",
+  "state": "KS",
+  "ori": "KS0460600",
+  "agency_name": "Overland Park Police Department",
+  "pop": 186515
+ },
+ {
+  "city": "Newport News",
+  "state": "VA",
+  "ori": "VA1160000",
+  "agency_name": "Newport News Police Department",
+  "pop": 186247
+ },
+ {
+  "city": "Mobile",
+  "state": "AL",
+  "ori": "AL0020100",
+  "agency_name": "Mobile Police Department",
+  "pop": 183289
+ },
+ {
+  "city": "Fort Lauderdale",
+  "state": "FL",
+  "ori": "FL0060300",
+  "agency_name": "Fort Lauderdale Police Department",
+  "pop": 183146
+ },
+ {
+  "city": "Santa Clarita",
+  "state": "CA",
+  "ori": "CA0191R0X",
+  "agency_name": "Santa Clarita Police Department",
+  "pop": 182371
+ },
+ {
+  "city": "Chattanooga",
+  "state": "TN",
+  "ori": "TN0330100",
+  "agency_name": "Chattanooga Police Department",
+  "pop": 181099
+ },
+ {
+  "city": "Santa Rosa",
+  "state": "CA",
+  "ori": "CA0490500",
+  "agency_name": "Santa Rosa Police Department",
+  "pop": 178127
+ },
+ {
+  "city": "Eugene",
+  "state": "OR",
+  "ori": "OR0200200",
+  "agency_name": "Eugene Police Department",
+  "pop": 176654
+ },
+ {
+  "city": "Tempe",
+  "state": "AZ",
+  "ori": "AZ0072900",
+  "agency_name": "Tempe Police Department",
+  "pop": 175826
+ },
+ {
+  "city": "Oceanside",
+  "state": "CA",
+  "ori": "CA0371000",
+  "agency_name": "Oceanside Police Department",
+  "pop": 175691
+ },
+ {
+  "city": "Salem",
+  "state": "OR",
+  "ori": "OR0240200",
+  "agency_name": "Salem Police Department",
+  "pop": 175535
+ },
+ {
+  "city": "Garden Grove",
+  "state": "CA",
+  "ori": "CA0300900",
+  "agency_name": "Garden Grove Police Department",
+  "pop": 175393
+ },
+ {
+  "city": "Rancho Cucamonga",
+  "state": "CA",
+  "ori": "CA0361600",
+  "agency_name": "Rancho Cucamonga Police Department",
+  "pop": 175236
+ },
+ {
+  "city": "Cape Coral",
+  "state": "FL",
+  "ori": "FL0360200",
+  "agency_name": "Cape Coral Police Department",
+  "pop": 175229
+ },
+ {
+  "city": "Sioux Falls",
+  "state": "SD",
+  "ori": "SD0490200",
+  "agency_name": "Sioux Falls Police Department",
+  "pop": 171544
+ },
+ {
+  "city": "Ontario",
+  "state": "CA",
+  "ori": "CA0360700",
+  "agency_name": "Ontario Police Department",
+  "pop": 171214
+ },
+ {
+  "city": "Fort Collins",
+  "state": "CO",
+  "ori": "CO0350300",
+  "agency_name": "Fort Collins Police Department",
+  "pop": 170924
+ },
+ {
+  "city": "Springfield",
+  "state": "MO",
+  "ori": "MO0390300",
+  "agency_name": "Springfield Police Department",
+  "pop": 170188
+ },
+ {
+  "city": "Elk Grove",
+  "state": "CA",
+  "ori": "CA0340H00",
+  "agency_name": "Elk Grove Police Department",
+  "pop": 166913
+ },
+ {
+  "city": "Clarksville",
+  "state": "TN",
+  "ori": "TN0630100",
+  "agency_name": "Clarksville Police Department",
+  "pop": 166722
+ },
+ {
+  "city": "Pembroke Pines",
+  "state": "FL",
+  "ori": "FL0060800",
+  "agency_name": "Pembroke Pines Police Department",
+  "pop": 166611
+ },
+ {
+  "city": "Murfreesboro",
+  "state": "TN",
+  "ori": "TN0750100",
+  "agency_name": "Murfreesboro Police Department",
+  "pop": 165430
+ },
+ {
+  "city": "Port Saint Lucie",
+  "state": "FL",
+  "ori": "FL0560200",
+  "agency_name": "Port St. Lucie Police Department",
+  "pop": 164603
+ },
+ {
+  "city": "Corona",
+  "state": "CA",
+  "ori": "CA0331500",
+  "agency_name": "Corona Police Department",
+  "pop": 164226
+ },
+ {
+  "city": "McKinney",
+  "state": "TX",
+  "ori": "TX0430500",
+  "agency_name": "McKinney Police Department",
+  "pop": 162898
+ },
+ {
+  "city": "Lancaster",
+  "state": "CA",
+  "ori": "CA019960X",
+  "agency_name": "Lancaster Police Department",
+  "pop": 161103
+ },
+ {
+  "city": "Cary",
+  "state": "NC",
+  "ori": "NC0920300",
+  "agency_name": "Cary Police Department",
+  "pop": 159769
+ },
+ {
+  "city": "Alexandria",
+  "state": "VA",
+  "ori": "VA0990000",
+  "agency_name": "Alexandria Police Department",
+  "pop": 159467
+ },
+ {
+  "city": "Palmdale",
+  "state": "CA",
+  "ori": "CA0195000",
+  "agency_name": "Palmdale Police Department",
+  "pop": 158351
+ },
+ {
+  "city": "Hayward",
+  "state": "CA",
+  "ori": "CA0010600",
+  "agency_name": "Hayward Police Department",
+  "pop": 158289
+ },
+ {
+  "city": "Salinas",
+  "state": "CA",
+  "ori": "CA0270800",
+  "agency_name": "Salinas Police Department",
+  "pop": 157380
+ },
+ {
+  "city": "Sunnyvale",
+  "state": "CA",
+  "ori": "CA0431600",
+  "agency_name": "Sunnyvale Police Department",
+  "pop": 155805
+ },
+ {
+  "city": "Frisco",
+  "state": "TX",
+  "ori": "TX0430400",
+  "agency_name": "Frisco Police Department",
+  "pop": 154407
+ },
+ {
+  "city": "Springfield",
+  "state": "MA",
+  "ori": "MA0071800",
+  "agency_name": "Springfield Police Department",
+  "pop": 154341
+ },
+ {
+  "city": "Pasadena",
+  "state": "TX",
+  "ori": "TX1011500",
+  "agency_name": "Pasadena Police Department",
+  "pop": 153784
+ },
+ {
+  "city": "Jackson",
+  "state": "MS",
+  "ori": "MS0250100",
+  "agency_name": "Jackson Police Department",
+  "pop": 153701
+ },
+ {
+  "city": "Pomona",
+  "state": "CA",
+  "ori": "CA0195500",
+  "agency_name": "Pomona Police Department",
+  "pop": 153266
+ },
+ {
+  "city": "Kansas City",
+  "state": "KS",
+  "ori": "KS1050200",
+  "agency_name": "Kansas City Police Department",
+  "pop": 152933
+ },
+ {
+  "city": "Lakewood",
+  "state": "CO",
+  "ori": "CO0300400",
+  "agency_name": "Lakewood Police Department",
+  "pop": 152597
+ },
+ {
+  "city": "Escondido",
+  "state": "CA",
+  "ori": "CA0370600",
+  "agency_name": "Escondido Police Department",
+  "pop": 151038
+ },
+ {
+  "city": "Hollywood",
+  "state": "FL",
+  "ori": "FL0060500",
+  "agency_name": "Hollywood Police Department",
+  "pop": 149728
+ },
+ {
+  "city": "Rockford",
+  "state": "IL",
+  "ori": "IL1010400",
+  "agency_name": "Rockford Police Department",
+  "pop": 148278
+ },
+ {
+  "city": "Joliet",
+  "state": "IL",
+  "ori": "IL0990700",
+  "agency_name": "Joliet Police Department",
+  "pop": 147861
+ },
+ {
+  "city": "Savannah",
+  "state": "GA",
+  "ori": "GA0250300",
+  "agency_name": "Savannah Police Department",
+  "pop": 147780
+ },
+ {
+  "city": "Paterson",
+  "state": "NJ",
+  "ori": "NJ0160800",
+  "agency_name": "Paterson Police Department",
+  "pop": 147754
+ },
+ {
+  "city": "Bridgeport",
+  "state": "CT",
+  "ori": "CT0001500",
+  "agency_name": "Bridgeport Police Department",
+  "pop": 147629
+ },
+ {
+  "city": "Naperville",
+  "state": "IL",
+  "ori": "IL0221400",
+  "agency_name": "Naperville Police Department",
+  "pop": 147100
+ },
+ {
+  "city": "Gainesville",
+  "state": "FL",
+  "ori": "FL0010100",
+  "agency_name": "Gainesville Police Department",
+  "pop": 145214
+ },
+ {
+  "city": "Mesquite",
+  "state": "TX",
+  "ori": "TX0571800",
+  "agency_name": "Mesquite Police Department",
+  "pop": 144788
+ },
+ {
+  "city": "Syracuse",
+  "state": "NY",
+  "ori": "NY0330100",
+  "agency_name": "Syracuse Police Department",
+  "pop": 144142
+ },
+ {
+  "city": "Torrance",
+  "state": "CA",
+  "ori": "CA0197200",
+  "agency_name": "Torrance Police Department",
+  "pop": 143592
+ },
+ {
+  "city": "Surprise",
+  "state": "AZ",
+  "ori": "AZ0072700",
+  "agency_name": "Surprise Police Department",
+  "pop": 143148
+ },
+ {
+  "city": "Columbia",
+  "state": "SC",
+  "ori": "SC0400100",
+  "agency_name": "Columbia Police Department",
+  "pop": 142416
+ },
+ {
+  "city": "Pasadena",
+  "state": "CA",
+  "ori": "CA0195300",
+  "agency_name": "Pasadena Police Department",
+  "pop": 142250
+ },
+ {
+  "city": "Orange",
+  "state": "CA",
+  "ori": "CA0301500",
+  "agency_name": "Orange Police Department",
+  "pop": 140992
+ },
+ {
+  "city": "Fullerton",
+  "state": "CA",
+  "ori": "CA0300800",
+  "agency_name": "Fullerton Police Department",
+  "pop": 140847
+ },
+ {
+  "city": "Killeen",
+  "state": "TX",
+  "ori": "TX0140400",
+  "agency_name": "Killeen Police Department",
+  "pop": 140806
+ },
+ {
+  "city": "McAllen",
+  "state": "TX",
+  "ori": "TX1080800",
+  "agency_name": "McAllen Police Department",
+  "pop": 140269
+ },
+ {
+  "city": "Bellevue",
+  "state": "WA",
+  "ori": "WA0170200",
+  "agency_name": "Bellevue Police Department",
+  "pop": 139820
+ },
+ {
+  "city": "Hampton",
+  "state": "VA",
+  "ori": "VA1110000",
+  "agency_name": "Hampton Police Department",
+  "pop": 137148
+ },
+ {
+  "city": "Miramar",
+  "state": "FL",
+  "ori": "FL0062200",
+  "agency_name": "Miramar Police Department",
+  "pop": 137132
+ },
+ {
+  "city": "Dayton",
+  "state": "OH",
+  "ori": "OH0570200",
+  "agency_name": "Dayton Police Department",
+  "pop": 135512
+ },
+ {
+  "city": "Olathe",
+  "state": "KS",
+  "ori": "KS0460500",
+  "agency_name": "Olathe Police Department",
+  "pop": 134305
+ },
+ {
+  "city": "Warren",
+  "state": "MI",
+  "ori": "MI5080600",
+  "agency_name": "Warren Police Department",
+  "pop": 134056
+ },
+ {
+  "city": "Thornton",
+  "state": "CO",
+  "ori": "CO0010400",
+  "agency_name": "Thornton Police Department",
+  "pop": 133451
+ },
+ {
+  "city": "Carrollton",
+  "state": "TX",
+  "ori": "TX0570400",
+  "agency_name": "Carrollton Police Department",
+  "pop": 133168
+ },
+ {
+  "city": "Charleston",
+  "state": "SC",
+  "ori": "SC0100100",
+  "agency_name": "Charleston Police Department",
+  "pop": 132609
+ },
+ {
+  "city": "Midland",
+  "state": "TX",
+  "ori": "TX1650100",
+  "agency_name": "Midland Police Department",
+  "pop": 132524
+ },
+ {
+  "city": "Waco",
+  "state": "TX",
+  "ori": "TX1551200",
+  "agency_name": "Waco Police Department",
+  "pop": 132356
+ },
+ {
+  "city": "Sterling Heights",
+  "state": "MI",
+  "ori": "MI5076500",
+  "agency_name": "Sterling Heights Police Department",
+  "pop": 132052
+ },
+ {
+  "city": "Denton",
+  "state": "TX",
+  "ori": "TX0610200",
+  "agency_name": "Denton Police Department",
+  "pop": 131044
+ },
+ {
+  "city": "Cedar Rapids",
+  "state": "IA",
+  "ori": "IA0570100",
+  "agency_name": "Cedar Rapids Police Department",
+  "pop": 130405
+ },
+ {
+  "city": "New Haven",
+  "state": "CT",
+  "ori": "CT0009300",
+  "agency_name": "New Haven Police Department",
+  "pop": 130322
+ },
+ {
+  "city": "Roseville",
+  "state": "CA",
+  "ori": "CA0310500",
+  "agency_name": "Roseville Police Department",
+  "pop": 130269
+ },
+ {
+  "city": "Visalia",
+  "state": "CA",
+  "ori": "CA0540700",
+  "agency_name": "Visalia Police Department",
+  "pop": 130104
+ },
+ {
+  "city": "Coral Springs",
+  "state": "FL",
+  "ori": "FL0062800",
+  "agency_name": "Coral Springs Police Department",
+  "pop": 129485
+ },
+ {
+  "city": "Thousand Oaks",
+  "state": "CA",
+  "ori": "CA0560700",
+  "agency_name": "Thousand Oaks Police Department",
+  "pop": 129339
+ },
+ {
+  "city": "Columbia",
+  "state": "MO",
+  "ori": "MO0100200",
+  "agency_name": "Columbia Police Department",
+  "pop": 129330
+ },
+ {
+  "city": "Elizabeth",
+  "state": "NJ",
+  "ori": "NJ0200400",
+  "agency_name": "Elizabeth Police Department",
+  "pop": 129007
+ },
+ {
+  "city": "Stamford",
+  "state": "CT",
+  "ori": "CT0013500",
+  "agency_name": "Stamford Police Department",
+  "pop": 128874
+ },
+ {
+  "city": "Concord",
+  "state": "CA",
+  "ori": "CA0070400",
+  "agency_name": "Concord Police Department",
+  "pop": 128667
+ },
+ {
+  "city": "Norman",
+  "state": "OK",
+  "ori": "OK0140200",
+  "agency_name": "Norman Police Department",
+  "pop": 128026
+ },
+ {
+  "city": "Athens",
+  "state": "GA",
+  "ori": "GA0290100",
+  "agency_name": "Athens-Clarke County Police Department",
+  "pop": 127315
+ },
+ {
+  "city": "Kent",
+  "state": "WA",
+  "ori": "WA0170700",
+  "agency_name": "Kent Police Department",
+  "pop": 126952
+ },
+ {
+  "city": "Simi Valley",
+  "state": "CA",
+  "ori": "CA0560900",
+  "agency_name": "Simi Valley Police Department",
+  "pop": 126788
+ },
+ {
+  "city": "Santa Clara",
+  "state": "CA",
+  "ori": "CA0431400",
+  "agency_name": "Santa Clara Police Department",
+  "pop": 126215
+ },
+ {
+  "city": "Topeka",
+  "state": "KS",
+  "ori": "KS0890100",
+  "agency_name": "Topeka Police Department",
+  "pop": 125963
+ },
+ {
+  "city": "Abilene",
+  "state": "TX",
+  "ori": "TX2210100",
+  "agency_name": "Abilene Police Department",
+  "pop": 125182
+ },
+ {
+  "city": "Amherst",
+  "state": "NY",
+  "ori": "NY0145100",
+  "agency_name": "Amherst Town Police Department",
+  "pop": 122366
+ },
+ {
+  "city": "Victorville",
+  "state": "CA",
+  "ori": "CA0361200",
+  "agency_name": "Victorville Police Department",
+  "pop": 122225
+ },
+ {
+  "city": "Vallejo",
+  "state": "CA",
+  "ori": "CA0480700",
+  "agency_name": "Vallejo Police Department",
+  "pop": 121692
+ },
+ {
+  "city": "Lafayette",
+  "state": "LA",
+  "ori": "LA0280300",
+  "agency_name": "Lafayette Police Department",
+  "pop": 121374
+ },
+ {
+  "city": "Chico",
+  "state": "CA",
+  "ori": "CA0040200",
+  "agency_name": "Chico Police Department",
+  "pop": 121345
+ },
+ {
+  "city": "Hartford",
+  "state": "CT",
+  "ori": "CT0006400",
+  "agency_name": "Hartford Police Department",
+  "pop": 121054
+ },
+ {
+  "city": "Berkeley",
+  "state": "CA",
+  "ori": "CA0010300",
+  "agency_name": "Berkeley Police Department",
+  "pop": 120972
+ },
+ {
+  "city": "West Palm Beach",
+  "state": "FL",
+  "ori": "FL0500800",
+  "agency_name": "West Palm Beach Police Department",
+  "pop": 120932
+ },
+ {
+  "city": "Allentown",
+  "state": "PA",
+  "ori": "PA0390100",
+  "agency_name": "Allentown Police Department",
+  "pop": 120207
+ },
+ {
+  "city": "Evansville",
+  "state": "IN",
+  "ori": "IN0820100",
+  "agency_name": "Evansville Police Department",
+  "pop": 119943
+ },
+ {
+  "city": "Palm Bay",
+  "state": "FL",
+  "ori": "FL0051200",
+  "agency_name": "Palm Bay Police Department",
+  "pop": 119760
+ },
+ {
+  "city": "Fargo",
+  "state": "ND",
+  "ori": "ND0090200",
+  "agency_name": "Fargo Police Department",
+  "pop": 118523
+ },
+ {
+  "city": "Clearwater",
+  "state": "FL",
+  "ori": "FL0520300",
+  "agency_name": "Clearwater Police Department",
+  "pop": 117292
+ },
+ {
+  "city": "Independence",
+  "state": "MO",
+  "ori": "MO0480600",
+  "agency_name": "Independence Police Department",
+  "pop": 117255
+ },
+ {
+  "city": "Billings",
+  "state": "MT",
+  "ori": "MT0560100",
+  "agency_name": "Billings Police Department",
+  "pop": 117116
+ },
+ {
+  "city": "Ann Arbor",
+  "state": "MI",
+  "ori": "MI8121800",
+  "agency_name": "Ann Arbor Police Department",
+  "pop": 117070
+ },
+ {
+  "city": "El Monte",
+  "state": "CA",
+  "ori": "CA0192200",
+  "agency_name": "El Monte Police Department",
+  "pop": 116732
+ },
+ {
+  "city": "Westminster",
+  "state": "CO",
+  "ori": "CO0010500",
+  "agency_name": "Westminster Police Department",
+  "pop": 116317
+ },
+ {
+  "city": "Round Rock",
+  "state": "TX",
+  "ori": "TX2460500",
+  "agency_name": "Round Rock Police Department",
+  "pop": 115997
+ },
+ {
+  "city": "Wilmington",
+  "state": "NC",
+  "ori": "NC0650200",
+  "agency_name": "Wilmington Police Department",
+  "pop": 115933
+ },
+ {
+  "city": "Arvada",
+  "state": "CO",
+  "ori": "CO0300100",
+  "agency_name": "Arvada Police Department",
+  "pop": 115368
+ },
+ {
+  "city": "Beaumont",
+  "state": "TX",
+  "ori": "TX1230100",
+  "agency_name": "Beaumont Police Department",
+  "pop": 115282
+ },
+ {
+  "city": "Provo",
+  "state": "UT",
+  "ori": "UT0250600",
+  "agency_name": "Provo Police Department",
+  "pop": 115162
+ },
+ {
+  "city": "Peoria",
+  "state": "IL",
+  "ori": "IL0720700",
+  "agency_name": "Peoria Police Department",
+  "pop": 115070
+ },
+ {
+  "city": "Carlsbad",
+  "state": "CA",
+  "ori": "CA0370100",
+  "agency_name": "Carlsbad Police Department",
+  "pop": 114746
+ },
+ {
+  "city": "Odessa",
+  "state": "TX",
+  "ori": "TX0680200",
+  "agency_name": "Odessa Police Department",
+  "pop": 114428
+ },
+ {
+  "city": "Springfield",
+  "state": "IL",
+  "ori": "IL0840200",
+  "agency_name": "Springfield Police Department",
+  "pop": 114394
+ },
+ {
+  "city": "Downey",
+  "state": "CA",
+  "ori": "CA0192000",
+  "agency_name": "Downey Police Department",
+  "pop": 114219
+ },
+ {
+  "city": "Costa Mesa",
+  "state": "CA",
+  "ori": "CA0300400",
+  "agency_name": "Costa Mesa Police Department",
+  "pop": 113204
+ },
+ {
+  "city": "Miami Gardens",
+  "state": "FL",
+  "ori": "FL0139700",
+  "agency_name": "Miami Gardens Police Department",
+  "pop": 113187
+ },
+ {
+  "city": "Fairfield",
+  "state": "CA",
+  "ori": "CA0480300",
+  "agency_name": "Fairfield Police Department",
+  "pop": 112970
+ },
+ {
+  "city": "Lansing",
+  "state": "MI",
+  "ori": "MI3351900",
+  "agency_name": "Lansing Police Department",
+  "pop": 112644
+ },
+ {
+  "city": "Rochester",
+  "state": "MN",
+  "ori": "MN0550100",
+  "agency_name": "Rochester Police Department",
+  "pop": 112225
+ },
+ {
+  "city": "Elgin",
+  "state": "IL",
+  "ori": "IL0450600",
+  "agency_name": "Elgin Police Department",
+  "pop": 112111
+ },
+ {
+  "city": "West Jordan",
+  "state": "UT",
+  "ori": "UT0180600",
+  "agency_name": "West Jordan Police Department",
+  "pop": 111946
+ },
+ {
+  "city": "Inglewood",
+  "state": "CA",
+  "ori": "CA0193300",
+  "agency_name": "Inglewood Police Department",
+  "pop": 111666
+ },
+ {
+  "city": "Tuscaloosa",
+  "state": "AL",
+  "ori": "AL0630100",
+  "agency_name": "Tuscaloosa Police Department",
+  "pop": 111338
+ },
+ {
+  "city": "Richardson",
+  "state": "TX",
+  "ori": "TX0572000",
+  "agency_name": "Richardson Police Department",
+  "pop": 110815
+ },
+ {
+  "city": "Lowell",
+  "state": "MA",
+  "ori": "MA0092600",
+  "agency_name": "Lowell Police Department",
+  "pop": 110699
+ },
+ {
+  "city": "Gresham",
+  "state": "OR",
+  "ori": "OR0260100",
+  "agency_name": "Gresham Police Department",
+  "pop": 110553
+ },
+ {
+  "city": "Antioch",
+  "state": "CA",
+  "ori": "CA0070100",
+  "agency_name": "Antioch Police Department",
+  "pop": 110542
+ },
+ {
+  "city": "Cambridge",
+  "state": "MA",
+  "ori": "MA0091100",
+  "agency_name": "Cambridge Police Department",
+  "pop": 110402
+ },
+ {
+  "city": "High Point",
+  "state": "NC",
+  "ori": "NC0410300",
+  "agency_name": "High Point Police Department",
+  "pop": 110268
+ },
+ {
+  "city": "Manchester",
+  "state": "NH",
+  "ori": "NH0063400",
+  "agency_name": "Manchester Police Department",
+  "pop": 110229
+ },
+ {
+  "city": "Temecula",
+  "state": "CA",
+  "ori": "CA033380X",
+  "agency_name": "Temecula Police Department",
+  "pop": 110003
+ },
+ {
+  "city": "Murrieta",
+  "state": "CA",
+  "ori": "CA0334200",
+  "agency_name": "Murrieta Police Department",
+  "pop": 109830
+ },
+ {
+  "city": "Centennial",
+  "state": "CO",
+  "ori": "CO0031100",
+  "agency_name": "Centennial Police Department",
+  "pop": 109741
+ },
+ {
+  "city": "Richmond",
+  "state": "CA",
+  "ori": "CA0071000",
+  "agency_name": "Richmond Police Department",
+  "pop": 109708
+ },
+ {
+  "city": "Pueblo",
+  "state": "CO",
+  "ori": "CO0510100",
+  "agency_name": "Pueblo Police Department",
+  "pop": 109412
+ },
+ {
+  "city": "Pearland",
+  "state": "TX",
+  "ori": "TX0201000",
+  "agency_name": "Pearland Police Department",
+  "pop": 108821
+ },
+ {
+  "city": "Waterbury",
+  "state": "CT",
+  "ori": "CT0015100",
+  "agency_name": "Waterbury Police Department",
+  "pop": 108802
+ },
+ {
+  "city": "Greeley",
+  "state": "CO",
+  "ori": "CO0620200",
+  "agency_name": "Greeley Police Department",
+  "pop": 108795
+ },
+ {
+  "city": "West Covina",
+  "state": "CA",
+  "ori": "CA0197500",
+  "agency_name": "West Covina Police Department",
+  "pop": 108484
+ },
+ {
+  "city": "North Charleston",
+  "state": "SC",
+  "ori": "SC0100800",
+  "agency_name": "North Charleston Police Department",
+  "pop": 108304
+ },
+ {
+  "city": "Everett",
+  "state": "WA",
+  "ori": "WA0310300",
+  "agency_name": "Everett Police Department",
+  "pop": 108010
+ },
+ {
+  "city": "College Station",
+  "state": "TX",
+  "ori": "TX0210200",
+  "agency_name": "College Station Police Department",
+  "pop": 107889
+ },
+ {
+  "city": "Pompano Beach",
+  "state": "FL",
+  "ori": "FL0060700",
+  "agency_name": "Pompano Beach Police Department",
+  "pop": 107762
+ },
+ {
+  "city": "South Fulton",
+  "state": "GA",
+  "ori": "GA0607200",
+  "agency_name": "South Fulton Police Department",
+  "pop": 107436
+ },
+ {
+  "city": "Norwalk",
+  "state": "CA",
+  "ori": "CA0194900",
+  "agency_name": "Norwalk Police Department",
+  "pop": 107140
+ },
+ {
+  "city": "Boulder",
+  "state": "CO",
+  "ori": "CO0070100",
+  "agency_name": "Boulder Police Department",
+  "pop": 106803
+ },
+ {
+  "city": "Broken Arrow",
+  "state": "OK",
+  "ori": "OK0720100",
+  "agency_name": "Broken Arrow Police Department",
+  "pop": 106563
+ },
+ {
+  "city": "Daly City",
+  "state": "CA",
+  "ori": "CA0410600",
+  "agency_name": "Daly City Police Department",
+  "pop": 106562
+ },
+ {
+  "city": "Sandy Springs",
+  "state": "GA",
+  "ori": "GA0605600",
+  "agency_name": "Sandy Springs Police Department",
+  "pop": 105330
+ },
+ {
+  "city": "Burbank",
+  "state": "CA",
+  "ori": "CA0191200",
+  "agency_name": "Burbank Police Department",
+  "pop": 105319
+ },
+ {
+  "city": "Green Bay",
+  "state": "WI",
+  "ori": "WI0050200",
+  "agency_name": "Green Bay Police Department",
+  "pop": 105207
+ },
+ {
+  "city": "Santa Maria",
+  "state": "CA",
+  "ori": "CA0420400",
+  "agency_name": "Santa Maria Police Department",
+  "pop": 105093
+ },
+ {
+  "city": "Wichita Falls",
+  "state": "TX",
+  "ori": "TX2430500",
+  "agency_name": "Wichita Falls Police Department",
+  "pop": 104710
+ },
+ {
+  "city": "Lakeland",
+  "state": "FL",
+  "ori": "FL0531200",
+  "agency_name": "Lakeland Police Department",
+  "pop": 104401
+ },
+ {
+  "city": "Clovis",
+  "state": "CA",
+  "ori": "CA0100100",
+  "agency_name": "Clovis Police Department",
+  "pop": 104180
+ },
+ {
+  "city": "Lewisville",
+  "state": "TX",
+  "ori": "TX0610600",
+  "agency_name": "Lewisville Police Department",
+  "pop": 104039
+ },
+ {
+  "city": "Tyler",
+  "state": "TX",
+  "ori": "TX2120400",
+  "agency_name": "Tyler Police Department",
+  "pop": 103700
+ },
+ {
+  "city": "El Cajon",
+  "state": "CA",
+  "ori": "CA0370500",
+  "agency_name": "El Cajon Police Department",
+  "pop": 103679
+ },
+ {
+  "city": "San Mateo",
+  "state": "CA",
+  "ori": "CA0411600",
+  "agency_name": "San Mateo Police Department",
+  "pop": 103536
+ },
+ {
+  "city": "Rialto",
+  "state": "CA",
+  "ori": "CA0360900",
+  "agency_name": "Rialto Police Department",
+  "pop": 103132
+ },
+ {
+  "city": "Davenport",
+  "state": "IA",
+  "ori": "IA0820200",
+  "agency_name": "Davenport Police Department",
+  "pop": 102582
+ },
+ {
+  "city": "Edison",
+  "state": "NJ",
+  "ori": "NJ0120500",
+  "agency_name": "Edison Township Police Department",
+  "pop": 102548
+ },
+ {
+  "city": "Hillsboro",
+  "state": "OR",
+  "ori": "OR0340300",
+  "agency_name": "Hillsboro Police Department",
+  "pop": 102347
+ },
+ {
+  "city": "Las Cruces",
+  "state": "NM",
+  "ori": "NM0070100",
+  "agency_name": "Las Cruces Police Department",
+  "pop": 101643
+ },
+ {
+  "city": "South Bend",
+  "state": "IN",
+  "ori": "IN0710200",
+  "agency_name": "South Bend Police Department",
+  "pop": 101516
+ },
+ {
+  "city": "Albany",
+  "state": "NY",
+  "ori": "NY0010100",
+  "agency_name": "Albany Police Department",
+  "pop": 101228
+ },
+ {
+  "city": "New Bedford",
+  "state": "MA",
+  "ori": "MA0031100",
+  "agency_name": "New Bedford Police Department",
+  "pop": 101079
+ },
+ {
+  "city": "Vista",
+  "state": "CA",
+  "ori": "CA0371300",
+  "agency_name": "Vista Police Department",
+  "pop": 100890
+ },
+ {
+  "city": "Davie",
+  "state": "FL",
+  "ori": "FL0061200",
+  "agency_name": "Davie Police Department",
+  "pop": 100882
+ },
+ {
+  "city": "Renton",
+  "state": "WA",
+  "ori": "WA0171300",
+  "agency_name": "Renton Police Department",
+  "pop": 100242
+ },
+ {
+  "city": "Roanoke",
+  "state": "VA",
+  "ori": "VA1230000",
+  "agency_name": "Roanoke Police Department",
+  "pop": 100011
+ },
+ {
+  "city": "San Angelo",
+  "state": "TX",
+  "ori": "TX2260100",
+  "agency_name": "San Angelo Police Department",
+  "pop": 99893
+ },
+ {
+  "city": "Kenosha",
+  "state": "WI",
+  "ori": "WI0300100",
+  "agency_name": "Kenosha Police Department",
+  "pop": 99858
+ },
+ {
+  "city": "Clinton Township",
+  "state": "MI",
+  "ori": "MI5084900",
+  "agency_name": "Clinton Township Police Department",
+  "pop": 99753
+ },
+ {
+  "city": "Erie",
+  "state": "PA",
+  "ori": "PA0250200",
+  "agency_name": "Erie Police Department",
+  "pop": 99475
+ },
+ {
+  "city": "Compton",
+  "state": "CA",
+  "ori": "CA0191500",
+  "agency_name": "Compton Police Department",
+  "pop": 98462
+ },
+ {
+  "city": "League City",
+  "state": "TX",
+  "ori": "TX0840800",
+  "agency_name": "League City Police Department",
+  "pop": 98312
+ },
+ {
+  "city": "Flint",
+  "state": "MI",
+  "ori": "MI2539800",
+  "agency_name": "Flint Police Department",
+  "pop": 98310
+ },
+ {
+  "city": "Allen",
+  "state": "TX",
+  "ori": "TX0430100",
+  "agency_name": "Allen Police Department",
+  "pop": 98143
+ },
+ {
+  "city": "Mission Viejo",
+  "state": "CA",
+  "ori": "CA030350X",
+  "agency_name": "Mission Viejo Police Department",
+  "pop": 97156
+ },
+ {
+  "city": "Vacaville",
+  "state": "CA",
+  "ori": "CA0480600",
+  "agency_name": "Vacaville Police Department",
+  "pop": 96803
+ },
+ {
+  "city": "Ventura",
+  "state": "CA",
+  "ori": "CA0560800",
+  "agency_name": "Ventura Police Department",
+  "pop": 96769
+ },
+ {
+  "city": "Lawton",
+  "state": "OK",
+  "ori": "OK0160100",
+  "agency_name": "Lawton Police Department",
+  "pop": 96655
+ },
+ {
+  "city": "Beaverton",
+  "state": "OR",
+  "ori": "OR0340100",
+  "agency_name": "Beaverton Police Department",
+  "pop": 96577
+ },
+ {
+  "city": "South Gate",
+  "state": "CA",
+  "ori": "CA0196900",
+  "agency_name": "South Gate Police Department",
+  "pop": 96401
+ },
+ {
+  "city": "Portsmouth",
+  "state": "VA",
+  "ori": "VA1200000",
+  "agency_name": "Portsmouth Police Department",
+  "pop": 96201
+ },
+ {
+  "city": "Sparks",
+  "state": "NV",
+  "ori": "NV0160200",
+  "agency_name": "Sparks Police Department",
+  "pop": 96094
+ },
+ {
+  "city": "Yuma",
+  "state": "AZ",
+  "ori": "AZ0140500",
+  "agency_name": "Yuma Police Department",
+  "pop": 95548
+ },
+ {
+  "city": "Brockton",
+  "state": "MA",
+  "ori": "MA0120300",
+  "agency_name": "Brockton Police Department",
+  "pop": 95314
+ },
+ {
+  "city": "Dearborn",
+  "state": "MI",
+  "ori": "MI8234300",
+  "agency_name": "Dearborn Police Department",
+  "pop": 95171
+ },
+ {
+  "city": "Federal Way",
+  "state": "WA",
+  "ori": "WA0173600",
+  "agency_name": "Federal Way Police Department",
+  "pop": 95171
+ },
+ {
+  "city": "Lee's Summit",
+  "state": "MO",
+  "ori": "MO0480800",
+  "agency_name": "Lee's Summit Police Department",
+  "pop": 95094
+ },
+ {
+  "city": "Asheville",
+  "state": "NC",
+  "ori": "NC0110100",
+  "agency_name": "Asheville Police Department",
+  "pop": 95056
+ },
+ {
+  "city": "Spokane Valley",
+  "state": "WA",
+  "ori": "WA0321500",
+  "agency_name": "Spokane Valley Police Department",
+  "pop": 94919
+ },
+ {
+  "city": "Livonia",
+  "state": "MI",
+  "ori": "MI8253800",
+  "agency_name": "Livonia Police Department",
+  "pop": 94635
+ },
+ {
+  "city": "Roswell",
+  "state": "GA",
+  "ori": "GA0600500",
+  "agency_name": "Roswell Police Department",
+  "pop": 94501
+ },
+ {
+  "city": "Orem",
+  "state": "UT",
+  "ori": "UT0250300",
+  "agency_name": "Orem Police Department",
+  "pop": 94457
+ },
+ {
+  "city": "Fall River",
+  "state": "MA",
+  "ori": "MA0030800",
+  "agency_name": "Fall River Police Department",
+  "pop": 94000
+ },
+ {
+  "city": "Lawrence",
+  "state": "KS",
+  "ori": "KS0230100",
+  "agency_name": "Lawrence Police Department",
+  "pop": 93917
+ },
+ {
+  "city": "Yakima",
+  "state": "WA",
+  "ori": "WA0390500",
+  "agency_name": "Yakima Police Department",
+  "pop": 93701
+ },
+ {
+  "city": "Quincy",
+  "state": "MA",
+  "ori": "MA0112000",
+  "agency_name": "Quincy Police Department",
+  "pop": 93618
+ },
+ {
+  "city": "Hesperia",
+  "state": "CA",
+  "ori": "CA036320X",
+  "agency_name": "Hesperia Police Department",
+  "pop": 93295
+ },
+ {
+  "city": "Carson",
+  "state": "CA",
+  "ori": "CA0197700",
+  "agency_name": "Carson Police Department",
+  "pop": 93281
+ },
+ {
+  "city": "Boca Raton",
+  "state": "FL",
+  "ori": "FL0500200",
+  "agency_name": "Boca Raton Police Department",
+  "pop": 93235
+ },
+ {
+  "city": "Santa Monica",
+  "state": "CA",
+  "ori": "CA0196500",
+  "agency_name": "Santa Monica Police Department",
+  "pop": 93220
+ },
+ {
+  "city": "San Marcos",
+  "state": "CA",
+  "ori": "CA0371200",
+  "agency_name": "San Marcos Police Department",
+  "pop": 92931
+ },
+ {
+  "city": "Plantation",
+  "state": "FL",
+  "ori": "FL0060600",
+  "agency_name": "Plantation Police Department",
+  "pop": 92560
+ },
+ {
+  "city": "Lynn",
+  "state": "MA",
+  "ori": "MA0051400",
+  "agency_name": "Lynn Police Department",
+  "pop": 92457
+ },
+ {
+  "city": "Miami Beach",
+  "state": "FL",
+  "ori": "FL0130700",
+  "agency_name": "Miami Beach Police Department",
+  "pop": 92312
+ },
+ {
+  "city": "Westminster",
+  "state": "CA",
+  "ori": "CA0302400",
+  "agency_name": "Westminster Police Department",
+  "pop": 92114
+ },
+ {
+  "city": "Longmont",
+  "state": "CO",
+  "ori": "CO0070400",
+  "agency_name": "Longmont Police Department",
+  "pop": 92088
+ },
+ {
+  "city": "Santa Barbara",
+  "state": "CA",
+  "ori": "CA0420300",
+  "agency_name": "Santa Barbara Police Department",
+  "pop": 91842
+ },
+ {
+  "city": "Redding",
+  "state": "CA",
+  "ori": "CA0450200",
+  "agency_name": "Redding Police Department",
+  "pop": 91582
+ },
+ {
+  "city": "Meridian",
+  "state": "ID",
+  "ori": "ID0010300",
+  "agency_name": "Meridian Police Department",
+  "pop": 90739
+ },
+ {
+  "city": "San Leandro",
+  "state": "CA",
+  "ori": "CA0011200",
+  "agency_name": "San Leandro Police Department",
+  "pop": 90712
+ },
+ {
+  "city": "Greenville",
+  "state": "NC",
+  "ori": "NC0740300",
+  "agency_name": "Greenville Police Department",
+  "pop": 90597
+ },
+ {
+  "city": "Edmond",
+  "state": "OK",
+  "ori": "OK0550300",
+  "agency_name": "Edmond Police Department",
+  "pop": 90092
+ },
+ {
+  "city": "Nampa",
+  "state": "ID",
+  "ori": "ID0140200",
+  "agency_name": "Nampa Police Department",
+  "pop": 89839
+ },
+ {
+  "city": "Trenton",
+  "state": "NJ",
+  "ori": "NJ0111100",
+  "agency_name": "Trenton Police Department",
+  "pop": 89620
+ },
+ {
+  "city": "Newton",
+  "state": "MA",
+  "ori": "MA0093300",
+  "agency_name": "Newton Police Department",
+  "pop": 88817
+ },
+ {
+  "city": "Toms River",
+  "state": "NJ",
+  "ori": "NJ0150700",
+  "agency_name": "Toms River Township Police Department",
+  "pop": 88791
+ },
+ {
+  "city": "Carmel",
+  "state": "IN",
+  "ori": "IN0290100",
+  "agency_name": "Carmel Police Department",
+  "pop": 88713
+ },
+ {
+  "city": "Norwalk",
+  "state": "CT",
+  "ori": "CT0010300",
+  "agency_name": "Norwalk Police Department",
+  "pop": 88485
+ },
+ {
+  "city": "Waukegan",
+  "state": "IL",
+  "ori": "IL0492100",
+  "agency_name": "Waukegan Police Department",
+  "pop": 88475
+ },
+ {
+  "city": "Deltona",
+  "state": "FL",
+  "ori": "FL064250X",
+  "agency_name": "Deltona Police Department",
+  "pop": 88474
+ },
+ {
+  "city": "Hawthorne",
+  "state": "CA",
+  "ori": "CA0192800",
+  "agency_name": "Hawthorne Police Department",
+  "pop": 88451
+ },
+ {
+  "city": "Fort Smith",
+  "state": "AR",
+  "ori": "AR0660100",
+  "agency_name": "Fort Smith Police Department",
+  "pop": 88194
+ },
+ {
+  "city": "Suffolk",
+  "state": "VA",
+  "ori": "VA1270000",
+  "agency_name": "Suffolk Police Department",
+  "pop": 88161
+ },
+ {
+  "city": "Sugar Land",
+  "state": "TX",
+  "ori": "TX0790500",
+  "agency_name": "Sugar Land Police Department",
+  "pop": 88156
+ },
+ {
+  "city": "Livermore",
+  "state": "CA",
+  "ori": "CA0010700",
+  "agency_name": "Livermore Police Department",
+  "pop": 88126
+ },
+ {
+  "city": "Nashua",
+  "state": "NH",
+  "ori": "NH0064600",
+  "agency_name": "Nashua Police Department",
+  "pop": 87970
+ },
+ {
+  "city": "Reading",
+  "state": "PA",
+  "ori": "PA0061400",
+  "agency_name": "Reading Police Department",
+  "pop": 87879
+ },
+ {
+  "city": "Concord",
+  "state": "NC",
+  "ori": "NC0130100",
+  "agency_name": "Concord Police Department",
+  "pop": 87696
+ },
+ {
+  "city": "Indio",
+  "state": "CA",
+  "ori": "CA0330900",
+  "agency_name": "Indio Police Department",
+  "pop": 87533
+ },
+ {
+  "city": "Rio Rancho",
+  "state": "NM",
+  "ori": "NM0230600",
+  "agency_name": "Rio Rancho Police Department",
+  "pop": 87521
+ },
+ {
+  "city": "Santa Fe",
+  "state": "NM",
+  "ori": "NM0260100",
+  "agency_name": "Santa Fe Police Department",
+  "pop": 87505
+ },
+ {
+  "city": "Sandy",
+  "state": "UT",
+  "ori": "UT0180500",
+  "agency_name": "Sandy Police Department",
+  "pop": 87461
+ },
+ {
+  "city": "Whittier",
+  "state": "CA",
+  "ori": "CA0197600",
+  "agency_name": "Whittier Police Department",
+  "pop": 87438
+ },
+ {
+  "city": "Kirkland",
+  "state": "WA",
+  "ori": "WA0170800",
+  "agency_name": "Kirkland Police Department",
+  "pop": 87281
+ },
+ {
+  "city": "Menifee",
+  "state": "CA",
+  "ori": "CA0334900",
+  "agency_name": "Menifee Police Department",
+  "pop": 87174
+ },
+ {
+  "city": "Newport Beach",
+  "state": "CA",
+  "ori": "CA0301400",
+  "agency_name": "Newport Beach Police Department",
+  "pop": 87127
+ },
+ {
+  "city": "Tracy",
+  "state": "CA",
+  "ori": "CA0390600",
+  "agency_name": "Tracy Police Department",
+  "pop": 87075
+ },
+ {
+  "city": "Citrus Heights",
+  "state": "CA",
+  "ori": "CA0349600",
+  "agency_name": "Citrus Heights Police Department",
+  "pop": 87056
+ },
+ {
+  "city": "Bend",
+  "state": "OR",
+  "ori": "OR0090100",
+  "agency_name": "Bend Police Department",
+  "pop": 87014
+ },
+ {
+  "city": "Canton",
+  "state": "MI",
+  "ori": "MI8290800",
+  "agency_name": "Canton Township Police Department",
+  "pop": 86825
+ },
+ {
+  "city": "Greenburgh",
+  "state": "NY",
+  "ori": "NY0595300",
+  "agency_name": "Greenburgh Town Police Department",
+  "pop": 86764
+ },
+ {
+  "city": "Bloomington",
+  "state": "MN",
+  "ori": "MN0270100",
+  "agency_name": "Bloomington Police Department",
+  "pop": 86435
+ },
+ {
+  "city": "Clifton",
+  "state": "NJ",
+  "ori": "NJ0160200",
+  "agency_name": "Clifton Police Department",
+  "pop": 86334
+ },
+ {
+  "city": "Duluth",
+  "state": "MN",
+  "ori": "MN0690600",
+  "agency_name": "Duluth Police Department",
+  "pop": 86110
+ },
+ {
+  "city": "Champaign",
+  "state": "IL",
+  "ori": "IL0100100",
+  "agency_name": "Champaign Police Department",
+  "pop": 86096
+ },
+ {
+  "city": "Chino",
+  "state": "CA",
+  "ori": "CA0360200",
+  "agency_name": "Chino Police Department",
+  "pop": 85595
+ },
+ {
+  "city": "Alhambra",
+  "state": "CA",
+  "ori": "CA0190100",
+  "agency_name": "Alhambra Police Department",
+  "pop": 85551
+ },
+ {
+  "city": "Ogden",
+  "state": "UT",
+  "ori": "UT0290100",
+  "agency_name": "Ogden Police Department",
+  "pop": 85444
+ },
+ {
+  "city": "Redwood City",
+  "state": "CA",
+  "ori": "CA0411300",
+  "agency_name": "Redwood City Police Department",
+  "pop": 85288
+ },
+ {
+  "city": "Bellingham",
+  "state": "WA",
+  "ori": "WA0370100",
+  "agency_name": "Bellingham Police Department",
+  "pop": 85146
+ },
+ {
+  "city": "O'Fallon",
+  "state": "MO",
+  "ori": "MO0920100",
+  "agency_name": "O'Fallon Police Department",
+  "pop": 85040
+ },
+ {
+  "city": "Hoover",
+  "state": "AL",
+  "ori": "AL0011200",
+  "agency_name": "Hoover Police Department",
+  "pop": 84848
+ },
+ {
+  "city": "Melbourne",
+  "state": "FL",
+  "ori": "FL0050700",
+  "agency_name": "Melbourne Police Department",
+  "pop": 84678
+ },
+ {
+  "city": "Danbury",
+  "state": "CT",
+  "ori": "CT0003400",
+  "agency_name": "Danbury Police Department",
+  "pop": 84657
+ },
+ {
+  "city": "Edinburg",
+  "state": "TX",
+  "ori": "TX1080400",
+  "agency_name": "Edinburg Police Department",
+  "pop": 84497
+ },
+ {
+  "city": "Sunrise",
+  "state": "FL",
+  "ori": "FL0062700",
+  "agency_name": "Sunrise Police Department",
+  "pop": 84439
+ },
+ {
+  "city": "Bloomington",
+  "state": "IN",
+  "ori": "IN0530100",
+  "agency_name": "Bloomington Police Department",
+  "pop": 84067
+ },
+ {
+  "city": "Cicero",
+  "state": "IL",
+  "ori": "IL0162100",
+  "agency_name": "Cicero Police Department",
+  "pop": 83886
+ },
+ {
+  "city": "Hemet",
+  "state": "CA",
+  "ori": "CA0330800",
+  "agency_name": "Hemet Police Department",
+  "pop": 83861
+ },
+ {
+  "city": "Johns Creek",
+  "state": "GA",
+  "ori": "GA0605800",
+  "agency_name": "Johns Creek Police Department",
+  "pop": 83335
+ },
+ {
+  "city": "Mission",
+  "state": "TX",
+  "ori": "TX1081000",
+  "agency_name": "Mission Police Department",
+  "pop": 83298
+ },
+ {
+  "city": "Troy",
+  "state": "MI",
+  "ori": "MI6378400",
+  "agency_name": "Troy Police Department",
+  "pop": 83280
+ },
+ {
+  "city": "Buena Park",
+  "state": "CA",
+  "ori": "CA0300300",
+  "agency_name": "Buena Park Police Department",
+  "pop": 83270
+ },
+ {
+  "city": "Fayetteville",
+  "state": "AR",
+  "ori": "AR0720100",
+  "agency_name": "Fayetteville Police Department",
+  "pop": 82830
+ },
+ {
+  "city": "Sioux City",
+  "state": "IA",
+  "ori": "IA0970100",
+  "agency_name": "Sioux City Police Department",
+  "pop": 82821
+ },
+ {
+  "city": "Lake Forest",
+  "state": "CA",
+  "ori": "CA030430X",
+  "agency_name": "Lake Forest Police Department",
+  "pop": 82492
+ },
+ {
+  "city": "Merced",
+  "state": "CA",
+  "ori": "CA0240600",
+  "agency_name": "Merced Police Department",
+  "pop": 82436
+ },
+ {
+  "city": "Longview",
+  "state": "TX",
+  "ori": "TX0920500",
+  "agency_name": "Longview Police Department",
+  "pop": 82287
+ },
+ {
+  "city": "Bryan",
+  "state": "TX",
+  "ori": "TX0210100",
+  "agency_name": "Bryan Police Department",
+  "pop": 82118
+ },
+ {
+  "city": "Westland",
+  "state": "MI",
+  "ori": "MI8281700",
+  "agency_name": "Westland Police Department",
+  "pop": 82000
+ },
+ {
+  "city": "Warwick",
+  "state": "RI",
+  "ori": "RI0020300",
+  "agency_name": "Warwick Police Department",
+  "pop": 81699
+ },
+ {
+  "city": "Lakewood",
+  "state": "CA",
+  "ori": "CA0193500",
+  "agency_name": "Lakewood Police Department",
+  "pop": 81611
+ },
+ {
+  "city": "Farmington Hills",
+  "state": "MI",
+  "ori": "MI6338900",
+  "agency_name": "Farmington Hills Police Department",
+  "pop": 81330
+ },
+ {
+  "city": "Mount Pleasant",
+  "state": "SC",
+  "ori": "SC0100300",
+  "agency_name": "Mount Pleasant Police Department",
+  "pop": 81317
+ },
+ {
+  "city": "Cranston",
+  "state": "RI",
+  "ori": "RI0040200",
+  "agency_name": "Cranston Police Department",
+  "pop": 81073
+ },
+ {
+  "city": "Largo",
+  "state": "FL",
+  "ori": "FL0520800",
+  "agency_name": "Largo Police Department",
+  "pop": 81000
+ },
+ {
+  "city": "Homestead",
+  "state": "FL",
+  "ori": "FL0130500",
+  "agency_name": "Homestead Police Department",
+  "pop": 80737
+ },
+ {
+  "city": "Avondale",
+  "state": "AZ",
+  "ori": "AZ0070100",
+  "agency_name": "Avondale Police Department",
+  "pop": 80684
+ },
+ {
+  "city": "Tustin",
+  "state": "CA",
+  "ori": "CA0302200",
+  "agency_name": "Tustin Police Department",
+  "pop": 80583
+ },
+ {
+  "city": "Mountain View",
+  "state": "CA",
+  "ori": "CA0431100",
+  "agency_name": "Mountain View Police Department",
+  "pop": 80435
+ },
+ {
+  "city": "Napa",
+  "state": "CA",
+  "ori": "CA0280200",
+  "agency_name": "Napa Police Department",
+  "pop": 80434
+ },
+ {
+  "city": "Somerville",
+  "state": "MA",
+  "ori": "MA0093900",
+  "agency_name": "Somerville Police Department",
+  "pop": 80318
+ },
+ {
+  "city": "Lawrence",
+  "state": "MA",
+  "ori": "MA0051300",
+  "agency_name": "Lawrence Police Department",
+  "pop": 80231
+ },
+ {
+  "city": "Parma",
+  "state": "OH",
+  "ori": "OH0184200",
+  "agency_name": "Parma Police Department",
+  "pop": 79937
+ },
+ {
+  "city": "New Rochelle",
+  "state": "NY",
+  "ori": "NY0590400",
+  "agency_name": "New Rochelle Police Department",
+  "pop": 79846
+ },
+ {
+  "city": "Lynchburg",
+  "state": "VA",
+  "ori": "VA1140000",
+  "agency_name": "Lynchburg Police Department",
+  "pop": 79812
+ },
+ {
+  "city": "Medford",
+  "state": "OR",
+  "ori": "OR0150400",
+  "agency_name": "Medford Police Department",
+  "pop": 79805
+ },
+ {
+  "city": "Deerfield Beach",
+  "state": "FL",
+  "ori": "FL0060200",
+  "agency_name": "Deerfield Beach Police Department",
+  "pop": 79768
+ },
+ {
+  "city": "Pleasanton",
+  "state": "CA",
+  "ori": "CA0011100",
+  "agency_name": "Pleasanton Police Department",
+  "pop": 79510
+ },
+ {
+  "city": "Brooklyn Park",
+  "state": "MN",
+  "ori": "MN0270300",
+  "agency_name": "Brooklyn Park Police Department",
+  "pop": 79149
+ },
+ {
+  "city": "Goodyear",
+  "state": "AZ",
+  "ori": "AZ0071500",
+  "agency_name": "Goodyear Police Department",
+  "pop": 79003
+ },
+ {
+  "city": "Kennewick",
+  "state": "WA",
+  "ori": "WA0030100",
+  "agency_name": "Kennewick Police Department",
+  "pop": 78896
+ },
+ {
+  "city": "Alameda",
+  "state": "CA",
+  "ori": "CA0010100",
+  "agency_name": "Alameda Police Department",
+  "pop": 78630
+ },
+ {
+  "city": "Bellflower",
+  "state": "CA",
+  "ori": "CA0190800",
+  "agency_name": "Bellflower Police Department",
+  "pop": 78441
+ },
+ {
+  "city": "Chino Hills",
+  "state": "CA",
+  "ori": "CA036400X",
+  "agency_name": "Chino Hills Police Department",
+  "pop": 78309
+ },
+ {
+  "city": "Bloomington",
+  "state": "IL",
+  "ori": "IL0570100",
+  "agency_name": "Bloomington Police Department",
+  "pop": 78292
+ },
+ {
+  "city": "Springdale",
+  "state": "AR",
+  "ori": "AR0720200",
+  "agency_name": "Springdale Police Department",
+  "pop": 77859
+ },
+ {
+  "city": "Racine",
+  "state": "WI",
+  "ori": "WI0520200",
+  "agency_name": "Racine Police Department",
+  "pop": 77742
+ },
+ {
+  "city": "Hammond",
+  "state": "IN",
+  "ori": "IN0450700",
+  "agency_name": "Hammond Police Department",
+  "pop": 77614
+ },
+ {
+  "city": "Milpitas",
+  "state": "CA",
+  "ori": "CA0430800",
+  "agency_name": "Milpitas Police Department",
+  "pop": 77604
+ },
+ {
+  "city": "Gary",
+  "state": "IN",
+  "ori": "IN0450500",
+  "agency_name": "Gary Police Department",
+  "pop": 77156
+ },
+ {
+  "city": "Scranton",
+  "state": "PA",
+  "ori": "PA0350400",
+  "agency_name": "Scranton Police Department",
+  "pop": 77118
+ },
+ {
+  "city": "Baldwin Park",
+  "state": "CA",
+  "ori": "CA0190600",
+  "agency_name": "Baldwin Park Police Department",
+  "pop": 77071
+ },
+ {
+  "city": "Auburn",
+  "state": "WA",
+  "ori": "WA0170100",
+  "agency_name": "Auburn Police Department",
+  "pop": 77006
+ },
+ {
+  "city": "Fishers",
+  "state": "IN",
+  "ori": "IN0290700",
+  "agency_name": "Fishers Police Department",
+  "pop": 76794
+ },
+ {
+  "city": "Saint Joseph",
+  "state": "MO",
+  "ori": "MO0110100",
+  "agency_name": "St. Joseph Police Department",
+  "pop": 76780
+ },
+ {
+  "city": "Pharr",
+  "state": "TX",
+  "ori": "TX1081100",
+  "agency_name": "Pharr Police Department",
+  "pop": 76538
+ },
+ {
+  "city": "Upland",
+  "state": "CA",
+  "ori": "CA0361100",
+  "agency_name": "Upland Police Department",
+  "pop": 76443
+ },
+ {
+  "city": "Folsom",
+  "state": "CA",
+  "ori": "CA0340100",
+  "agency_name": "Folsom Police Department",
+  "pop": 76375
+ },
+ {
+  "city": "Baytown",
+  "state": "TX",
+  "ori": "TX1010100",
+  "agency_name": "Baytown Police Department",
+  "pop": 76335
+ },
+ {
+  "city": "San Ramon",
+  "state": "CA",
+  "ori": "CA0074000",
+  "agency_name": "San Ramon Police Department",
+  "pop": 76134
+ },
+ {
+  "city": "Camden",
+  "state": "NJ",
+  "ori": "NJ0040800",
+  "agency_name": "Camden County Police Department",
+  "pop": 76119
+ },
+ {
+  "city": "Lake Charles",
+  "state": "LA",
+  "ori": "LA0100200",
+  "agency_name": "Lake Charles Police Department",
+  "pop": 76070
+ },
+ {
+  "city": "Kalamazoo",
+  "state": "MI",
+  "ori": "MI3949900",
+  "agency_name": "Kalamazoo Police Department",
+  "pop": 76041
+ },
+ {
+  "city": "Brick",
+  "state": "NJ",
+  "ori": "NJ0150600",
+  "agency_name": "Brick Township Police Department",
+  "pop": 76021
+ },
+ {
+  "city": "Arlington Heights",
+  "state": "IL",
+  "ori": "IL0160200",
+  "agency_name": "Arlington Heights Police Department",
+  "pop": 75926
+ },
+ {
+  "city": "Plymouth",
+  "state": "MN",
+  "ori": "MN0271700",
+  "agency_name": "Plymouth Police Department",
+  "pop": 75907
+ },
+ {
+  "city": "Doral",
+  "state": "FL",
+  "ori": "FL0131100",
+  "agency_name": "Doral Police Department",
+  "pop": 75874
+ },
+ {
+  "city": "Waterford",
+  "state": "MI",
+  "ori": "MI6380800",
+  "agency_name": "Waterford Township Police Department",
+  "pop": 75737
+ },
+ {
+  "city": "Evanston",
+  "state": "IL",
+  "ori": "IL0163200",
+  "agency_name": "Evanston Police Department",
+  "pop": 75527
+ },
+ {
+  "city": "Manteca",
+  "state": "CA",
+  "ori": "CA0390300",
+  "agency_name": "Manteca Police Department",
+  "pop": 75448
+ },
+ {
+  "city": "Wyoming",
+  "state": "MI",
+  "ori": "MI4183400",
+  "agency_name": "Wyoming Police Department",
+  "pop": 75275
+ },
+ {
+  "city": "Loveland",
+  "state": "CO",
+  "ori": "CO0350400",
+  "agency_name": "Loveland Police Department",
+  "pop": 75182
+ },
+ {
+  "city": "Cheektowaga",
+  "state": "NY",
+  "ori": "NY0145500",
+  "agency_name": "Cheektowaga Town Police Department",
+  "pop": 75178
+ },
+ {
+  "city": "Bismarck",
+  "state": "ND",
+  "ori": "ND0080100",
+  "agency_name": "Bismarck Police Department",
+  "pop": 75092
+ },
+ {
+  "city": "Perris",
+  "state": "CA",
+  "ori": "CA0331200",
+  "agency_name": "Perris Police Department",
+  "pop": 74971
+ },
+ {
+  "city": "Bethlehem",
+  "state": "PA",
+  "ori": "PA0480300",
+  "agency_name": "Bethlehem Police Department",
+  "pop": 74892
+ },
+ {
+  "city": "Albany",
+  "state": "GA",
+  "ori": "GA0470100",
+  "agency_name": "Albany Police Department",
+  "pop": 74843
+ },
+ {
+  "city": "Schaumburg",
+  "state": "IL",
+  "ori": "IL0162A00",
+  "agency_name": "Schaumburg Police Department",
+  "pop": 74693
+ },
+ {
+  "city": "Gastonia",
+  "state": "NC",
+  "ori": "NC0360600",
+  "agency_name": "Gastonia Police Department",
+  "pop": 74543
+ },
+ {
+  "city": "Union City",
+  "state": "CA",
+  "ori": "CA0011300",
+  "agency_name": "Union City Police Department",
+  "pop": 74494
+ },
+ {
+  "city": "Bolingbrook",
+  "state": "IL",
+  "ori": "IL0990200",
+  "agency_name": "Bolingbrook Police Department",
+  "pop": 74306
+ },
+ {
+  "city": "Iowa City",
+  "state": "IA",
+  "ori": "IA0520200",
+  "agency_name": "Iowa City Police Department",
+  "pop": 74220
+ },
+ {
+  "city": "Layton",
+  "state": "UT",
+  "ori": "UT0060300",
+  "agency_name": "Layton Police Department",
+  "pop": 74143
+ },
+ {
+  "city": "Missouri City",
+  "state": "TX",
+  "ori": "TX0790100",
+  "agency_name": "Missouri City Police Department",
+  "pop": 74139
+ },
+ {
+  "city": "Appleton",
+  "state": "WI",
+  "ori": "WI0450100",
+  "agency_name": "Appleton Police Department",
+  "pop": 74139
+ },
+ {
+  "city": "Shelby",
+  "state": "MI",
+  "ori": "MI5074000",
+  "agency_name": "Shelby Township Police Department",
+  "pop": 74099
+ },
+ {
+  "city": "Fort Myers",
+  "state": "FL",
+  "ori": "FL0360100",
+  "agency_name": "Fort Myers Police Department",
+  "pop": 74013
+ },
+ {
+  "city": "Boynton Beach",
+  "state": "FL",
+  "ori": "FL0500300",
+  "agency_name": "Boynton Beach Police Department",
+  "pop": 73966
+ },
+ {
+  "city": "Jonesboro",
+  "state": "AR",
+  "ori": "AR0160100",
+  "agency_name": "Jonesboro Police Department",
+  "pop": 73907
+ },
+ {
+  "city": "Rapid City",
+  "state": "SD",
+  "ori": "SD0510100",
+  "agency_name": "Rapid City Police Department",
+  "pop": 73569
+ },
+ {
+  "city": "Warner Robins",
+  "state": "GA",
+  "ori": "GA0760200",
+  "agency_name": "Warner Robins Police Department",
+  "pop": 73490
+ },
+ {
+  "city": "Rochester Hills",
+  "state": "MI",
+  "ori": "MI631910X",
+  "agency_name": "Rochester Hills Police Department",
+  "pop": 73424
+ },
+ {
+  "city": "Decatur",
+  "state": "IL",
+  "ori": "IL0580200",
+  "agency_name": "Decatur Police Department",
+  "pop": 73254
+ },
+ {
+  "city": "Southfield",
+  "state": "MI",
+  "ori": "MI6375100",
+  "agency_name": "Southfield Police Department",
+  "pop": 73156
+ },
+ {
+  "city": "Saint George",
+  "state": "UT",
+  "ori": "UT0270100",
+  "agency_name": "St. George Police Department",
+  "pop": 72897
+ },
+ {
+  "city": "New Britain",
+  "state": "CT",
+  "ori": "CT0008900",
+  "agency_name": "New Britain Police Department",
+  "pop": 72808
+ },
+ {
+  "city": "Daytona Beach",
+  "state": "FL",
+  "ori": "FL0640100",
+  "agency_name": "Daytona Beach Police Department",
+  "pop": 72647
+ },
+ {
+  "city": "Franklin",
+  "state": "TN",
+  "ori": "TN0940100",
+  "agency_name": "Franklin Police Department",
+  "pop": 72639
+ },
+ {
+  "city": "Turlock",
+  "state": "CA",
+  "ori": "CA0500700",
+  "agency_name": "Turlock Police Department",
+  "pop": 72292
+ },
+ {
+  "city": "Temple",
+  "state": "TX",
+  "ori": "TX0140700",
+  "agency_name": "Temple Police Department",
+  "pop": 72277
+ },
+ {
+  "city": "Apple Valley",
+  "state": "CA",
+  "ori": "CA036330X",
+  "agency_name": "Apple Valley Police Department",
+  "pop": 72174
+ },
+ {
+  "city": "Lynwood",
+  "state": "CA",
+  "ori": "CA0194300",
+  "agency_name": "Lynwood Police Department",
+  "pop": 71989
+ },
+ {
+  "city": "Waukesha",
+  "state": "WI",
+  "ori": "WI0680500",
+  "agency_name": "Waukesha Police Department",
+  "pop": 71970
+ },
+ {
+  "city": "Canton",
+  "state": "OH",
+  "ori": "OH0760400",
+  "agency_name": "Canton Police Department",
+  "pop": 71885
+ },
+ {
+  "city": "Gulfport",
+  "state": "MS",
+  "ori": "MS0240200",
+  "agency_name": "Gulfport Police Department",
+  "pop": 71856
+ },
+ {
+  "city": "Pawtucket",
+  "state": "RI",
+  "ori": "RI0040800",
+  "agency_name": "Pawtucket Police Department",
+  "pop": 71591
+ },
+ {
+  "city": "Lauderhill",
+  "state": "FL",
+  "ori": "FL0061800",
+  "agency_name": "Lauderhill Police Department",
+  "pop": 71579
+ },
+ {
+  "city": "Rock Hill",
+  "state": "SC",
+  "ori": "SC0460300",
+  "agency_name": "Rock Hill Police Department",
+  "pop": 71548
+ },
+ {
+  "city": "Flower Mound",
+  "state": "TX",
+  "ori": "TX0611200",
+  "agency_name": "Flower Mound Police Department",
+  "pop": 71253
+ },
+ {
+  "city": "Lafayette",
+  "state": "IN",
+  "ori": "IN0790100",
+  "agency_name": "Lafayette Police Department",
+  "pop": 71111
+ },
+ {
+  "city": "Passaic",
+  "state": "NJ",
+  "ori": "NJ0160700",
+  "agency_name": "Passaic Police Department",
+  "pop": 71085
+ },
+ {
+  "city": "Redlands",
+  "state": "CA",
+  "ori": "CA0360800",
+  "agency_name": "Redlands Police Department",
+  "pop": 71035
+ },
+ {
+  "city": "Missoula",
+  "state": "MT",
+  "ori": "MT0320100",
+  "agency_name": "Missoula Police Department",
+  "pop": 71022
+ },
+ {
+  "city": "Rancho Cordova",
+  "state": "CA",
+  "ori": "CA034550X",
+  "agency_name": "Rancho Cordova Police Department",
+  "pop": 71017
+ },
+ {
+  "city": "Wilmington",
+  "state": "DE",
+  "ori": "DE0020600",
+  "agency_name": "Wilmington Police Department",
+  "pop": 70898
+ },
+ {
+  "city": "New Braunfels",
+  "state": "TX",
+  "ori": "TX0460100",
+  "agency_name": "New Braunfels Police Department",
+  "pop": 70543
+ },
+ {
+  "city": "Cherry Hill",
+  "state": "NJ",
+  "ori": "NJ0041200",
+  "agency_name": "Cherry Hill Township Police Department",
+  "pop": 70475
+ },
+ {
+  "city": "Flagstaff",
+  "state": "AZ",
+  "ori": "AZ0030100",
+  "agency_name": "Flagstaff Police Department",
+  "pop": 70320
+ },
+ {
+  "city": "Muncie",
+  "state": "IN",
+  "ori": "IN0180100",
+  "agency_name": "Muncie Police Department",
+  "pop": 70087
+ },
+ {
+  "city": "Weston",
+  "state": "FL",
+  "ori": "FL006880X",
+  "agency_name": "Weston Police Department",
+  "pop": 69959
+ },
+ {
+  "city": "Frederick",
+  "state": "MD",
+  "ori": "MD0110300",
+  "agency_name": "Frederick Police Department",
+  "pop": 69479
+ },
+ {
+  "city": "Pasco",
+  "state": "WA",
+  "ori": "WA0110200",
+  "agency_name": "Pasco Police Department",
+  "pop": 69451
+ },
+ {
+  "city": "Pittsburg",
+  "state": "CA",
+  "ori": "CA0070800",
+  "agency_name": "Pittsburg Police Department",
+  "pop": 69424
+ },
+ {
+  "city": "Palatine",
+  "state": "IL",
+  "ori": "IL0168400",
+  "agency_name": "Palatine Police Department",
+  "pop": 69308
+ },
+ {
+  "city": "North Richland Hills",
+  "state": "TX",
+  "ori": "TX2202100",
+  "agency_name": "North Richland Hills Police Department",
+  "pop": 69204
+ },
+ {
+  "city": "Union City",
+  "state": "NJ",
+  "ori": "NJ0091000",
+  "agency_name": "Union City Police Department",
+  "pop": 69156
+ },
+ {
+  "city": "Kissimmee",
+  "state": "FL",
+  "ori": "FL0490200",
+  "agency_name": "Kissimmee Police Department",
+  "pop": 69152
+ },
+ {
+  "city": "Walnut Creek",
+  "state": "CA",
+  "ori": "CA0071200",
+  "agency_name": "Walnut Creek Police Department",
+  "pop": 68910
+ },
+ {
+  "city": "Mount Vernon",
+  "state": "NY",
+  "ori": "NY0590300",
+  "agency_name": "Mount Vernon Police Department",
+  "pop": 68628
+ },
+ {
+  "city": "Conroe",
+  "state": "TX",
+  "ori": "TX1700100",
+  "agency_name": "Conroe Police Department",
+  "pop": 68602
+ },
+ {
+  "city": "Dothan",
+  "state": "AL",
+  "ori": "AL0380100",
+  "agency_name": "Dothan Police Department",
+  "pop": 68567
+ },
+ {
+  "city": "Waterloo",
+  "state": "IA",
+  "ori": "IA0070300",
+  "agency_name": "Waterloo Police Department",
+  "pop": 68460
+ },
+ {
+  "city": "Maple Grove",
+  "state": "MN",
+  "ori": "MN0272700",
+  "agency_name": "Maple Grove Police Department",
+  "pop": 68385
+ },
+ {
+  "city": "Framingham",
+  "state": "MA",
+  "ori": "MA0091800",
+  "agency_name": "Framingham Police Department",
+  "pop": 68318
+ },
+ {
+  "city": "Redondo Beach",
+  "state": "CA",
+  "ori": "CA0195600",
+  "agency_name": "Redondo Beach Police Department",
+  "pop": 68166
+ },
+ {
+  "city": "Bossier City",
+  "state": "LA",
+  "ori": "LA0080100",
+  "agency_name": "Bossier City Police Department",
+  "pop": 68094
+ },
+ {
+  "city": "Yorba Linda",
+  "state": "CA",
+  "ori": "CA0302500",
+  "agency_name": "Yorba Linda Police Department",
+  "pop": 67973
+ },
+ {
+  "city": "Woodbury",
+  "state": "MN",
+  "ori": "MN0821100",
+  "agency_name": "Woodbury Police Department",
+  "pop": 67855
+ },
+ {
+  "city": "Eau Claire",
+  "state": "WI",
+  "ori": "WI0180100",
+  "agency_name": "Eau Claire Police Department",
+  "pop": 67778
+ },
+ {
+  "city": "Davis",
+  "state": "CA",
+  "ori": "CA0570100",
+  "agency_name": "Davis Police Department",
+  "pop": 67666
+ },
+ {
+  "city": "Camarillo",
+  "state": "CA",
+  "ori": "CA0560100",
+  "agency_name": "Camarillo Police Department",
+  "pop": 67608
+ },
+ {
+  "city": "Victoria",
+  "state": "TX",
+  "ori": "TX2350100",
+  "agency_name": "Victoria Police Department",
+  "pop": 67574
+ },
+ {
+  "city": "Gaithersburg",
+  "state": "MD",
+  "ori": "MD0160200",
+  "agency_name": "Gaithersburg Police Department",
+  "pop": 67456
+ },
+ {
+  "city": "Jacksonville",
+  "state": "NC",
+  "ori": "NC0670100",
+  "agency_name": "Jacksonville Police Department",
+  "pop": 67357
+ },
+ {
+  "city": "South San Francisco",
+  "state": "CA",
+  "ori": "CA0411700",
+  "agency_name": "South San Francisco Police Department",
+  "pop": 67271
+ },
+ {
+  "city": "Kenner",
+  "state": "LA",
+  "ori": "LA0260300",
+  "agency_name": "Kenner Police Department",
+  "pop": 67091
+ },
+ {
+  "city": "Rockville",
+  "state": "MD",
+  "ori": "MD0160500",
+  "agency_name": "Rockville Police Department",
+  "pop": 66980
+ },
+ {
+  "city": "Jackson",
+  "state": "TN",
+  "ori": "TN0570100",
+  "agency_name": "Jackson Police Department",
+  "pop": 66975
+ },
+ {
+  "city": "Yuba City",
+  "state": "CA",
+  "ori": "CA0510200",
+  "agency_name": "Yuba City Police Department",
+  "pop": 66941
+ },
+ {
+  "city": "Portland",
+  "state": "ME",
+  "ori": "ME0030500",
+  "agency_name": "Portland Police Department",
+  "pop": 66881
+ },
+ {
+  "city": "Palo Alto",
+  "state": "CA",
+  "ori": "CA0431200",
+  "agency_name": "Palo Alto Police Department",
+  "pop": 66853
+ },
+ {
+  "city": "Marysville",
+  "state": "WA",
+  "ori": "WA0310500",
+  "agency_name": "Marysville Police Department",
+  "pop": 66773
+ },
+ {
+  "city": "South Jordan",
+  "state": "UT",
+  "ori": "UT0181800",
+  "agency_name": "South Jordan Police Department",
+  "pop": 66648
+ },
+ {
+  "city": "Oshkosh",
+  "state": "WI",
+  "ori": "WI0710300",
+  "agency_name": "Oshkosh Police Department",
+  "pop": 66555
+ },
+ {
+  "city": "North Little Rock",
+  "state": "AR",
+  "ori": "AR0600300",
+  "agency_name": "North Little Rock Police Department",
+  "pop": 66504
+ },
+ {
+  "city": "Bayonne",
+  "state": "NJ",
+  "ori": "NJ0090100",
+  "agency_name": "Bayonne Police Department",
+  "pop": 66311
+ },
+ {
+  "city": "Eagan",
+  "state": "MN",
+  "ori": "MN0190800",
+  "agency_name": "Eagan Police Department",
+  "pop": 66286
+ },
+ {
+  "city": "Delray Beach",
+  "state": "FL",
+  "ori": "FL0500400",
+  "agency_name": "Delray Beach Police Department",
+  "pop": 66255
+ },
+ {
+  "city": "Johnson City",
+  "state": "TN",
+  "ori": "TN0900100",
+  "agency_name": "Johnson City Police Department",
+  "pop": 66027
+ },
+ {
+  "city": "Cedar Park",
+  "state": "TX",
+  "ori": "TX2460900",
+  "agency_name": "Cedar Park Police Department",
+  "pop": 65945
+ },
+ {
+  "city": "Saint Cloud",
+  "state": "MN",
+  "ori": "MN0730400",
+  "agency_name": "St. Cloud Police Department",
+  "pop": 65842
+ },
+ {
+  "city": "Laguna Niguel",
+  "state": "CA",
+  "ori": "CA030390X",
+  "agency_name": "Laguna Niguel Police Department",
+  "pop": 65806
+ },
+ {
+  "city": "Saint Charles",
+  "state": "MO",
+  "ori": "MO0920300",
+  "agency_name": "St. Charles Police Department",
+  "pop": 65794
+ },
+ {
+  "city": "Harlingen",
+  "state": "TX",
+  "ori": "TX0310300",
+  "agency_name": "Harlingen Police Department",
+  "pop": 65774
+ },
+ {
+  "city": "San Clemente",
+  "state": "CA",
+  "ori": "CA0301700",
+  "agency_name": "San Clemente Police Department",
+  "pop": 65526
+ },
+ {
+  "city": "Middletown",
+  "state": "NJ",
+  "ori": "NJ0133100",
+  "agency_name": "Middletown Township Police Department",
+  "pop": 65490
+ },
+ {
+  "city": "Schenectady",
+  "state": "NY",
+  "ori": "NY0460100",
+  "agency_name": "Schenectady Police Department",
+  "pop": 65305
+ },
+ {
+  "city": "Cheyenne",
+  "state": "WY",
+  "ori": "WY0110100",
+  "agency_name": "Cheyenne Police Department",
+  "pop": 65132
+ },
+ {
+  "city": "Broomfield",
+  "state": "CO",
+  "ori": "CO0640100",
+  "agency_name": "Broomfield Police Department",
+  "pop": 65065
+ },
+ {
+  "city": "Ames",
+  "state": "IA",
+  "ori": "IA0850100",
+  "agency_name": "Ames Police Department",
+  "pop": 65060
+ },
+ {
+  "city": "Shawnee",
+  "state": "KS",
+  "ori": "KS0460900",
+  "agency_name": "Shawnee Police Department",
+  "pop": 65046
+ },
+ {
+  "city": "Conway",
+  "state": "AR",
+  "ori": "AR0230100",
+  "agency_name": "Conway Police Department",
+  "pop": 64980
+ },
+ {
+  "city": "East Orange",
+  "state": "NJ",
+  "ori": "NJ0070600",
+  "agency_name": "East Orange Police Department",
+  "pop": 64949
+ },
+ {
+  "city": "Skokie",
+  "state": "IL",
+  "ori": "IL0164A00",
+  "agency_name": "Skokie Police Department",
+  "pop": 64821
+ },
+ {
+  "city": "West Bloomfield Township",
+  "state": "MI",
+  "ori": "MI6381500",
+  "agency_name": "West Bloomfield Township Police Department",
+  "pop": 64690
+ },
+ {
+  "city": "Tamarac",
+  "state": "FL",
+  "ori": "FL0063100",
+  "agency_name": "Tamarac Police Department",
+  "pop": 64681
+ },
+ {
+  "city": "Youngstown",
+  "state": "OH",
+  "ori": "OH0500900",
+  "agency_name": "Youngstown Police Department",
+  "pop": 64628
+ },
+ {
+  "city": "Lodi",
+  "state": "CA",
+  "ori": "CA0390200",
+  "agency_name": "Lodi Police Department",
+  "pop": 64596
+ },
+ {
+  "city": "Greenville",
+  "state": "SC",
+  "ori": "SC0230200",
+  "agency_name": "Greenville Police Department",
+  "pop": 64579
+ },
+ {
+  "city": "Celina",
+  "state": "TX",
+  "ori": "TX0430200",
+  "agency_name": "Celina Police Department",
+  "pop": 64427
+ },
+ {
+  "city": "Mansfield",
+  "state": "TX",
+  "ori": "TX2202000",
+  "agency_name": "Mansfield Police Department",
+  "pop": 64274
+ },
+ {
+  "city": "Santa Cruz",
+  "state": "CA",
+  "ori": "CA0440200",
+  "agency_name": "Santa Cruz Police Department",
+  "pop": 64220
+ },
+ {
+  "city": "Pico Rivera",
+  "state": "CA",
+  "ori": "CA0195400",
+  "agency_name": "Pico Rivera Police Department",
+  "pop": 64218
+ },
+ {
+  "city": "Madera",
+  "state": "CA",
+  "ori": "CA0200200",
+  "agency_name": "Madera Police Department",
+  "pop": 64208
+ },
+ {
+  "city": "Janesville",
+  "state": "WI",
+  "ori": "WI0540200",
+  "agency_name": "Janesville Police Department",
+  "pop": 64123
+ },
+ {
+  "city": "West Des Moines",
+  "state": "IA",
+  "ori": "IA0770500",
+  "agency_name": "West Des Moines Police Department",
+  "pop": 64113
+ },
+ {
+  "city": "Montebello",
+  "state": "CA",
+  "ori": "CA0194700",
+  "agency_name": "Montebello Police Department",
+  "pop": 63921
+ },
+ {
+  "city": "Georgetown",
+  "state": "TX",
+  "ori": "TX2460200",
+  "agency_name": "Georgetown Police Department",
+  "pop": 63716
+ },
+ {
+  "city": "Alpharetta",
+  "state": "GA",
+  "ori": "GA0600400",
+  "agency_name": "Alpharetta Police Department",
+  "pop": 63693
+ },
+ {
+  "city": "Lorain",
+  "state": "OH",
+  "ori": "OH0470500",
+  "agency_name": "Lorain Police Department",
+  "pop": 63647
+ },
+ {
+  "city": "Bowling Green",
+  "state": "KY",
+  "ori": "KY1140100",
+  "agency_name": "Bowling Green Police Department",
+  "pop": 63616
+ },
+ {
+  "city": "Eden Prairie",
+  "state": "MN",
+  "ori": "MN0272600",
+  "agency_name": "Eden Prairie Police Department",
+  "pop": 63496
+ },
+ {
+  "city": "North Bergen",
+  "state": "NJ",
+  "ori": "NJ0090800",
+  "agency_name": "North Bergen Township Police Department",
+  "pop": 63484
+ },
+ {
+  "city": "Waltham",
+  "state": "MA",
+  "ori": "MA0094700",
+  "agency_name": "Waltham Police Department",
+  "pop": 63378
+ },
+ {
+  "city": "West Hartford",
+  "state": "CT",
+  "ori": "CT0015500",
+  "agency_name": "West Hartford Police Department",
+  "pop": 63268
+ },
+ {
+  "city": "Rogers",
+  "state": "AR",
+  "ori": "AR0040200",
+  "agency_name": "Rogers Police Department",
+  "pop": 63159
+ },
+ {
+  "city": "Encinitas",
+  "state": "CA",
+  "ori": "CA037A400",
+  "agency_name": "Encinitas Police Department",
+  "pop": 62930
+ },
+ {
+  "city": "Haverhill",
+  "state": "MA",
+  "ori": "MA0051100",
+  "agency_name": "Haverhill Police Department",
+  "pop": 62765
+ },
+ {
+  "city": "Jupiter",
+  "state": "FL",
+  "ori": "FL0501700",
+  "agency_name": "Jupiter Police Department",
+  "pop": 62707
+ },
+ {
+  "city": "Council Bluffs",
+  "state": "IA",
+  "ori": "IA0780100",
+  "agency_name": "Council Bluffs Police Department",
+  "pop": 62597
+ },
+ {
+  "city": "Wellington",
+  "state": "FL",
+  "ori": "FL050950X",
+  "agency_name": "Wellington Police Department",
+  "pop": 62560
+ },
+ {
+  "city": "North Miami",
+  "state": "FL",
+  "ori": "FL0131800",
+  "agency_name": "North Miami Police Department",
+  "pop": 62435
+ },
+ {
+  "city": "Hamilton",
+  "state": "OH",
+  "ori": "OH0090200",
+  "agency_name": "Hamilton Police Department",
+  "pop": 62407
+ },
+ {
+  "city": "North Port",
+  "state": "FL",
+  "ori": "FL0580300",
+  "agency_name": "North Port Police Department",
+  "pop": 62345
+ },
+ {
+  "city": "Tulare",
+  "state": "CA",
+  "ori": "CA0540600",
+  "agency_name": "Tulare Police Department",
+  "pop": 62315
+ },
+ {
+  "city": "Coon Rapids",
+  "state": "MN",
+  "ori": "MN0020500",
+  "agency_name": "Coon Rapids Police Department",
+  "pop": 62240
+ },
+ {
+  "city": "La Habra",
+  "state": "CA",
+  "ori": "CA0301200",
+  "agency_name": "La Habra Police Department",
+  "pop": 62131
+ },
+ {
+  "city": "Blaine",
+  "state": "MN",
+  "ori": "MN0020200",
+  "agency_name": "Blaine Police Department",
+  "pop": 62124
+ },
+ {
+  "city": "Auburn",
+  "state": "AL",
+  "ori": "AL0430100",
+  "agency_name": "Auburn Police Department",
+  "pop": 62059
+ },
+ {
+  "city": "Lake Elsinore",
+  "state": "CA",
+  "ori": "CA033300X",
+  "agency_name": "Lake Elsinore Police Department",
+  "pop": 61981
+ },
+ {
+  "city": "Taylor",
+  "state": "MI",
+  "ori": "MI8277500",
+  "agency_name": "Taylor Police Department",
+  "pop": 61568
+ },
+ {
+  "city": "Burnsville",
+  "state": "MN",
+  "ori": "MN0190100",
+  "agency_name": "Burnsville Police Department",
+  "pop": 61481
+ },
+ {
+  "city": "Monterey Park",
+  "state": "CA",
+  "ori": "CA0194800",
+  "agency_name": "Monterey Park Police Department",
+  "pop": 61468
+ },
+ {
+  "city": "Irvington",
+  "state": "NJ",
+  "ori": "NJ0070900",
+  "agency_name": "Irvington Police Department",
+  "pop": 61323
+ },
+ {
+  "city": "Rocklin",
+  "state": "CA",
+  "ori": "CA0310400",
+  "agency_name": "Rocklin Police Department",
+  "pop": 61213
+ },
+ {
+  "city": "Utica",
+  "state": "NY",
+  "ori": "NY0320200",
+  "agency_name": "Utica Police Department",
+  "pop": 61100
+ },
+ {
+  "city": "Malden",
+  "state": "MA",
+  "ori": "MA0092700",
+  "agency_name": "Malden Police Department",
+  "pop": 61068
+ },
+ {
+  "city": "National City",
+  "state": "CA",
+  "ori": "CA0370900",
+  "agency_name": "National City Police Department",
+  "pop": 61060
+ },
+ {
+  "city": "Springfield",
+  "state": "OR",
+  "ori": "OR0200600",
+  "agency_name": "Springfield Police Department",
+  "pop": 60870
+ },
+ {
+  "city": "Terre Haute",
+  "state": "IN",
+  "ori": "IN0840100",
+  "agency_name": "Terre Haute Police Department",
+  "pop": 60825
+ },
+ {
+  "city": "Vineland",
+  "state": "NJ",
+  "ori": "NJ0061400",
+  "agency_name": "Vineland Police Department",
+  "pop": 60818
+ },
+ {
+  "city": "San Marcos",
+  "state": "TX",
+  "ori": "TX1050100",
+  "agency_name": "San Marcos Police Department",
+  "pop": 60684
+ },
+ {
+  "city": "Lakeville",
+  "state": "MN",
+  "ori": "MN0191100",
+  "agency_name": "Lakeville Police Department",
+  "pop": 60633
+ },
+ {
+  "city": "West Allis",
+  "state": "WI",
+  "ori": "WI0411600",
+  "agency_name": "West Allis Police Department",
+  "pop": 60620
+ },
+ {
+  "city": "Redmond",
+  "state": "WA",
+  "ori": "WA0171200",
+  "agency_name": "Redmond Police Department",
+  "pop": 60598
+ },
+ {
+  "city": "Cupertino",
+  "state": "CA",
+  "ori": "CA0430300",
+  "agency_name": "Cupertino Police Department",
+  "pop": 60572
+ },
+ {
+  "city": "Taylorsville",
+  "state": "UT",
+  "ori": "UT0183900",
+  "agency_name": "Taylorsville City Police Department",
+  "pop": 60514
+ },
+ {
+  "city": "Bristol",
+  "state": "CT",
+  "ori": "CT0001700",
+  "agency_name": "Bristol Police Department",
+  "pop": 60452
+ },
+ {
+  "city": "Moore",
+  "state": "OK",
+  "ori": "OK0140100",
+  "agency_name": "Moore Police Department",
+  "pop": 60451
+ },
+ {
+  "city": "Gardena",
+  "state": "CA",
+  "ori": "CA0192400",
+  "agency_name": "Gardena Police Department",
+  "pop": 60447
+ },
+ {
+  "city": "Petaluma",
+  "state": "CA",
+  "ori": "CA0490800",
+  "agency_name": "Petaluma Police Department",
+  "pop": 60438
+ },
+ {
+  "city": "Bensalem",
+  "state": "PA",
+  "ori": "PA0090100",
+  "agency_name": "Bensalem Township Police Department",
+  "pop": 60427
+ },
+ {
+  "city": "Grand Junction",
+  "state": "CO",
+  "ori": "CO0390100",
+  "agency_name": "Grand Junction Police Department",
+  "pop": 60358
+ },
+ {
+  "city": "Casper",
+  "state": "WY",
+  "ori": "WY0130100",
+  "agency_name": "Casper Police Department",
+  "pop": 60285
+ },
+ {
+  "city": "Rowlett",
+  "state": "TX",
+  "ori": "TX0573300",
+  "agency_name": "Rowlett Police Department",
+  "pop": 60236
+ },
+ {
+  "city": "La Mesa",
+  "state": "CA",
+  "ori": "CA0370800",
+  "agency_name": "La Mesa Police Department",
+  "pop": 60089
+ },
+ {
+  "city": "Meriden",
+  "state": "CT",
+  "ori": "CT0008000",
+  "agency_name": "Meriden Police Department",
+  "pop": 59988
+ },
+ {
+  "city": "Pontiac",
+  "state": "MI",
+  "ori": "MI631900X",
+  "agency_name": "Pontiac Police Department",
+  "pop": 59917
+ },
+ {
+  "city": "Port Orange",
+  "state": "FL",
+  "ori": "FL0641200",
+  "agency_name": "Port Orange Police Department",
+  "pop": 59866
+ },
+ {
+  "city": "Hamden",
+  "state": "CT",
+  "ori": "CT0006200",
+  "agency_name": "Hamden Police Department",
+  "pop": 59847
+ },
+ {
+  "city": "Lakewood",
+  "state": "WA",
+  "ori": "WA0272300",
+  "agency_name": "Lakewood Police Department",
+  "pop": 59829
+ },
+ {
+  "city": "Saint Clair Shores",
+  "state": "MI",
+  "ori": "MI5072200",
+  "agency_name": "St. Clair Shores Police Department",
+  "pop": 59715
+ },
+ {
+  "city": "Springfield",
+  "state": "OH",
+  "ori": "OH0120200",
+  "agency_name": "Springfield Police Department",
+  "pop": 59680
+ },
+ {
+  "city": "Great Falls",
+  "state": "MT",
+  "ori": "MT0070100",
+  "agency_name": "Great Falls Police Department",
+  "pop": 59638
+ },
+ {
+  "city": "Chapel Hill",
+  "state": "NC",
+  "ori": "NC0680100",
+  "agency_name": "Chapel Hill Police Department",
+  "pop": 59568
+ },
+ {
+  "city": "Huntington Park",
+  "state": "CA",
+  "ori": "CA0193100",
+  "agency_name": "Huntington Park Police Department",
+  "pop": 59430
+ },
+ {
+  "city": "Lancaster",
+  "state": "PA",
+  "ori": "PA0360500",
+  "agency_name": "Lancaster Police Department",
+  "pop": 59339
+ },
+ {
+  "city": "Coconut Creek",
+  "state": "FL",
+  "ori": "FL0061100",
+  "agency_name": "Coconut Creek Police Department",
+  "pop": 59302
+ },
+ {
+  "city": "Leander",
+  "state": "TX",
+  "ori": "TX2461700",
+  "agency_name": "Leander Police Department",
+  "pop": 59202
+ },
+ {
+  "city": "Idaho Falls",
+  "state": "ID",
+  "ori": "ID0100200",
+  "agency_name": "Idaho Falls Police Department",
+  "pop": 59184
+ },
+ {
+  "city": "San Rafael",
+  "state": "CA",
+  "ori": "CA0210900",
+  "agency_name": "San Rafael Police Department",
+  "pop": 59162
+ },
+ {
+  "city": "Noblesville",
+  "state": "IN",
+  "ori": "IN0290200",
+  "agency_name": "Noblesville Police Department",
+  "pop": 59093
+ },
+ {
+  "city": "Marietta",
+  "state": "GA",
+  "ori": "GA0330300",
+  "agency_name": "Marietta Police Department",
+  "pop": 59067
+ },
+ {
+  "city": "Fairfield",
+  "state": "CT",
+  "ori": "CT0005100",
+  "agency_name": "Fairfield Police Department",
+  "pop": 59052
+ },
+ {
+  "city": "Owensboro",
+  "state": "KY",
+  "ori": "KY0300100",
+  "agency_name": "Owensboro Police Department",
+  "pop": 59042
+ },
+ {
+  "city": "Eastvale",
+  "state": "CA",
+  "ori": "CA033790X",
+  "agency_name": "Eastvale Police Department",
+  "pop": 59039
+ },
+ {
+  "city": "Royal Oak",
+  "state": "MI",
+  "ori": "MI6371400",
+  "agency_name": "Royal Oak Police Department",
+  "pop": 59008
+ },
+ {
+  "city": "Brentwood",
+  "state": "CA",
+  "ori": "CA0070200",
+  "agency_name": "Brentwood Police Department",
+  "pop": 58968
+ },
+ {
+  "city": "Dubuque",
+  "state": "IA",
+  "ori": "IA0310100",
+  "agency_name": "Dubuque Police Department",
+  "pop": 58799
+ },
+ {
+  "city": "Brookline",
+  "state": "MA",
+  "ori": "MA0110400",
+  "agency_name": "Brookline Police Department",
+  "pop": 58732
+ },
+ {
+  "city": "Novi",
+  "state": "MI",
+  "ori": "MI6362700",
+  "agency_name": "Novi Police Department",
+  "pop": 58723
+ },
+ {
+  "city": "Des Plaines",
+  "state": "IL",
+  "ori": "IL0162500",
+  "agency_name": "Des Plaines Police Department",
+  "pop": 58677
+ },
+ {
+  "city": "Orland Park",
+  "state": "IL",
+  "ori": "IL0168300",
+  "agency_name": "Orland Park Police Department",
+  "pop": 58619
+ },
+ {
+  "city": "Bartlett",
+  "state": "TN",
+  "ori": "TN0790600",
+  "agency_name": "Bartlett Police Department",
+  "pop": 58579
+ },
+ {
+  "city": "Woodland",
+  "state": "CA",
+  "ori": "CA0570300",
+  "agency_name": "Woodland Police Department",
+  "pop": 58567
+ },
+ {
+  "city": "Lehi",
+  "state": "UT",
+  "ori": "UT0250200",
+  "agency_name": "Lehi Police Department",
+  "pop": 58486
+ },
+ {
+  "city": "White Plains",
+  "state": "NY",
+  "ori": "NY0590200",
+  "agency_name": "White Plains Police Department",
+  "pop": 58459
+ },
+ {
+  "city": "Arcadia",
+  "state": "CA",
+  "ori": "CA0190200",
+  "agency_name": "Arcadia Police Department",
+  "pop": 58408
+ },
+ {
+  "city": "Ocala",
+  "state": "FL",
+  "ori": "FL0420100",
+  "agency_name": "Ocala Police Department",
+  "pop": 58218
+ },
+ {
+  "city": "Sanford",
+  "state": "FL",
+  "ori": "FL0590500",
+  "agency_name": "Sanford Police Department",
+  "pop": 58111
+ },
+ {
+  "city": "Bowie",
+  "state": "MD",
+  "ori": "MD0174100",
+  "agency_name": "Bowie Police Department",
+  "pop": 58025
+ },
+ {
+  "city": "Kokomo",
+  "state": "IN",
+  "ori": "IN0340100",
+  "agency_name": "Kokomo Police Department",
+  "pop": 57995
+ },
+ {
+  "city": "Wayne",
+  "state": "NJ",
+  "ori": "NJ0161400",
+  "agency_name": "Wayne Township Police Department",
+  "pop": 57915
+ },
+ {
+  "city": "Santee",
+  "state": "CA",
+  "ori": "CA037A200",
+  "agency_name": "Santee Police Department",
+  "pop": 57787
+ },
+ {
+  "city": "Dublin",
+  "state": "CA",
+  "ori": "CA001300X",
+  "agency_name": "Dublin Police Department",
+  "pop": 57721
+ },
+ {
+  "city": "Medford",
+  "state": "MA",
+  "ori": "MA0093000",
+  "agency_name": "Medford Police Department",
+  "pop": 57403
+ },
+ {
+  "city": "Midwest City",
+  "state": "OK",
+  "ori": "OK0550400",
+  "agency_name": "Midwest City Police Department",
+  "pop": 57249
+ },
+ {
+  "city": "Margate",
+  "state": "FL",
+  "ori": "FL0062100",
+  "agency_name": "Margate Police Department",
+  "pop": 57234
+ },
+ {
+  "city": "Tinley Park",
+  "state": "IL",
+  "ori": "IL0165M00",
+  "agency_name": "Tinley Park Police Department",
+  "pop": 57143
+ },
+ {
+  "city": "Pflugerville",
+  "state": "TX",
+  "ori": "TX2270900",
+  "agency_name": "Pflugerville Police Department",
+  "pop": 57122
+ },
+ {
+  "city": "New Brunswick",
+  "state": "NJ",
+  "ori": "NJ0121400",
+  "agency_name": "New Brunswick Police Department",
+  "pop": 57035
+ },
+ {
+  "city": "Grand Forks",
+  "state": "ND",
+  "ori": "ND0180100",
+  "agency_name": "Grand Forks Police Department",
+  "pop": 57011
+ },
+ {
+  "city": "Fountain Valley",
+  "state": "CA",
+  "ori": "CA0300700",
+  "agency_name": "Fountain Valley Police Department",
+  "pop": 56987
+ },
+ {
+  "city": "Diamond Bar",
+  "state": "CA",
+  "ori": "CA0191W0X",
+  "agency_name": "Diamond Bar Police Department",
+  "pop": 56897
+ },
+ {
+  "city": "Taunton",
+  "state": "MA",
+  "ori": "MA0031900",
+  "agency_name": "Taunton Police Department",
+  "pop": 56789
+ },
+ {
+  "city": "Oak Lawn",
+  "state": "IL",
+  "ori": "IL0168000",
+  "agency_name": "Oak Lawn Police Department",
+  "pop": 56781
+ },
+ {
+  "city": "Union",
+  "state": "NJ",
+  "ori": "NJ0201900",
+  "agency_name": "Union Township Police Department",
+  "pop": 56771
+ },
+ {
+  "city": "Ankeny",
+  "state": "IA",
+  "ori": "IA0770100",
+  "agency_name": "Ankeny Police Department",
+  "pop": 56764
+ },
+ {
+  "city": "Chicopee",
+  "state": "MA",
+  "ori": "MA0070500",
+  "agency_name": "Chicopee Police Department",
+  "pop": 56741
+ },
+ {
+  "city": "Berwyn",
+  "state": "IL",
+  "ori": "IL0160900",
+  "agency_name": "Berwyn Police Department",
+  "pop": 56368
+ },
+ {
+  "city": "Smyrna",
+  "state": "GA",
+  "ori": "GA0330400",
+  "agency_name": "Smyrna Police Department",
+  "pop": 56146
+ },
+ {
+  "city": "Dearborn Heights",
+  "state": "MI",
+  "ori": "MI8234400",
+  "agency_name": "Dearborn Heights Police Department",
+  "pop": 56145
+ },
+ {
+  "city": "Porterville",
+  "state": "CA",
+  "ori": "CA0540500",
+  "agency_name": "Porterville Police Department",
+  "pop": 56058
+ },
+ {
+  "city": "Piscataway",
+  "state": "NJ",
+  "ori": "NJ0121700",
+  "agency_name": "Piscataway Township Police Department",
+  "pop": 56044
+ },
+ {
+  "city": "Hendersonville",
+  "state": "TN",
+  "ori": "TN0830400",
+  "agency_name": "Hendersonville Police Department",
+  "pop": 56018
+ },
+ {
+  "city": "Rocky Mount",
+  "state": "NC",
+  "ori": "NC0330100",
+  "agency_name": "Rocky Mount Police Department",
+  "pop": 55806
+ },
+ {
+  "city": "Corvallis",
+  "state": "OR",
+  "ori": "OR0020100",
+  "agency_name": "Corvallis Police Department",
+  "pop": 55780
+ },
+ {
+  "city": "Olympia",
+  "state": "WA",
+  "ori": "WA0340100",
+  "agency_name": "Olympia Police Department",
+  "pop": 55733
+ },
+ {
+  "city": "Valdosta",
+  "state": "GA",
+  "ori": "GA0920100",
+  "agency_name": "Valdosta Police Department",
+  "pop": 55724
+ },
+ {
+  "city": "Hanford",
+  "state": "CA",
+  "ori": "CA0160200",
+  "agency_name": "Hanford Police Department",
+  "pop": 55659
+ },
+ {
+  "city": "Castle Rock",
+  "state": "CO",
+  "ori": "CO0180100",
+  "agency_name": "Castle Rock Police Department",
+  "pop": 55591
+ },
+ {
+  "city": "Greenwood",
+  "state": "IN",
+  "ori": "IN0410300",
+  "agency_name": "Greenwood Police Department",
+  "pop": 55586
+ },
+ {
+  "city": "Hempstead",
+  "state": "NY",
+  "ori": "NY0290600",
+  "agency_name": "Hempstead Village Police Department",
+  "pop": 55547
+ },
+ {
+  "city": "Novato",
+  "state": "CA",
+  "ori": "CA0210600",
+  "agency_name": "Novato Police Department",
+  "pop": 55530
+ },
+ {
+  "city": "Kettering",
+  "state": "OH",
+  "ori": "OH0570500",
+  "agency_name": "Kettering Police Department",
+  "pop": 55525
+ },
+ {
+  "city": "Bellevue",
+  "state": "NE",
+  "ori": "NB0770100",
+  "agency_name": "Bellevue Police Department",
+  "pop": 55510
+ },
+ {
+  "city": "Shoreline",
+  "state": "WA",
+  "ori": "WA0174300",
+  "agency_name": "Shoreline Police Department",
+  "pop": 55439
+ },
+ {
+  "city": "Decatur",
+  "state": "AL",
+  "ori": "AL0520100",
+  "agency_name": "Decatur Police Department",
+  "pop": 55437
+ },
+ {
+  "city": "Paramount",
+  "state": "CA",
+  "ori": "CA0195200",
+  "agency_name": "Paramount Police Department",
+  "pop": 55412
+ },
+ {
+  "city": "Port Arthur",
+  "state": "TX",
+  "ori": "TX1230700",
+  "agency_name": "Port Arthur Police Department",
+  "pop": 55340
+ },
+ {
+  "city": "Anderson",
+  "state": "IN",
+  "ori": "IN0480200",
+  "agency_name": "Anderson Police Department",
+  "pop": 55305
+ },
+ {
+  "city": "Sarasota",
+  "state": "FL",
+  "ori": "FL0580100",
+  "agency_name": "Sarasota Police Department",
+  "pop": 55118
+ },
+ {
+  "city": "West Haven",
+  "state": "CT",
+  "ori": "CT0015600",
+  "agency_name": "West Haven Police Department",
+  "pop": 54927
+ },
+ {
+  "city": "Rosemead",
+  "state": "CA",
+  "ori": "CA0195900",
+  "agency_name": "Rosemead Police Department",
+  "pop": 54908
+ },
+ {
+  "city": "Jackson",
+  "state": "NJ",
+  "ori": "NJ0151100",
+  "agency_name": "Jackson Township Police Department",
+  "pop": 54856
+ },
+ {
+  "city": "Highland",
+  "state": "CA",
+  "ori": "CA036300X",
+  "agency_name": "Highland Police Department",
+  "pop": 54854
+ },
+ {
+  "city": "Mount Prospect",
+  "state": "IL",
+  "ori": "IL0167200",
+  "agency_name": "Mount Prospect Police Department",
+  "pop": 54747
+ },
+ {
+  "city": "Colton",
+  "state": "CA",
+  "ori": "CA0360300",
+  "agency_name": "Colton Police Department",
+  "pop": 54621
+ },
+ {
+  "city": "Pocatello",
+  "state": "ID",
+  "ori": "ID0030200",
+  "agency_name": "Pocatello Police Department",
+  "pop": 54441
+ },
+ {
+  "city": "Bradenton",
+  "state": "FL",
+  "ori": "FL0410200",
+  "agency_name": "Bradenton Police Department",
+  "pop": 54437
+ },
+ {
+  "city": "Weymouth",
+  "state": "MA",
+  "ori": "MA0112700",
+  "agency_name": "Weymouth Police Department",
+  "pop": 54395
+ },
+ {
+  "city": "Normal",
+  "state": "IL",
+  "ori": "IL0570200",
+  "agency_name": "Normal Police Department",
+  "pop": 54373
+ },
+ {
+  "city": "Spring",
+  "state": "TX",
+  "ori": "TX1840300",
+  "agency_name": "Springtown Police Department",
+  "pop": 54298
+ },
+ {
+  "city": "Richland",
+  "state": "WA",
+  "ori": "WA0030200",
+  "agency_name": "Richland Police Department",
+  "pop": 54248
+ },
+ {
+  "city": "Euless",
+  "state": "TX",
+  "ori": "TX2200900",
+  "agency_name": "Euless Police Department",
+  "pop": 54219
+ },
+ {
+  "city": "Blue Springs",
+  "state": "MO",
+  "ori": "MO0480100",
+  "agency_name": "Blue Springs Police Department",
+  "pop": 54148
+ },
+ {
+  "city": "Cathedral City",
+  "state": "CA",
+  "ori": "CA0332500",
+  "agency_name": "Cathedral City Police Department",
+  "pop": 53826
+ },
+ {
+  "city": "Lakewood",
+  "state": "NJ",
+  "ori": "NJ0151400",
+  "agency_name": "Lakewood Township Police Department",
+  "pop": 53805
+ },
+ {
+  "city": "Elyria",
+  "state": "OH",
+  "ori": "OH0470400",
+  "agency_name": "Elyria Police Department",
+  "pop": 53775
+ },
+ {
+  "city": "Pensacola",
+  "state": "FL",
+  "ori": "FL0170100",
+  "agency_name": "Pensacola Police Department",
+  "pop": 53724
+ },
+ {
+  "city": "Wheaton",
+  "state": "IL",
+  "ori": "IL0222100",
+  "agency_name": "Wheaton Police Department",
+  "pop": 53715
+ },
+ {
+  "city": "Commerce City",
+  "state": "CO",
+  "ori": "CO0010300",
+  "agency_name": "Commerce City Police Department",
+  "pop": 53696
+ },
+ {
+  "city": "Hoboken",
+  "state": "NJ",
+  "ori": "NJ0090500",
+  "agency_name": "Hoboken Police Department",
+  "pop": 53635
+ },
+ {
+  "city": "Watsonville",
+  "state": "CA",
+  "ori": "CA0440300",
+  "agency_name": "Watsonville Police Department",
+  "pop": 53628
+ },
+ {
+  "city": "Lake Havasu City",
+  "state": "AZ",
+  "ori": "AZ0080400",
+  "agency_name": "Lake Havasu City Police Department",
+  "pop": 53553
+ },
+ {
+  "city": "Revere",
+  "state": "MA",
+  "ori": "MA0130400",
+  "agency_name": "Revere Police Department",
+  "pop": 53422
+ },
+ {
+  "city": "West New York",
+  "state": "NJ",
+  "ori": "NJ0091200",
+  "agency_name": "West New York Police Department",
+  "pop": 53366
+ },
+ {
+  "city": "Yucaipa",
+  "state": "CA",
+  "ori": "CA036350X",
+  "agency_name": "Yucaipa Police Department",
+  "pop": 53328
+ },
+ {
+  "city": "Gilroy",
+  "state": "CA",
+  "ori": "CA0430400",
+  "agency_name": "Gilroy Police Department",
+  "pop": 53231
+ },
+ {
+  "city": "Kingsport",
+  "state": "TN",
+  "ori": "TN0820200",
+  "agency_name": "Kingsport Police Department",
+  "pop": 53014
+ },
+ {
+  "city": "Palm Beach Gardens",
+  "state": "FL",
+  "ori": "FL0502600",
+  "agency_name": "Palm Beach Gardens Police Department",
+  "pop": 52923
+ },
+ {
+  "city": "Milford",
+  "state": "CT",
+  "ori": "CT0008400",
+  "agency_name": "Milford Police Department",
+  "pop": 52759
+ },
+ {
+  "city": "Delano",
+  "state": "CA",
+  "ori": "CA0150300",
+  "agency_name": "Delano Police Department",
+  "pop": 52733
+ },
+ {
+  "city": "West Sacramento",
+  "state": "CA",
+  "ori": "CA0570400",
+  "agency_name": "West Sacramento Police Department",
+  "pop": 52721
+ },
+ {
+  "city": "Huntersville",
+  "state": "NC",
+  "ori": "NC0600600",
+  "agency_name": "Huntersville Police Department",
+  "pop": 52704
+ },
+ {
+  "city": "Perth Amboy",
+  "state": "NJ",
+  "ori": "NJ0121600",
+  "agency_name": "Perth Amboy Police Department",
+  "pop": 52682
+ },
+ {
+  "city": "Southaven",
+  "state": "MS",
+  "ori": "MS0170100",
+  "agency_name": "Southaven Police Department",
+  "pop": 52589
+ },
+ {
+  "city": "Saint Peters",
+  "state": "MO",
+  "ori": "MO0920400",
+  "agency_name": "St. Peters Police Department",
+  "pop": 52575
+ },
+ {
+  "city": "Harrisonburg",
+  "state": "VA",
+  "ori": "VA1120000",
+  "agency_name": "Harrisonburg Police Department",
+  "pop": 52538
+ },
+ {
+  "city": "Peabody",
+  "state": "MA",
+  "ori": "MA0052500",
+  "agency_name": "Peabody Police Department",
+  "pop": 52504
+ },
+ {
+  "city": "Placentia",
+  "state": "CA",
+  "ori": "CA0301600",
+  "agency_name": "Placentia Police Department",
+  "pop": 52495
+ },
+ {
+  "city": "Lenexa",
+  "state": "KS",
+  "ori": "KS0461000",
+  "agency_name": "Lenexa Police Department",
+  "pop": 52490
+ },
+ {
+  "city": "DeSoto",
+  "state": "TX",
+  "ori": "TX0570800",
+  "agency_name": "DeSoto Police Department",
+  "pop": 52486
+ },
+ {
+  "city": "Burlington",
+  "state": "NC",
+  "ori": "NC0010100",
+  "agency_name": "Burlington Police Department",
+  "pop": 52472
+ },
+ {
+  "city": "Elkhart",
+  "state": "IN",
+  "ori": "IN0200100",
+  "agency_name": "Elkhart Police Department",
+  "pop": 52348
+ },
+ {
+  "city": "La Crosse",
+  "state": "WI",
+  "ori": "WI0320100",
+  "agency_name": "La Crosse Police Department",
+  "pop": 52306
+ },
+ {
+  "city": "Oak Park",
+  "state": "IL",
+  "ori": "IL0168100",
+  "agency_name": "Oak Park Police Department",
+  "pop": 52287
+ },
+ {
+  "city": "Florissant",
+  "state": "MO",
+  "ori": "MO0953000",
+  "agency_name": "Florissant Police Department",
+  "pop": 52268
+ },
+ {
+  "city": "Sammamish",
+  "state": "WA",
+  "ori": "WA0175000",
+  "agency_name": "Sammamish Police Department",
+  "pop": 52253
+ },
+ {
+  "city": "Albany",
+  "state": "OR",
+  "ori": "OR0220100",
+  "agency_name": "Albany Police Department",
+  "pop": 52175
+ },
+ {
+  "city": "Hoffman Estates",
+  "state": "IL",
+  "ori": "IL0165000",
+  "agency_name": "Hoffman Estates Police Department",
+  "pop": 52138
+ },
+ {
+  "city": "Methuen",
+  "state": "MA",
+  "ori": "MA0051900",
+  "agency_name": "Methuen Police Department",
+  "pop": 52044
+ },
+ {
+  "city": "Glendora",
+  "state": "CA",
+  "ori": "CA0192600",
+  "agency_name": "Glendora Police Department",
+  "pop": 52009
+ },
+ {
+  "city": "Brookhaven",
+  "state": "GA",
+  "ori": "GA0447200",
+  "agency_name": "Brookhaven Police Department",
+  "pop": 51910
+ },
+ {
+  "city": "Palm Desert",
+  "state": "CA",
+  "ori": "CA0331800",
+  "agency_name": "Palm Desert Police Department",
+  "pop": 51869
+ },
+ {
+  "city": "Joplin",
+  "state": "MO",
+  "ori": "MO0490700",
+  "agency_name": "Joplin Police Department",
+  "pop": 51818
+ },
+ {
+  "city": "Enid",
+  "state": "OK",
+  "ori": "OK0240100",
+  "agency_name": "Enid Police Department",
+  "pop": 51776
+ },
+ {
+  "city": "Irondequoit",
+  "state": "NY",
+  "ori": "NY0270200",
+  "agency_name": "Irondequoit Town Police Department",
+  "pop": 51692
+ },
+ {
+  "city": "Caldwell",
+  "state": "ID",
+  "ori": "ID0140100",
+  "agency_name": "Caldwell Police Department",
+  "pop": 51686
+ },
+ {
+  "city": "Minnetonka",
+  "state": "MN",
+  "ori": "MN0271200",
+  "agency_name": "Minnetonka Police Department",
+  "pop": 51669
+ },
+ {
+  "city": "Pinellas Park",
+  "state": "FL",
+  "ori": "FL0521100",
+  "agency_name": "Pinellas Park Police Department",
+  "pop": 51617
+ },
+ {
+  "city": "Battle Creek",
+  "state": "MI",
+  "ori": "MI1323700",
+  "agency_name": "Battle Creek Police Department",
+  "pop": 51589
+ },
+ {
+  "city": "Casa Grande",
+  "state": "AZ",
+  "ori": "AZ0110100",
+  "agency_name": "Casa Grande Police Department",
+  "pop": 51460
+ },
+ {
+  "city": "Grand Island",
+  "state": "NE",
+  "ori": "NB0400100",
+  "agency_name": "Grand Island Police Department",
+  "pop": 51440
+ },
+ {
+  "city": "Grapevine",
+  "state": "TX",
+  "ori": "TX2201300",
+  "agency_name": "Grapevine Police Department",
+  "pop": 51404
+ },
+ {
+  "city": "Stratford",
+  "state": "CT",
+  "ori": "CT0013800",
+  "agency_name": "Stratford Police Department",
+  "pop": 51384
+ },
+ {
+  "city": "Kentwood",
+  "state": "MI",
+  "ori": "MI4185000",
+  "agency_name": "Kentwood Police Department",
+  "pop": 51357
+ },
+ {
+  "city": "Tigard",
+  "state": "OR",
+  "ori": "OR0340400",
+  "agency_name": "Tigard Police Department",
+  "pop": 51253
+ },
+ {
+  "city": "East Hartford",
+  "state": "CT",
+  "ori": "CT0004300",
+  "agency_name": "East Hartford Police Department",
+  "pop": 51252
+ },
+ {
+  "city": "Apple Valley",
+  "state": "MN",
+  "ori": "MN0191000",
+  "agency_name": "Apple Valley Police Department",
+  "pop": 51221
+ },
+ {
+  "city": "Plainfield",
+  "state": "NJ",
+  "ori": "NJ0201200",
+  "agency_name": "Plainfield Police Department",
+  "pop": 51217
+ },
+ {
+  "city": "Leesburg",
+  "state": "VA",
+  "ori": "VA0530100",
+  "agency_name": "Leesburg Police Department",
+  "pop": 51209
+ },
+ {
+  "city": "Coral Gables",
+  "state": "FL",
+  "ori": "FL0130200",
+  "agency_name": "Coral Gables Police Department",
+  "pop": 51117
+ },
+ {
+  "city": "Buckeye",
+  "state": "AZ",
+  "ori": "AZ0070300",
+  "agency_name": "Buckeye Police Department",
+  "pop": 50876
+ },
+ {
+  "city": "Lakewood",
+  "state": "OH",
+  "ori": "OH0182600",
+  "agency_name": "Lakewood Police Department",
+  "pop": 50656
+ },
+ {
+  "city": "Burien",
+  "state": "WA",
+  "ori": "WA0174100",
+  "agency_name": "Burien Police Department",
+  "pop": 50467
+ },
+ {
+  "city": "Logan",
+  "state": "UT",
+  "ori": "UT0030100",
+  "agency_name": "Logan Police Department",
+  "pop": 50371
+ },
+ {
+  "city": "Aliso Viejo",
+  "state": "CA",
+  "ori": "CA030490X",
+  "agency_name": "Aliso Viejo Police Department",
+  "pop": 50195
+ },
+ {
+  "city": "Harrisburg",
+  "state": "PA",
+  "ori": "PA0220200",
+  "agency_name": "Harrisburg Police Department",
+  "pop": 50183
+ },
+ {
+  "city": "Galveston",
+  "state": "TX",
+  "ori": "TX0840400",
+  "agency_name": "Galveston Police Department",
+  "pop": 50180
+ },
+ {
+  "city": "Poway",
+  "state": "CA",
+  "ori": "CA037A300",
+  "agency_name": "Poway Police Department",
+  "pop": 50157
+ },
+ {
+  "city": "Edina",
+  "state": "MN",
+  "ori": "MN0270600",
+  "agency_name": "Edina Police Department",
+  "pop": 50138
+ }
+]
