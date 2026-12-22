@@ -11,9 +11,12 @@
  * HOW TO RUN (from the repo root):
  *   node scripts/pull-fbi-data.js
  *
- * Output (in the folder you ran it from):
+ * Output (always in the repo root, wherever you run it from):
  *   fbi-crime-data.json   the cleaned numbers for the site
- *   fbi-raw-sample.json   one raw API response, for debugging
+ *   fbi-raw-sample.json   one raw API response, for debugging (gitignored)
+ *
+ * If any agency comes back incomplete, the script stops with an error and leaves
+ * the existing fbi-crime-data.json untouched.
  *
  * THE API KEY IS NOT STORED IN THIS FILE. Put it in scripts/fbi-key.txt (just the key,
  * one line, nothing else). That file is in .gitignore so it never goes to GitHub.
@@ -28,6 +31,10 @@
  */
 
 const fs = require("fs");
+const nodePath = require("path");
+const REPO_ROOT = nodePath.join(__dirname, "..");
+const OUTPUT_FILE = nodePath.join(REPO_ROOT, "fbi-crime-data.json");
+const RAW_SAMPLE_FILE = nodePath.join(REPO_ROOT, "fbi-raw-sample.json");
 
 // Key lookup order: 1) FBI_API_KEY environment variable (used by GitHub Actions),
 // 2) a local file scripts/fbi-key.txt containing just the key (listed in .gitignore, never committed)
@@ -212,9 +219,21 @@ let rawSaved = false;
 
 async function fetchOffense(ori, code, range) {
   const url = `${BASE}/${ori}/${code}?from=${range.from}&to=${range.to}&API_KEY=${API_KEY}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  let lastErr;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.json();
+      lastErr = new Error(`HTTP ${res.status}`);
+      // Only retry rate limits and server errors; anything else won't fix itself
+      if (res.status !== 429 && res.status < 500) throw lastErr;
+    } catch (err) {
+      lastErr = err;
+      if (/^HTTP 4(?!29)/.test(err.message)) throw err;
+    }
+    await sleep(2000 * attempt);
+  }
+  throw lastErr;
 }
 
 async function pullAgency(agency, range) {
@@ -240,7 +259,7 @@ async function pullAgency(agency, range) {
       const json = await fetchOffense(agency.ori, code, range);
 
       if (!rawSaved) {
-        fs.writeFileSync("fbi-raw-sample.json", JSON.stringify(json, null, 2));
+        fs.writeFileSync(RAW_SAMPLE_FILE, JSON.stringify(json, null, 2));
         rawSaved = true;
       }
 
@@ -289,12 +308,32 @@ async function main() {
   console.log(`Agencies to pull: ${AGENCIES.length}`);
   console.log(`Settled-data cutoff: ${settledCutoff()} (${LAG_MONTHS} months back)`);
 
+  // Keep the previous file around so a bad run can never replace good data with a broken file.
+  let previous = {};
+  try { previous = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8")); } catch (e) { /* first run */ }
+
   const output = {};
+  const problems = [];
   for (const agency of AGENCIES) {
-    output[agency.ori] = await pullAgency(agency, range);
+    const rec = await pullAgency(agency, range);
+    const missing = OFFENSES.map(c => OFFENSE_LABELS[c]).filter(l => !rec.offenses[l]);
+    if (!rec.data_through || !rec.population || missing.length) {
+      problems.push(`${agency.city}: ${!rec.data_through ? "no data" : missing.length ? "missing " + missing.join(", ") : "no population"}`);
+      // fall back to the last good record for this agency, if there is one
+      if (previous[agency.ori]) output[agency.ori] = { ...previous[agency.ori], stale: true };
+    } else {
+      output[agency.ori] = rec;
+    }
   }
-  fs.writeFileSync("fbi-crime-data.json", JSON.stringify(output, null, 2));
-  console.log(`\nDone. Saved to fbi-crime-data.json (${AGENCIES.length} agencies)`);
+
+  if (problems.length) {
+    console.error(`\nProblems with ${problems.length} agencies:\n  ${problems.join("\n  ")}`);
+    console.error("\nNOT overwriting fbi-crime-data.json. Fix the problem and rerun.\n");
+    process.exit(1);
+  }
+
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(output, null, 2));
+  console.log(`\nDone. Saved to ${OUTPUT_FILE} (${AGENCIES.length} agencies)`);
 }
 
 // Lets us test the parsing on a saved response without calling the API
