@@ -3,164 +3,268 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Houston, TX ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Houston, TX is the fourth largest city in the U.S. Use our free tool to look up safety scores and crime statistics for any Houston ZIP code." />
-  <meta name="keywords" content="houston zip code safety, safest neighborhoods houston, houston crime statistics, houston neighborhood safety scores" />
+  <title>Houston Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="Houston&#x27;s violent crime rate is 785 per 100,000 residents, about 2.5 times the U.S. rate, and it fell 19.9% in the last year. Real FBI numbers through August 2026, with how Houston compares to Dallas, San Antonio and Austin." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/houston" />
-  <meta property="og:title" content="Houston ZIP Code Safety Scores" />
-  <meta property="og:description" content="Houston, TX is the fourth largest city in the U.S. Use our free tool to look up safety scores and crime statistics for any Houston ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Houston Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="Houston&#x27;s violent crime rate is 785 per 100,000 residents, about 2.5 times the U.S. rate, and it fell 19.9% in the last year. Real FBI numbers through August 2026, with how Houston compares to Dallas, San Antonio and Austin." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Houston safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with the U.S. as a whole, Houston has high crime rates. In the 12 months through August 2026, the Houston Police Department reported 785 violent crimes and 3,623 property crimes per 100,000 residents, roughly 2.5 times the national rates for both. That gives Houston a Safety Score of 29 on our scale, where 50 is the U.S. average. Crime is also not spread evenly across a city this large, so the experience in one neighborhood can be very different from another's. Crime has been falling quickly, though: violent crime is down 19.9% from the year before."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in Houston going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Violent crimes reported to the FBI fell 19.9% in the 12 months through August 2026 compared with the 12 months before, and property crime fell 8.7%. Homicides dropped from 317 to 204. Calendar-year totals tell the same story: reported violent crime was 28,858 in 2021 and 21,429 in 2025. A decline this steep is also happening in many other large U.S. cities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Houston's crime rate compare to Dallas and San Antonio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Houston's violent crime rate (785 per 100,000) is higher than Dallas (551) and San Antonio (536). Its property crime rate (3,623) is higher than Dallas (2,998) and a little lower than San Antonio (3,722). Dallas, however, has a higher homicide rate (10.8 per 100,000) than Houston (8.5). All figures cover the same 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every Houston ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Houston Police Department's numbers for every Houston ZIP and says so on the page. For street-level detail, the Houston Police Department publishes monthly crime data by street and police beat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Houston neighborhoods are safest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We can't say from FBI data, because it isn't broken down below the city level, and we won't guess. The Houston Police Department publishes monthly reports by police beat and by street, and its own site cautions against comparing raw beat numbers directly, since areas differ in population, businesses and traffic. If you're choosing where to live, look at beat data for the specific streets, then visit at different times of day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include areas with a Houston mailing address outside the city?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. These figures cover the Houston Police Department's jurisdiction, which is the City of Houston. Many places with a Houston mailing address are outside the city limits, in unincorporated Harris County or in separate cities with their own departments, and their crime is reported by the Harris County Sheriff's Office or those departments instead."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Houston, TX — ZIP Code Safety Scores</h1>
-      <p class="sub">Houston, TX is the fourth largest city in the U.S. Use our free tool to look up safety scores and crime statistics for any Houston ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>Houston, TX — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the Houston Police Department: how Houston compares with the rest of the country and with other Texas cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-linkactive">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-link">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-link">Phoenix</a>
-        <a href="/philadelphia" class="city-link">Philadelphia</a>
-        <a href="/san-antonio" class="city-link">San Antonio</a>
-        <a href="/san-diego" class="city-link">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-link">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link active">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77002'" style="cursor:pointer;">
-          <div class="zip-num">77002</div>
-          <div class="zip-hood">Downtown Houston</div>
-          <div class="zip-score" style="color:#dc2626;">33 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=77004'" style="cursor:pointer;">
-          <div class="zip-num">77004</div>
-          <div class="zip-hood">Third Ward</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77006'" style="cursor:pointer;">
-          <div class="zip-num">77006</div>
-          <div class="zip-hood">Montrose</div>
-          <div class="zip-score" style="color:#dc2626;">36 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=77008'" style="cursor:pointer;">
-          <div class="zip-num">77008</div>
-          <div class="zip-hood">Houston Heights</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77019'" style="cursor:pointer;">
-          <div class="zip-num">77019</div>
-          <div class="zip-hood">River Oaks</div>
-          <div class="zip-score" style="color:#dc2626;">38 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77024'" style="cursor:pointer;">
-          <div class="zip-num">77024</div>
-          <div class="zip-hood">Memorial</div>
-          <div class="zip-score" style="color:#dc2626;">34 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77027'" style="cursor:pointer;">
-          <div class="zip-num">77027</div>
-          <div class="zip-hood">Upper Kirby</div>
-          <div class="zip-score" style="color:#dc2626;">32 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77056'" style="cursor:pointer;">
-          <div class="zip-num">77056</div>
-          <div class="zip-hood">Galleria</div>
-          <div class="zip-score" style="color:#dc2626;">39 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77077'" style="cursor:pointer;">
-          <div class="zip-num">77077</div>
-          <div class="zip-hood">Energy Corridor</div>
-          <div class="zip-score" style="color:#dc2626;">35 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=77098'" style="cursor:pointer;">
-          <div class="zip-num">77098</div>
-          <div class="zip-hood">Midtown</div>
-          <div class="zip-score" style="color:#dc2626;">31 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value red">29 <span style="font-size:15px;">F</span></div><div class="qf-sub">Very Poor · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">785</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">3,623</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value green">-19.9%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">204</div><div class="qf-sub">-35.6% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">Houston's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the Houston Police Department reported 18,948 violent crimes and 87,441 property crimes to the FBI. Spread over the year, that is about 52 violent and 240 property offenses a day in a city of roughly 2.4 million people.</p>
+      <p class="body">Measured per resident, Houston's violent crime rate (785.1 per 100,000) is about 2.5 times the national rate (316.6) and 2.4 times the rate for Texas as a whole (329.0). Its property crime rate (3,622.9) is about 2.5 times the national rate. On our Safety Score, which compares a city with the U.S. average, that works out to 29 out of 100, a grade of F (very poor).</p>
+      <p class="body">Robbery stands out most. Houston's robbery rate (161.3 per 100,000) is about 3.6 times the U.S. rate, and the homicide rate (8.5) is about 2.2 times it. Aggravated assault (563.2) is about 2.4 times the U.S. rate, and arson is below it (5.8 against 8.8).</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in Houston</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Houston is the fourth-largest city in the United States and the largest in Texas, spanning a massive metro area that
-        includes dense urban neighborhoods, sprawling suburbs, and everything in between. This geographic diversity means safety
-        varies dramatically by ZIP code — areas like River Oaks and Memorial tend to show stronger safety profiles due to lower
-        population density and higher median incomes, while ZIP codes closer to the urban core like Downtown and Third Ward
-        typically see higher crime rates consistent with most major U.S. city centers.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Houston's rapid growth and lack of zoning regulations have created a uniquely sprawling urban landscape compared to other
-        major U.S. cities, which contributes to wide variation in safety scores even between neighboring ZIP codes. When researching
-        a move to Houston, it's worth looking beyond just the city-wide reputation and drilling into the specific ZIP code or
-        neighborhood you're considering, since the safety experience in Energy Corridor can look very different from Downtown
-        despite both being within city limits.
-      </p>
+      <h2 class="section-h2">Every offense, compared with Texas and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>Texas rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>18,948</td><td>785.1</td><td>316.6</td><td>329.0</td><td class="down">-19.9%</td></tr>
+<tr class=""><td>Homicide</td><td>204</td><td>8.5</td><td>3.9</td><td>4.1</td><td class="down">-35.6%</td></tr>
+<tr class=""><td>Rape</td><td>1,258</td><td>52.1</td><td>35.5</td><td>48.6</td><td class="down">-19.2%</td></tr>
+<tr class=""><td>Robbery</td><td>3,892</td><td>161.3</td><td>44.4</td><td>45.4</td><td class="down">-29.7%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>13,594</td><td>563.2</td><td>232.8</td><td>230.9</td><td class="down">-16.2%</td></tr>
+<tr class="tot"><td>All property crime</td><td>87,441</td><td>3,622.9</td><td>1,452.6</td><td>1,693.6</td><td class="down">-8.7%</td></tr>
+<tr class=""><td>Burglary</td><td>10,800</td><td>447.5</td><td>176.2</td><td>228.3</td><td class="down">-16.3%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>65,372</td><td>2,708.5</td><td>1,096.7</td><td>1,243.2</td><td class="down">-5.3%</td></tr>
+<tr class=""><td>Vehicle theft</td><td>11,130</td><td>461.1</td><td>171.0</td><td>214.9</td><td class="down">-18.3%</td></tr>
+<tr class=""><td>Arson</td><td>139</td><td>5.8</td><td>8.8</td><td>7.2</td><td class="down">-35.3%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the Houston Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (2,413,559). U.S. and Texas rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+
+      <h2 class="section-h2">Is crime in Houston going down?</h2>
+      <p class="body">Yes, and by a lot. Reported violent crime in the latest 12 months is 19.9% lower than in the 12 months before, and every violent offense category is down: homicide -35.6%, robbery -29.7%, aggravated assault -16.2% and rape -19.2%. Property crime is down 8.7%, with burglary (-16.3%) and vehicle theft (-18.3%) falling faster than larceny (-5.3%).</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">28,858</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:91%;background:#dc2626;"></span></span><span class="bar-n">26,403</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:88%;background:#dc2626;"></span></span><span class="bar-n">25,529</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:93%;background:#dc2626;"></span></span><span class="bar-n">26,810</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:74%;background:#dc2626;"></span></span><span class="bar-n">21,429</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:92%;background:#d97706;"></span></span><span class="bar-n">97,075</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">105,569</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:99%;background:#d97706;"></span></span><span class="bar-n">104,888</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:95%;background:#d97706;"></span></span><span class="bar-n">100,378</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:88%;background:#d97706;"></span></span><span class="bar-n">92,618</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the Houston Police Department. Reported violent crime was -20.1% in 2025 versus 2024 and -25.7% versus 2021. Reported homicides went from 475 in 2021 to 275 in 2025 (-42.1%).</p>
+      <p class="body">The pattern matches what independent reporting has found for 2026. Preliminary figures from the Major Cities Chiefs Association, as reported by Axios in August 2026, showed Houston homicides falling about 38% in the first half of the year, from 154 to 95, with robberies down nearly 27%, aggravated assaults down more than 17% and rapes down about 20%. That lines up closely with the FBI-reported changes above. Violent crime has also been falling in most large U.S. cities, so part of Houston's drop reflects a national trend and not only local policing.</p>
+      <p class="body">A note of caution on trends: a single year-over-year change can overstate a trend. Reported violent crime in Houston actually rose 5.0% in 2024 versus 2023 before falling in 2025, so the recent drop is a sharp reversal and not a steady long-term slide.</p>
+
+      <h2 class="section-h2">Houston vs. Dallas, San Antonio, Austin and Fort Worth</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>Houston</td><td>2,413,559</td><td>785.1</td><td>3,622.9</td><td>-19.9%</td><td>29</td></tr>
+<tr class=""><td>Dallas</td><td>1,331,217</td><td>551.4</td><td>2,998.4</td><td>-7.8%</td><td>35</td></tr>
+<tr class=""><td>San Antonio</td><td>1,549,306</td><td>535.8</td><td>3,722.2</td><td>-2.7%</td><td>34</td></tr>
+<tr class=""><td>Austin</td><td>1,000,639</td><td>398.8</td><td>2,866.2</td><td>-11.1%</td><td>40</td></tr>
+<tr class=""><td>Fort Worth</td><td>1,030,410</td><td>340.2</td><td>2,015.6</td><td>-16.4%</td><td>46</td></tr>
+<tr class="ref"><td>Texas</td><td>—</td><td>329.0</td><td>1,693.6</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">Houston has the highest violent crime rate of these five cities. Dallas (551) and San Antonio (536) are roughly 30% lower, and Austin (399) and Fort Worth (340) are lower still. On property crime, Houston and San Antonio are close, and both are above Dallas, Austin and Fort Worth. Houston does not lead on every measure. Its property crime rate is a little below San Antonio's, and among the three cities where we have a full offense breakdown (Houston, Dallas and San Antonio), Dallas has the highest homicide rate (10.8 vs. 8.5 for Houston per 100,000), and it rose 6.7% over the prior year while Houston's fell.</p>
+      <p class="body">Rates adjust for population, but not for everything. Cities draw boundaries differently: some departments cover a compact core, others a huge area with a lot of suburban housing. Houston is one of the largest cities in the country by land area, so its city-wide numbers blend dense central neighborhoods with large low-crime residential areas.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, Houston reported 172 homicide clearances against 204 homicides (84%), 5,276 violent-crime clearances against 18,948 offenses (28%) and 4,487 property-crime clearances against 87,441 offenses (5%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every Houston ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in Houston, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the Houston Police Department's jurisdiction, which is the City of Houston. Many addresses with a Houston mailing address are outside the city, in unincorporated Harris County or in separate cities, and are covered by the Harris County Sheriff's Office or other departments.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported. Houston's police department also disclosed in early 2024 that about 264,000 incident reports filed since 2016 had been suspended using a "lack of personnel" code, including more than 4,000 adult sexual-assault reports. Those reports had been filed, so they would be part of the recorded counts. The problem was that the cases were set aside and not actively investigated. It is a reminder that official counts reflect what a department records, and that how a department follows up on those cases matters as much as the totals.</p>
+      <p class="body"><b>Changes in reporting.</b> Departments across the country have moved from the old summary reporting system to NIBRS in recent years, which can change how some offenses are counted. We compare Houston with other cities over the same window to limit this problem, but small differences between cities shouldn't be over-read.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The Houston Police Department publishes monthly crime data by street and police beat, with a map showing which ZIP codes fall in each beat. Its own site cautions against comparing raw beat numbers directly, because areas differ in population, businesses and foot traffic, but it is the best public source for a specific street or block. Pair it with the Houston numbers above, a daytime and evening visit, and our other tools for non-crime risks. Houston has major flood exposure, for example.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=77002" class="tool-link">🔎 Look up a Houston ZIP code</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/weather.html" class="tool-link">⛈️ Weather</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/texas" class="tool-link">📍 Texas overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in Houston</h2>
+      <details class="faq-item">
+        <summary>Is Houston safe?</summary>
+        <p>Compared with the U.S. as a whole, Houston has high crime rates. In the 12 months through August 2026, the Houston Police Department reported 785 violent crimes and 3,623 property crimes per 100,000 residents, roughly 2.5 times the national rates for both. That gives Houston a Safety Score of 29 on our scale, where 50 is the U.S. average. Crime is also not spread evenly across a city this large, so the experience in one neighborhood can be very different from another&#x27;s. Crime has been falling quickly, though: violent crime is down 19.9% from the year before.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in Houston going down?</summary>
+        <p>Yes. Violent crimes reported to the FBI fell 19.9% in the 12 months through August 2026 compared with the 12 months before, and property crime fell 8.7%. Homicides dropped from 317 to 204. Calendar-year totals tell the same story: reported violent crime was 28,858 in 2021 and 21,429 in 2025. A decline this steep is also happening in many other large U.S. cities.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Houston&#x27;s crime rate compare to Dallas and San Antonio?</summary>
+        <p>Houston&#x27;s violent crime rate (785 per 100,000) is higher than Dallas (551) and San Antonio (536). Its property crime rate (3,623) is higher than Dallas (2,998) and a little lower than San Antonio (3,722). Dallas, however, has a higher homicide rate (10.8 per 100,000) than Houston (8.5). All figures cover the same 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every Houston ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Houston Police Department&#x27;s numbers for every Houston ZIP and says so on the page. For street-level detail, the Houston Police Department publishes monthly crime data by street and police beat.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Houston neighborhoods are safest?</summary>
+        <p>We can&#x27;t say from FBI data, because it isn&#x27;t broken down below the city level, and we won&#x27;t guess. The Houston Police Department publishes monthly reports by police beat and by street, and its own site cautions against comparing raw beat numbers directly, since areas differ in population, businesses and traffic. If you&#x27;re choosing where to live, look at beat data for the specific streets, then visit at different times of day.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does this include areas with a Houston mailing address outside the city?</summary>
+        <p>No. These figures cover the Houston Police Department&#x27;s jurisdiction, which is the City of Houston. Many places with a Houston mailing address are outside the city limits, in unincorporated Harris County or in separate cities with their own departments, and their crime is reported by the Harris County Sheriff&#x27;s Office or those departments instead.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./Texas comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, Houston Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        2026 first-half changes: <a href="https://www.axios.com/local/houston/2026/08/17/violent-crime-homicides-decline-houston-2026" rel="noopener">Axios Houston, "Violent crime continues to fall in Houston"</a> (Major Cities Chiefs Association preliminary data).<br>
+        Suspended reports: <a href="https://311.houstontx.gov/police/department_reports/HPD_Use_of_the_SL_Code-A_Report_of_Findings.pdf" rel="noopener">Houston Police Department, "Use of the SL Code: A Report of Findings"</a>.<br>
+        Neighborhood data: <a href="https://www.houstontx.gov/police/cs/monthly-crime-data-by-street-and-police-beat" rel="noopener">Houston Police Department, Monthly Crime Data by Street and Police Beat</a>.
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (Houston Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
