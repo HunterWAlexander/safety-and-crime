@@ -3,159 +3,270 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>San Antonio, TX ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="San Antonio is the seventh largest city in the U.S. Look up safety scores and crime statistics for any San Antonio ZIP code." />
-  <meta name="keywords" content="san antonio zip code safety, safest neighborhoods san antonio, san antonio crime statistics, san antonio neighborhood safety scores" />
+  <title>San Antonio Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="San Antonio&#x27;s violent crime rate is 536 per 100,000 residents and its property crime rate is 3,722, the highest of the big Texas cities. Real FBI numbers through August 2026, with trends and comparisons." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/san-antonio" />
-  <meta property="og:title" content="San Antonio ZIP Code Safety Scores" />
-  <meta property="og:description" content="San Antonio is the seventh largest city in the U.S. Look up safety scores and crime statistics for any San Antonio ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="San Antonio Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="San Antonio&#x27;s violent crime rate is 536 per 100,000 residents and its property crime rate is 3,722, the highest of the big Texas cities. Real FBI numbers through August 2026, with trends and comparisons." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is San Antonio safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with the U.S. as a whole, San Antonio has high crime rates, especially for property crime. In the 12 months through August 2026, the San Antonio Police Department reported 536 violent crimes and 3,722 property crimes per 100,000 residents, roughly 1.7 and 2.6 times the national rates. That gives San Antonio a Safety Score of 34 on our scale, where 50 is the U.S. average. Crime is not spread evenly across a city this large, and homicides have fallen sharply since 2022."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in San Antonio going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, though more slowly lately. Property crime fell 8.8% and violent crime fell 2.7% in the 12 months through August 2026 compared with the 12 months before. Homicides fell from 114 to 95. Most of the larger decline came earlier: reported violent crime fell from 13,111 in 2022 to 8,262 in 2025."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is property crime worse than violent crime in San Antonio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Relative to the national average, the property crime gap is wider. San Antonio's property crime rate is about 2.6 times the U.S. rate, compared with 1.7 times for violent crime. Its property crime rate (3,722) is the highest of the five big Texas cities we compare, above Houston (3,623) and Dallas (2,998). Most of it is larceny-theft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does San Antonio compare with Houston and Dallas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "San Antonio's violent crime rate (536 per 100,000) is lower than Houston's (785) and close to Dallas's (551). Its homicide rate (6.1) is lower than both (8.5 in Houston, 10.8 in Dallas), but its property crime rate is higher than both. All figures cover the same 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every San Antonio ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole San Antonio Police Department's numbers for every San Antonio ZIP and says so on the page. For street-level detail, the San Antonio Police Department's Community Crime Map lets you look at specific areas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these numbers include Alamo Heights or unincorporated Bexar County?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They cover the San Antonio Police Department's jurisdiction, which is the City of San Antonio. Separate cities such as Alamo Heights and Leon Valley have their own departments, and unincorporated areas are covered by the Bexar County Sheriff's Office, even where the mailing address says San Antonio."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;} .qf-value.amber{color:#d97706;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>San Antonio, TX — ZIP Code Safety Scores</h1>
-      <p class="sub">San Antonio is the seventh largest city in the U.S. Look up safety scores and crime statistics for any San Antonio ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>San Antonio, TX — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the San Antonio Police Department: how San Antonio compares with the rest of the country and with other Texas cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-link">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-link">Phoenix</a>
-        <a href="/philadelphia" class="city-link">Philadelphia</a>
-        <a href="/san-antonio" class="city-linkactive">San Antonio</a>
-        <a href="/san-diego" class="city-link">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-link">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link active">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78201'" style="cursor:pointer;">
-          <div class="zip-num">78201</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#d97706;">40 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78205'" style="cursor:pointer;">
-          <div class="zip-num">78205</div>
-          <div class="zip-hood">Downtown San Antonio</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78209'" style="cursor:pointer;">
-          <div class="zip-num">78209</div>
-          <div class="zip-hood">Alamo Heights</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78212'" style="cursor:pointer;">
-          <div class="zip-num">78212</div>
-          <div class="zip-hood">Monte Vista</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=78213'" style="cursor:pointer;">
-          <div class="zip-num">78213</div>
-          <div class="zip-hood">North Central</div>
-          <div class="zip-score" style="color:#dc2626;">37 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=78216'" style="cursor:pointer;">
-          <div class="zip-num">78216</div>
-          <div class="zip-hood">Airport Area</div>
-          <div class="zip-score" style="color:#dc2626;">35 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78217'" style="cursor:pointer;">
-          <div class="zip-num">78217</div>
-          <div class="zip-hood">Northeast SA</div>
-          <div class="zip-score" style="color:#d97706;">40 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78230'" style="cursor:pointer;">
-          <div class="zip-num">78230</div>
-          <div class="zip-hood">Medical Center</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78249'" style="cursor:pointer;">
-          <div class="zip-num">78249</div>
-          <div class="zip-hood">UTSA Area</div>
-          <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=78258'" style="cursor:pointer;">
-          <div class="zip-num">78258</div>
-          <div class="zip-hood">Stone Oak</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value red">34 <span style="font-size:15px;">D</span></div><div class="qf-sub">Poor · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">536</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">3,722</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value green">-2.7%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">95</div><div class="qf-sub">-16.7% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">San Antonio's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the San Antonio Police Department reported 8,301 violent crimes and 57,669 property crimes to the FBI. That is about 23 violent and 158 property offenses a day in a city of roughly 1.5 million people.</p>
+      <p class="body">San Antonio's profile is lopsided toward property crime. Its property crime rate (3,722.2 per 100,000) is about 2.6 times the national rate and the highest of the five big Texas cities we compare below. Its violent crime rate (535.8) is 1.7 times the national rate (316.6) and 1.6 times the Texas rate (329.0). On our Safety Score, where 50 is the U.S. average, San Antonio scores 34 out of 100, a grade of D (poor).</p>
+      <p class="body">Larceny-theft accounts for about 73% of property crime, and its rate (2,699.9) is about 2.5 times the U.S. rate. Burglary (452.4) is about 2.6 times the U.S. rate and vehicle theft (561.5) about 3.3 times. On the violent side, aggravated assault makes up about 68% of violent crime (364.9 per 100,000, 1.6 times the U.S. rate). Robbery is about 1.9 times the U.S. rate, and the homicide rate (6.1) is about 1.6 times, the lowest of the three Texas cities where we have a full offense breakdown.</p>
+      <p class="body">One number needs a caution: San Antonio's reported rape rate (78.9 per 100,000) is about 2.2 times the U.S. rate, and well above Houston's and Dallas's. Rape is the offense where departments' definitions and victims' willingness to report differ most, so this data can't tell you how much of the gap reflects real differences and how much reflects how crimes are recorded and reported.</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in San Antonio</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        San Antonio is the seventh-largest city in the U.S. and one of the fastest-growing major metros in Texas. The city's growth
-        has been concentrated in suburban areas like Stone Oak and the area around UTSA, which tend to show stronger safety profiles
-        compared to the historic downtown core near the Alamo.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Like many Texas cities, San Antonio's sprawling geography means safety experiences can vary significantly between the
-        established West Side neighborhoods and newer suburban developments on the city's growing edges.
-      </p>
+      <h2 class="section-h2">Every offense, compared with Texas and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>Texas rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>8,301</td><td>535.8</td><td>316.6</td><td>329.0</td><td class="down">-2.7%</td></tr>
+<tr class=""><td>Homicide</td><td>95</td><td>6.1</td><td>3.9</td><td>4.1</td><td class="down">-16.7%</td></tr>
+<tr class=""><td>Rape</td><td>1,223</td><td>78.9</td><td>35.5</td><td>48.6</td><td class="down">-3.9%</td></tr>
+<tr class=""><td>Robbery</td><td>1,329</td><td>85.8</td><td>44.4</td><td>45.4</td><td class="down">-7.4%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>5,654</td><td>364.9</td><td>232.8</td><td>230.9</td><td class="down">-1.0%</td></tr>
+<tr class="tot"><td>All property crime</td><td>57,669</td><td>3,722.2</td><td>1,452.6</td><td>1,693.6</td><td class="down">-8.8%</td></tr>
+<tr class=""><td>Burglary</td><td>7,009</td><td>452.4</td><td>176.2</td><td>228.3</td><td class="down">-6.4%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>41,830</td><td>2,699.9</td><td>1,096.7</td><td>1,243.2</td><td class="down">-8.5%</td></tr>
+<tr class=""><td>Vehicle theft</td><td>8,700</td><td>561.5</td><td>171.0</td><td>214.9</td><td class="down">-12.0%</td></tr>
+<tr class=""><td>Arson</td><td>130</td><td>8.4</td><td>8.8</td><td>7.2</td><td class="down">-15.0%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the San Antonio Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (1,549,306). U.S. and Texas rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+
+      <h2 class="section-h2">Is crime in San Antonio going down?</h2>
+      <p class="body">Yes, but the pace has slowed. In the latest 12 months, violent crime is only 2.7% below the 12 months before (aggravated assault, the largest violent category, is nearly flat at -1.0%), while property crime is down 8.8%. Homicides fell from 114 to 95 (-16.7%), and vehicle theft fell 12.0%.</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:86%;background:#dc2626;"></span></span><span class="bar-n">11,220</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">13,111</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:80%;background:#dc2626;"></span></span><span class="bar-n">10,443</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:70%;background:#dc2626;"></span></span><span class="bar-n">9,185</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:63%;background:#dc2626;"></span></span><span class="bar-n">8,262</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:76%;background:#d97706;"></span></span><span class="bar-n">61,561</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:93%;background:#d97706;"></span></span><span class="bar-n">74,788</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">80,796</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:87%;background:#d97706;"></span></span><span class="bar-n">70,664</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:75%;background:#d97706;"></span></span><span class="bar-n">60,722</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the San Antonio Police Department. Reported violent crime was -10.0% in 2025 versus 2024 and -26.4% versus 2021. Reported homicides went from 164 in 2021 to 106 in 2025 (-35.4%).</p>
+      <p class="body">The bigger declines came earlier. Reported violent crime fell from a peak of 13,111 in 2022 to 8,262 in 2025, a drop of about 37%, and the latest 12 months (8,301 offenses) are roughly level with calendar 2025. Homicides went from 233 in 2022 to 106 in 2025. Vehicle theft peaked at 19,092 in 2023 and was about half that (9,534) in 2025.</p>
+      <p class="body">Local sources report the same direction. KSAT, citing police records, counted 105 homicides in San Antonio in 2025, down from 127 in 2024 and far below the 2022 peak of 231; our FBI-based figures (106 in 2025, 233 in 2022) are within a couple of cases of those counts. A University of Texas at San Antonio evaluation of the city's Violent Crime Reduction Plan, reported by the San Antonio Report, found homicides down 18.5% and violent street crime down 21.1% in 2025. The San Antonio Report also reported that police data for the first nine months of 2026 showed homicides down 36.5% and overall crime down 6.1% from a year earlier.</p>
+      <p class="body">The department's own year-to-date comparison for January through October 2026, posted on the city's website, adds a nuance that matches our data: crimes against persons were about 1% higher than in the same months of 2025 (26,931 vs. 26,563), while crimes against property were about 10% lower (69,151 vs. 77,255). Those city categories are broader than the FBI's violent and property crime totals, but the pattern is the same. Homicides and property crime are falling faster than assaults.</p>
+
+      <h2 class="section-h2">San Antonio vs. Houston, Dallas, Austin and Fort Worth</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>San Antonio</td><td>1,549,306</td><td>535.8</td><td>3,722.2</td><td>-2.7%</td><td>34</td></tr>
+<tr class=""><td>Houston</td><td>2,413,559</td><td>785.1</td><td>3,622.9</td><td>-19.9%</td><td>29</td></tr>
+<tr class=""><td>Dallas</td><td>1,331,217</td><td>551.4</td><td>2,998.4</td><td>-7.8%</td><td>35</td></tr>
+<tr class=""><td>Austin</td><td>1,000,639</td><td>398.8</td><td>2,866.2</td><td>-11.1%</td><td>40</td></tr>
+<tr class=""><td>Fort Worth</td><td>1,030,410</td><td>340.2</td><td>2,015.6</td><td>-16.4%</td><td>46</td></tr>
+<tr class="ref"><td>Texas</td><td>—</td><td>329.0</td><td>1,693.6</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">San Antonio's violent crime rate (536) is about 32% below Houston's (785) and close to Dallas's (551), and above Austin's (399) and Fort Worth's (340). Property crime is where it stands apart. At 3,722 per 100,000, San Antonio is above Houston (3,623) and Dallas (2,998), about 30% above Austin (2,866) and nearly double Fort Worth (2,016).</p>
+      <p class="body">Its homicide rate (6.1) is the lowest of the three cities where we have a full breakdown, below Dallas (10.8) and Houston (8.5). In other words, San Antonio has less lethal violence than Houston or Dallas but more theft.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, San Antonio reported 50 homicide clearances against 95 homicides (53%), 2,156 violent-crime clearances against 8,301 offenses (26%) and 4,146 property-crime clearances against 57,669 offenses (7%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every San Antonio ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in San Antonio, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the San Antonio Police Department's jurisdiction, which is the City of San Antonio. Bexar County also contains separate cities with their own police departments, such as Alamo Heights and Leon Valley, and unincorporated areas covered by the Bexar County Sheriff's Office. Their crime is not in these numbers, even where the mailing address says San Antonio.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported. Rape and other sex-offense figures in particular depend on definitions and reporting practices that vary between departments.</p>
+      <p class="body"><b>Consistent reporting.</b> San Antonio has reported incident-based (NIBRS) data since November 2020, so every year in the charts above is on the same reporting system.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The San Antonio Police Department offers a Community Crime Map where you can search by address or street, and its website posts year-to-date NIBRS statistics. Those tools let you look at one area instead of the whole city. Reports are filed by where an incident happened, so busy corridors with a lot of stores and traffic can look worse than quiet residential streets nearby. Check an area's trend over several months, and visit at different times of day, before drawing conclusions. San Antonio also faces non-crime risks such as flash flooding, which our other tools cover.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=78205" class="tool-link">🔎 Look up a San Antonio ZIP code</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/weather.html" class="tool-link">⛈️ Weather</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/texas" class="tool-link">📍 Texas overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in San Antonio</h2>
+      <details class="faq-item">
+        <summary>Is San Antonio safe?</summary>
+        <p>Compared with the U.S. as a whole, San Antonio has high crime rates, especially for property crime. In the 12 months through August 2026, the San Antonio Police Department reported 536 violent crimes and 3,722 property crimes per 100,000 residents, roughly 1.7 and 2.6 times the national rates. That gives San Antonio a Safety Score of 34 on our scale, where 50 is the U.S. average. Crime is not spread evenly across a city this large, and homicides have fallen sharply since 2022.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in San Antonio going down?</summary>
+        <p>Yes, though more slowly lately. Property crime fell 8.8% and violent crime fell 2.7% in the 12 months through August 2026 compared with the 12 months before. Homicides fell from 114 to 95. Most of the larger decline came earlier: reported violent crime fell from 13,111 in 2022 to 8,262 in 2025.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is property crime worse than violent crime in San Antonio?</summary>
+        <p>Relative to the national average, the property crime gap is wider. San Antonio&#x27;s property crime rate is about 2.6 times the U.S. rate, compared with 1.7 times for violent crime. Its property crime rate (3,722) is the highest of the five big Texas cities we compare, above Houston (3,623) and Dallas (2,998). Most of it is larceny-theft.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does San Antonio compare with Houston and Dallas?</summary>
+        <p>San Antonio&#x27;s violent crime rate (536 per 100,000) is lower than Houston&#x27;s (785) and close to Dallas&#x27;s (551). Its homicide rate (6.1) is lower than both (8.5 in Houston, 10.8 in Dallas), but its property crime rate is higher than both. All figures cover the same 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every San Antonio ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole San Antonio Police Department&#x27;s numbers for every San Antonio ZIP and says so on the page. For street-level detail, the San Antonio Police Department&#x27;s Community Crime Map lets you look at specific areas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do these numbers include Alamo Heights or unincorporated Bexar County?</summary>
+        <p>No. They cover the San Antonio Police Department&#x27;s jurisdiction, which is the City of San Antonio. Separate cities such as Alamo Heights and Leon Valley have their own departments, and unincorporated areas are covered by the Bexar County Sheriff&#x27;s Office, even where the mailing address says San Antonio.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./Texas comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, San Antonio Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        Local trend reporting: <a href="https://sanantonioreport.org/san-antonio-police-crime-sharp-decline-homicides-2026/" rel="noopener">San Antonio Report, 2026 police data</a>; <a href="https://sanantonioreport.org/violent-street-crime-drops-21-as-citys-crime-reduction-plan-shows-stronger-results/" rel="noopener">San Antonio Report, Violent Crime Reduction Plan results</a>; <a href="https://www.ksat.com/news/local/2026/02/24/murder-map-where-san-antonios-105-homicides-were-reported-in-2025" rel="noopener">KSAT, 2025 homicides</a>.<br>
+        SAPD year-to-date counts and reporting system: <a href="https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data/Reports/NIBRS" rel="noopener">City of San Antonio, SAPD NIBRS statistics</a>.<br>
+        Neighborhood data: <a href="https://www.sa.gov/Directory/Departments/SAPD/Transparency-Open-Data" rel="noopener">San Antonio Police Department, Transparency &amp; Open Data</a> (Community Crime Map).
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (San Antonio Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
