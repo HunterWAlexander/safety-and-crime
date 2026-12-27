@@ -222,8 +222,28 @@ const FBI_ALIASES = {
   "San Diego|CA": ["San Diego","La Jolla","San Ysidro"],
 };
 
+// Sanity checks for the smaller cities (tier B). A department that is mid-switch to the
+// new reporting system, or only partly reporting, can show absurdly low rates or huge
+// year-over-year swings. We'd rather show a labeled estimate than a wrong number.
+function fbiLooksReliable(rec) {
+  if (rec.tier !== "B") return true;
+  const v = rec.offenses.violent_crime, p = rec.offenses.property_crime;
+  if (!v || !p) return false;
+  if (v.ttm_rate_per_100k < 30) return false;                       // implausibly low violent rate
+  if (p.ttm_rate_per_100k < 400) return false;                      // implausibly low property rate
+  if (Math.abs(p.yoy_change_pct || 0) > 50) return false;           // property crime can't really move 50% in a year
+  if (Math.abs(v.yoy_change_pct || 0) > 100) return false;          // same for violent crime
+  return true;
+}
+
 const FBI_INDEX = {};
-const fbiKey = (city, state) => `${String(city || "").trim().toLowerCase()}|${String(state || "").trim().toUpperCase()}`;
+// Normalizes place names so "St. Louis" = "Saint Louis", "Ft. Worth" = "Fort Worth", accents ignored.
+const fbiPlace = (s) => String(s || "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/\./g, "").replace(/&/g, "and")
+  .replace(/\bst\b/g, "saint").replace(/\bft\b/g, "fort").replace(/\bmt\b/g, "mount")
+  .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const fbiKey = (city, state) => `${fbiPlace(city)}|${String(state || "").trim().toUpperCase()}`;
 
 // Resolves when the JSON has been loaded and indexed (or failed, in which
 // case every ZIP simply shows the labeled estimate).
@@ -233,6 +253,7 @@ const fbiReady = fetch(FBI_DATA_URL)
     if (!data) return;
     for (const rec of Object.values(data)) {
       if (!rec || !rec.ori || !rec.offenses || FBI_HOLD[rec.ori]?.exclude) continue;
+      if (!fbiLooksReliable(rec)) continue;
       FBI_INDEX[fbiKey(rec.city, rec.state)] = rec;
       const names = FBI_ALIASES[`${rec.city}|${rec.state}`] || [];
       names.forEach(n => { FBI_INDEX[fbiKey(n, rec.state)] = rec; });
@@ -551,15 +572,22 @@ function renderCrimeDetails(scores) {
     return `<div class="expand-row"><span>${label}</span><span>${o.ttm_count.toLocaleString()} · ${o.ttm_rate_per_100k}/100k <span style="color:#9ca3af;">(U.S. ${o.us_ttm_rate_per_100k})</span></span></div>`;
   }).join("");
   const note = `<div class="expand-note">Offenses reported to the FBI by the ${fbi ? fbi.agencyName : ""}, 12 months through ${fbi ? fbi.monthLabel : ""}. Rates are per 100,000 residents, with the U.S. rate in parentheses.</div>`;
-
+  // Most cities only have the two totals (violent and property). The 10 largest also have each offense type.
+  const hasBreakdown = !!(fbi && fbi.rec.offenses.homicide && fbi.rec.offenses.burglary);
+  const totalOnly = (key, label, what) => rows([[key, label]]) +
+    `<div class="expand-note">We don't have a breakdown by offense type for this city yet. ${what} Offenses reported to the FBI by the ${fbi ? fbi.agencyName : ""}, 12 months through ${fbi ? fbi.monthLabel : ""}.</div>`;
   const vInner = document.querySelector("#expand-violent .expand-inner");
   const pInner = document.querySelector("#expand-property .expand-inner");
   stash(vInner); stash(pInner);
   if (vInner) vInner.innerHTML = fbi
-    ? rows([["aggravated_assault","Aggravated assault"],["robbery","Robbery"],["rape","Rape"],["homicide","Homicide"]]) + note
+    ? (hasBreakdown
+        ? rows([["aggravated_assault","Aggravated assault"],["robbery","Robbery"],["rape","Rape"],["homicide","Homicide"]]) + note
+        : totalOnly("violent_crime", "All violent crime", "Violent crime means homicide, rape, robbery and aggravated assault."))
     : vInner.dataset.orig;
   if (pInner) pInner.innerHTML = fbi
-    ? rows([["larceny_theft","Larceny / theft"],["burglary","Burglary"],["motor_vehicle_theft","Vehicle theft"],["arson","Arson"]]) + note
+    ? (hasBreakdown
+        ? rows([["larceny_theft","Larceny / theft"],["burglary","Burglary"],["motor_vehicle_theft","Vehicle theft"],["arson","Arson"]]) + note
+        : totalOnly("property_crime", "All property crime", "Property crime means burglary, larceny-theft, vehicle theft and arson."))
     : pInner.dataset.orig;
 
   // Trend card details
