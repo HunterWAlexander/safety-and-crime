@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Michigan ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="Michigan is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Michigan including Detroit and Grand Rapids." />
+  <title>Michigan Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Michigan crime rates from FBI data for its 20 largest cities, with statewide comparison to the U.S., Detroit vs. suburb patterns, and hazard notes." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/michigan" />
-  <meta property="og:title" content="Michigan ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="Michigan is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Michigan including Detroit and Grand Rapids." />
+  <meta property="og:title" content="Michigan Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Michigan crime rates from FBI data for its 20 largest cities, with statewide comparison to the U.S., Detroit vs. suburb patterns, and hazard notes." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is Michigan safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Detroit, Grand Rapids, and Ann Arbor have different economic histories and safety patterns, and even within one city ZIP-level scores can look surprising compared to general reputation. Look up your specific ZIP code rather than relying on citywide impressions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the safest city in Michigan?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It depends on the specific ZIP code more than the city as a whole. Some Detroit ZIP codes actually show stronger scores in this tool than certain Ann Arbor ZIP codes, which runs counter to a lot of people's assumptions — a good example of why ZIP-level research beats city reputation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does Ann Arbor's ZIP data look different than expected?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It's a fair question, and one this site's methodology page addresses directly: these are modeled estimates, not official crime statistics, and college towns can produce results that surprise people. Rather than adjust the story to fit assumptions, we'd rather show the data as it is and point to the methodology behind it."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How bad are Michigan winters?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It depends heavily on location. West Michigan, especially Grand Rapids, sits downwind of Lake Michigan and sees significant lake-effect snow, often more than Detroit gets in a typical winter. Northern Michigan sees the harshest and longest winters in the state."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Michigan safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends heavily on the city. Statewide, Michigan runs above the national average for violent crime (420.9 vs. 316.6 per 100,000 residents) and below it for property crime (1,215 vs. 1,453), for the 12 months through August 2026. Most of that violent crime comes from a handful of cities such as Detroit, Lansing, Flint and Kalamazoo; many suburbs run well below the national rate."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Is Detroit safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Detroit's violent crime rate is well above the national average (1,631 per 100,000 vs. 317) and its safety score is 19 out of 100. Crime has been falling: violent crime is down 6.3% year over year in the FBI data. Conditions vary a lot by neighborhood, so look at local crime maps for the specific area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Michigan cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among Michigan cities with more than 60,000 residents in our data, Rochester Hills, Troy, Farmington Hills, Novi and Royal Oak have some of the lowest violent crime rates, all under about 150 per 100,000. They are all suburbs in the Detroit area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Ann Arbor safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ann Arbor's violent crime rate (294 per 100,000) is close to the national average (317) and its property crime rate (1,699) is a little above the national rate (1,453). Its overall safety score is 50, about average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Michigan flood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flooding is a real but localized risk. Heavy rain has overwhelmed older sewer systems in parts of the Detroit area, and river and lake-shore flooding occurs elsewhere. Check the flood tool for FEMA flood zone data on any specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Michigan — ZIP Code Safety Scores</h1>
-      <p class="sub">Michigan is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Michigan including Detroit and Grand Rapids. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>Michigan — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Michigan's largest cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,166 +139,93 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link active">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Detroit</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=48201'">
-          <div class="zip-num">48201</div>
-          <div class="zip-hood">Midtown Detroit</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=48202'">
-          <div class="zip-num">48202</div>
-          <div class="zip-hood">New Center</div>
-          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=48205'">
-          <div class="zip-num">48205</div>
-          <div class="zip-hood">East Side</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=48207'">
-          <div class="zip-num">48207</div>
-          <div class="zip-hood">Jefferson Chalmers</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=48226'">
-          <div class="zip-num">48226</div>
-          <div class="zip-hood">Downtown Detroit</div>
-          <div class="zip-score" style="color:#d97706;">42 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Grand Rapids</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=49501'">
-          <div class="zip-num">49501</div>
-          <div class="zip-hood">Downtown GR</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=49503'">
-          <div class="zip-num">49503</div>
-          <div class="zip-hood">Heritage Hill</div>
-          <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=49504'">
-          <div class="zip-num">49504</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=49505'">
-          <div class="zip-num">49505</div>
-          <div class="zip-hood">North End</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=49506'">
-          <div class="zip-num">49506</div>
-          <div class="zip-hood">East Hills</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Ann Arbor</div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=48103'">
-          <div class="zip-num">48103</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#dc2626;">38 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=48104'">
-          <div class="zip-num">48104</div>
-          <div class="zip-hood">University Area</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=48105'">
-          <div class="zip-num">48105</div>
-          <div class="zip-hood">Northeast AA</div>
-          <div class="zip-score" style="color:#dc2626;">31 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=48108'">
-          <div class="zip-num">48108</div>
-          <div class="zip-hood">South AA</div>
-          <div class="zip-score" style="color:#dc2626;">29 <span class="zip-grade">F</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=48109'">
-          <div class="zip-num">48109</div>
-          <div class="zip-hood">University of Michigan</div>
-          <div class="zip-score" style="color:#dc2626;">34 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div></div>
-
       <div class="quick-facts">
         <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~10 million</div></div>
         <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Lansing</div></div>
         <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Detroit</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat 4.25%)</div></div>
-        <div class="qf-item"><div class="qf-label">Lake-Effect Snow</div><div class="qf-value">Worst in West Michigan</div></div>
-        <div class="qf-item"><div class="qf-label">Winter Season</div><div class="qf-value">Nov – Mar, longer up north</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">4.25% flat</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Nov – Mar (lake-effect snow)</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Apr – Aug</div></div>
       </div>
+      <h2 class="section-h2">Crime in Michigan: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Michigan at 420.9 violent crimes per 100,000 residents, about 33% above the national rate of 316.6, and 1,215.4 property crimes per 100,000, about 16% below the national 1,452.6. So the state's profile is the reverse of Texas's: more violent crime than average, less property crime than average.</p>
+      <p class="body">Much of that gap comes from a small number of cities. Detroit (1,631 violent crimes per 100,000), Lansing (1,298), Kalamazoo (1,132), Flint (1,056) and Grand Rapids (864) all run well above the national violent rate, while most Detroit-area suburbs run below it. Ann Arbor (294 violent, 1,699 property) sits near the national average on violent crime and above it on property crime, which is common for college towns where bikes, packages and cars are easy targets.</p>
+
+      <h2 class="section-h2">Michigan's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Detroit</td><td>642,155</td><td>1,630.6</td><td>3,721.4</td><td class="down">-6.3%</td><td>19</td></tr>
+<tr><td>Grand Rapids</td><td>200,467</td><td>863.5</td><td>2,127.5</td><td class="down">-6.4%</td><td>30</td></tr>
+<tr><td>Warren</td><td>137,310</td><td>522.2</td><td>1,408.5</td><td class="up">+7.0%</td><td>41</td></tr>
+<tr><td>Sterling Heights</td><td>134,402</td><td>223.2</td><td>1,013.4</td><td class="down">-6.5%</td><td>59</td></tr>
+<tr><td>Ann Arbor</td><td>122,740</td><td>294.1</td><td>1,698.7</td><td class="up">+7.4%</td><td>50</td></tr>
+<tr><td>Lansing</td><td>114,787</td><td>1,298.1</td><td>2,225.9</td><td class="down">-4.6%</td><td>23</td></tr>
+<tr><td>Dearborn</td><td>105,599</td><td>289.8</td><td>1,719.7</td><td class="up">+8.1%</td><td>50</td></tr>
+<tr><td>Clinton Township</td><td>101,593</td><td>248.0</td><td>1,132.0</td><td class="down">-22.2%</td><td>56</td></tr>
+<tr><td>Canton</td><td>100,042</td><td>157.9</td><td>906.6</td><td class="down">-21.0%</td><td>65</td></tr>
+<tr><td>Livonia</td><td>92,547</td><td>201.0</td><td>1,116.2</td><td class="down">-8.8%</td><td>60</td></tr>
+<tr><td>Troy</td><td>89,741</td><td>96.9</td><td>897.0</td><td class="up">+1.2%</td><td>71</td></tr>
+<tr><td>Farmington Hills</td><td>84,262</td><td>142.4</td><td>639.7</td><td class="down">-21.1%</td><td>69</td></tr>
+<tr><td>Westland</td><td>82,161</td><td>456.4</td><td>1,222.0</td><td class="up">+8.7%</td><td>44</td></tr>
+<tr><td>Shelby</td><td>80,698</td><td>167.3</td><td>465.9</td><td class="up">+19.5%</td><td>68</td></tr>
+<tr><td>Flint</td><td>79,396</td><td>1,055.5</td><td>909.4</td><td class="down">-1.4%</td><td>28</td></tr>
+<tr><td>Wyoming</td><td>79,015</td><td>448.0</td><td>1,760.4</td><td class="down">-2.7%</td><td>42</td></tr>
+<tr><td>Rochester Hills</td><td>78,888</td><td>67.2</td><td>439.9</td><td class="up">+3.9%</td><td>81</td></tr>
+<tr><td>Southfield</td><td>76,992</td><td>585.8</td><td>2,271.7</td><td class="up">+15.1%</td><td>36</td></tr>
+<tr><td>Kalamazoo</td><td>73,244</td><td>1,131.8</td><td>2,901.3</td><td class="up">+0.7%</td><td>24</td></tr>
+<tr><td>Waterford</td><td>70,573</td><td>233.8</td><td>661.7</td><td class="up">+3.1%</td><td>60</td></tr>
+<tr class="ref"><td>Michigan (statewide)</td><td>—</td><td>420.9</td><td>1,215.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown.</p>
+
+      <h2 class="section-h2">Detroit and Its Suburbs</h2>
+      <p class="body">Detroit's city-wide violent crime rate is about 5.2 times the national rate, and its property crime rate (3,721) is roughly 2.6 times the national one. Both are lower than a year earlier in the FBI data (violent -6.3%, property -12.5%), and Detroit police reported in January 2026 that 2025 homicides fell to 165, the fewest since the mid-1960s. Even so, Detroit remains one of the higher-crime large cities in the country, and the city scores 19 out of 100 on our scale.</p>
+      <p class="body">The suburbs look very different. Troy (97), Farmington Hills (142), Livonia (201), Canton (158), Rochester Hills (67) all have violent crime rates well below the national figure (from 67 to 201 per 100,000), and they score between 60 and 81. Not every suburb is low, though: Warren (522), Southfield (586), Westland (456) and Pontiac (836) run higher, so the label &ldquo;suburb&rdquo; does not predict the number.</p>
+      <p class="body">Neighborhood differences inside a city can be large, and a single city-wide rate cannot show them. A ZIP code lookup on this site reports the city or police department that covers it; for a more local view, check the department's own crime map or incident data.</p>
 
       <h2 class="section-h2">About Safety Research in Michigan</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Michigan's safety landscape is heavily shaped by Detroit's long economic history, including periods of significant population decline and more recent revitalization efforts in areas like Midtown and the riverfront. Grand Rapids, by contrast, has maintained a more stable economic base tied to manufacturing diversification and healthcare.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">A fact worth knowing before you dig into ZIP codes: Lansing, not Detroit or Ann Arbor, is Michigan's state capital — a common point of confusion. Detroit remains the state's largest city by population, while Ann Arbor's identity is shaped almost entirely by the University of Michigan.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Here's something worth being upfront about: in the ZIP-level data on this page, several Ann Arbor ZIP codes score worse than most of Detroit's, which runs counter to a lot of people's assumptions about the two cities. We'd rather show that plainly than smooth it over to match expectations — these are modeled estimates, not official statistics, and college towns in particular can produce results that surprise people. If a specific ZIP code's score looks off to you, our methodology page walks through exactly how these numbers are built and where their limitations are.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Weather-wise, Michigan splits along a lake-effect line more than most people expect. West Michigan, especially Grand Rapids, sits downwind of Lake Michigan and often sees more total snowfall than Detroit in a typical winter, while northern Michigan deals with the longest and harshest winter season in the state.</p>
-
-      <h2 class="section-h2">Michigan by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>Detroit Metro</h4>
-          <p>A long revitalization story, with real progress in areas like Midtown and the riverfront alongside a still-uneven recovery across the wider city.</p>
-        </div>
-        <div class="region-card">
-          <h4>Grand Rapids (West Michigan)</h4>
-          <p>Manufacturing and healthcare-driven economy with heavier lake-effect snow off Lake Michigan than Detroit typically sees.</p>
-        </div>
-        <div class="region-card">
-          <h4>Ann Arbor</h4>
-          <p>A university town whose economy and population are shaped almost entirely by the University of Michigan — check the specific ZIP code here rather than assuming based on the city's general reputation.</p>
-        </div>
-        <div class="region-card">
-          <h4>Northern Michigan</h4>
-          <p>Rural and tourism-driven, with the longest and harshest winters in the state and a much smaller year-round population than the southern metros.</p>
-        </div>
-      </div>
+      <p class="body">Michigan's safety landscape is shaped by Detroit's long economic history, including decades of population decline and more recent revitalization in Midtown, Downtown and along the riverfront. Grand Rapids and Ann Arbor have had steadier economic bases tied to manufacturing diversification and higher education. Smaller industrial cities such as Flint, Pontiac and Battle Creek have faced similar pressures to Detroit and show higher violent crime rates than the state's suburbs.</p>
+      <p class="body">Natural hazards are milder than in many states but not absent. Lake-effect snow and ice storms drive winter risks east of Lake Michigan and in the Upper Peninsula, severe thunderstorms and the occasional tornado arrive from spring through summer, and flooding has hit parts of the Detroit area hard in recent years, including basement flooding from heavy rain overwhelming older sewer systems. Check flood and weather data for the specific ZIP code you are considering.</p>
+      <p class="body">Michigan has a flat state income tax and property taxes that vary widely by city and school district. Our income calculator shows what you would need to earn to live comfortably in a given ZIP code.</p>
 
       <h2 class="section-h2">Check Hazard Data for Michigan Metros</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Swap the ZIP for your own once you're on the tool page.</p>
       <div class="tool-links">
-        <a href="/weather.html?zip=48226" class="tool-link">🌦️ Detroit Weather &amp; Alerts</a>
-        <a href="/weather.html?zip=49501" class="tool-link">❄️ Grand Rapids Lake-Effect Snow Alerts</a>
+        <a href="/weather.html?zip=48201" class="tool-link">🌦️ Detroit Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=48201" class="tool-link">🌊 Detroit Flood Risk</a>
+        <a href="/weather.html?zip=49503" class="tool-link">❄️ Grand Rapids Weather</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
-        <a href="/methodology.html" class="tool-link">📋 How These Scores Are Built</a>
       </div>
 
       <h2 class="section-h2">Common Questions About Safety in Michigan</h2>
       <details class="faq-item">
         <summary>Is Michigan safe to live in?</summary>
-        <p>Detroit, Grand Rapids, and Ann Arbor have different economic histories and safety patterns, and even within one city ZIP-level scores can look surprising compared to general reputation. Look up your specific ZIP code rather than relying on citywide impressions.</p>
+        <p>It depends heavily on the city. Statewide, Michigan runs above the national average for violent crime (420.9 vs. 316.6 per 100,000 residents) and below it for property crime (1,215 vs. 1,453), for the 12 months through August 2026. Most of that violent crime comes from a handful of cities such as Detroit, Lansing, Flint and Kalamazoo; many suburbs run well below the national rate.</p>
       </details>
       <details class="faq-item">
-        <summary>What is the safest city in Michigan?</summary>
-        <p>It depends on the specific ZIP code more than the city as a whole. Some Detroit ZIP codes actually show stronger scores in this tool than certain Ann Arbor ZIP codes, which runs counter to a lot of people's assumptions — a good example of why ZIP-level research beats city reputation.</p>
+        <summary>Is Detroit safe?</summary>
+        <p>Detroit&#x27;s violent crime rate is well above the national average (1,631 per 100,000 vs. 317) and its safety score is 19 out of 100. Crime has been falling: violent crime is down 6.3% year over year in the FBI data. Conditions vary a lot by neighborhood, so look at local crime maps for the specific area.</p>
       </details>
       <details class="faq-item">
-        <summary>Why does Ann Arbor's ZIP data look different than expected?</summary>
-        <p>It's a fair question, and one this site's methodology page addresses directly: these are modeled estimates, not official crime statistics, and college towns can produce results that surprise people. Rather than adjust the story to fit assumptions, we'd rather show the data as it is and point to the methodology behind it.</p>
+        <summary>Which Michigan cities have the lowest crime?</summary>
+        <p>Among Michigan cities with more than 60,000 residents in our data, Rochester Hills, Troy, Farmington Hills, Novi and Royal Oak have some of the lowest violent crime rates, all under about 150 per 100,000. They are all suburbs in the Detroit area.</p>
       </details>
       <details class="faq-item">
-        <summary>How bad are Michigan winters?</summary>
-        <p>It depends heavily on location. West Michigan, especially Grand Rapids, sits downwind of Lake Michigan and sees significant lake-effect snow, often more than Detroit gets in a typical winter. Northern Michigan sees the harshest and longest winters in the state.</p>
+        <summary>Is Ann Arbor safe?</summary>
+        <p>Ann Arbor&#x27;s violent crime rate (294 per 100,000) is close to the national average (317) and its property crime rate (1,699) is a little above the national rate (1,453). Its overall safety score is 50, about average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Michigan flood?</summary>
+        <p>Flooding is a real but localized risk. Heavy rain has overwhelmed older sewer systems in parts of the Detroit area, and river and lake-shore flooding occurs elsewhere. Check the flood tool for FEMA flood zone data on any specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
