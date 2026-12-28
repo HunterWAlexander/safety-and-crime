@@ -3,160 +3,269 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Philadelphia, PA ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Philadelphia is the sixth largest city in the U.S. Look up safety scores and crime statistics for any Philadelphia ZIP code." />
-  <meta name="keywords" content="philadelphia zip code safety, safest neighborhoods philadelphia, philadelphia crime statistics, philadelphia neighborhood safety scores" />
+  <title>Philadelphia Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="Philadelphia&#x27;s violent crime rate is 809 per 100,000 residents and homicides fell 19% in the last year. Real FBI numbers through August 2026, with comparisons to New York, Baltimore and Boston." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/philadelphia" />
-  <meta property="og:title" content="Philadelphia ZIP Code Safety Scores" />
-  <meta property="og:description" content="Philadelphia is the sixth largest city in the U.S. Look up safety scores and crime statistics for any Philadelphia ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Philadelphia Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="Philadelphia&#x27;s violent crime rate is 809 per 100,000 residents and homicides fell 19% in the last year. Real FBI numbers through August 2026, with comparisons to New York, Baltimore and Boston." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Philadelphia safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with the U.S. as a whole, Philadelphia has high crime rates. In the 12 months through August 2026, the Philadelphia Police Department reported 809 violent crimes and 4,182 property crimes per 100,000 residents, roughly 2.6 and 2.9 times the national rates. That gives Philadelphia a Safety Score of 27 on our scale, where 50 is the U.S. average. Crime is not spread evenly across a city this large, and violent crime has fallen each year since 2022."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in Philadelphia going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In the 12 months through August 2026, violent crime fell 6.0% and property crime fell 5.2% compared with the 12 months before. Homicides fell from 239 to 193. Reported homicides were 575 in 2021 and 232 in 2025 in the FBI data, and local reporting says 2025 was the lowest year since 1966."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Philadelphia worse than Baltimore?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On violent crime, no: Philadelphia's rate (809 per 100,000) is well below Baltimore's (1,355). On property crime the two are close (4,182 in Philadelphia and 4,148 in Baltimore). Both cover the same 12 months and come from each city's police department."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Philadelphia compare with New York City?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Philadelphia's violent crime rate (809) is about 31% higher than New York City's (618), and its property crime rate (4,182) is about 1.9 times New York's (2,170)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every Philadelphia ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Philadelphia Police Department's numbers for every Philadelphia ZIP and says so on the page. For neighborhood detail, the Philadelphia Police Department's Crime Maps and Stats application and the city's open data portal let you look at specific areas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these numbers include the suburbs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They cover the Philadelphia Police Department's jurisdiction, which is the City of Philadelphia. Suburbs such as Upper Darby and Cheltenham, and Camden across the river in New Jersey, have their own police departments."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;} .qf-value.amber{color:#d97706;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Philadelphia, PA — ZIP Code Safety Scores</h1>
-      <p class="sub">Philadelphia is the sixth largest city in the U.S. Look up safety scores and crime statistics for any Philadelphia ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>Philadelphia, PA — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the Philadelphia Police Department: how Philadelphia compares with the rest of the country and with other Pennsylvania cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-link">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-link">Phoenix</a>
-        <a href="/philadelphia" class="city-linkactive">Philadelphia</a>
-        <a href="/san-antonio" class="city-link">San Antonio</a>
-        <a href="/san-diego" class="city-link">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-link">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link active">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=19102'" style="cursor:pointer;">
-          <div class="zip-num">19102</div>
-          <div class="zip-hood">Center City</div>
-          <div class="zip-score" style="color:#dc2626;">36 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=19103'" style="cursor:pointer;">
-          <div class="zip-num">19103</div>
-          <div class="zip-hood">Rittenhouse Square</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=19106'" style="cursor:pointer;">
-          <div class="zip-num">19106</div>
-          <div class="zip-hood">Old City</div>
-          <div class="zip-score" style="color:#dc2626;">39 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=19107'" style="cursor:pointer;">
-          <div class="zip-num">19107</div>
-          <div class="zip-hood">Washington Square</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=19118'" style="cursor:pointer;">
-          <div class="zip-num">19118</div>
-          <div class="zip-hood">Chestnut Hill</div>
-          <div class="zip-score" style="color:#dc2626;">36 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=19119'" style="cursor:pointer;">
-          <div class="zip-num">19119</div>
-          <div class="zip-hood">Mount Airy</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=19123'" style="cursor:pointer;">
-          <div class="zip-num">19123</div>
-          <div class="zip-hood">Northern Liberties</div>
-          <div class="zip-score" style="color:#dc2626;">32 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=19125'" style="cursor:pointer;">
-          <div class="zip-num">19125</div>
-          <div class="zip-hood">Fishtown</div>
-          <div class="zip-score" style="color:#d97706;">42 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=19128'" style="cursor:pointer;">
-          <div class="zip-num">19128</div>
-          <div class="zip-hood">Roxborough</div>
-          <div class="zip-score" style="color:#d97706;">40 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=19147'" style="cursor:pointer;">
-          <div class="zip-num">19147</div>
-          <div class="zip-hood">South Philly</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value red">27 <span style="font-size:15px;">F</span></div><div class="qf-sub">Very Poor · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">809</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">4,182</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value green">-6.0%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">193</div><div class="qf-sub">-19.2% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">Philadelphia's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the Philadelphia Police Department reported 12,640 violent crimes and 65,336 property crimes to the FBI. That is about 35 violent and 179 property offenses a day in a city of roughly 1.6 million people.</p>
+      <p class="body">Philadelphia's crime rates are high on both sides. Its violent crime rate (809.0 per 100,000) is about 2.6 times the national rate (316.6) and 3.6 times the Pennsylvania rate (225.7). Its property crime rate (4,181.8) is about 2.9 times the national rate. On our Safety Score, where 50 is the U.S. average, Philadelphia scores 27 out of 100, a grade of F (very poor).</p>
+      <p class="body">The gaps are widest for robbery (213.8 per 100,000, about 4.8 times the U.S. rate), vehicle theft (958.8, about 5.6 times) and homicide (12.4, about 3.2 times). Aggravated assault (541.3) is about 2.3 times the U.S. rate, burglary (280.1) about 1.6 times and larceny-theft (2,906.9) about 2.7 times. Reported rape (41.6) is only about 1.2 times the U.S. rate, much closer to the national figure than the other violent categories.</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in Philadelphia</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Philadelphia is one of the oldest major cities in the United States, with a dense urban core surrounded by historic
-        residential neighborhoods. Center City and the immediate downtown area see typical urban crime patterns, while neighborhoods
-        like Chestnut Hill and parts of Northwest Philadelphia tend to show stronger safety profiles due to lower density and
-        different housing stock.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Philadelphia's tight grid of historic neighborhoods means safety can change noticeably within just a few blocks, making
-        ZIP-code-level research particularly valuable for anyone evaluating a move to the city or its immediate suburbs.
-      </p>
+      <h2 class="section-h2">Every offense, compared with Pennsylvania and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>Pennsylvania rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>12,640</td><td>809.0</td><td>316.6</td><td>225.7</td><td class="down">-6.0%</td></tr>
+<tr class=""><td>Homicide</td><td>193</td><td>12.4</td><td>3.9</td><td>4.2</td><td class="down">-19.2%</td></tr>
+<tr class=""><td>Rape</td><td>650</td><td>41.6</td><td>35.5</td><td>25.7</td><td class="down">-13.0%</td></tr>
+<tr class=""><td>Robbery</td><td>3,340</td><td>213.8</td><td>44.4</td><td>42.1</td><td class="down">-13.0%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>8,457</td><td>541.3</td><td>232.8</td><td>153.7</td><td class="down">-2.0%</td></tr>
+<tr class="tot"><td>All property crime</td><td>65,336</td><td>4,181.8</td><td>1,452.6</td><td>1,301.8</td><td class="down">-5.2%</td></tr>
+<tr class=""><td>Burglary</td><td>4,377</td><td>280.1</td><td>176.2</td><td>97.9</td><td class="down">-8.4%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>45,417</td><td>2,906.9</td><td>1,096.7</td><td>1,015.0</td><td class="down">-4.2%</td></tr>
+<tr class=""><td>Vehicle theft</td><td>14,980</td><td>958.8</td><td>171.0</td><td>179.8</td><td class="down">-7.0%</td></tr>
+<tr class=""><td>Arson</td><td>562</td><td>36.0</td><td>8.8</td><td>9.1</td><td class="down">-10.2%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the Philadelphia Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (1,562,379). U.S. and Pennsylvania rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+
+      <h2 class="section-h2">Is crime in Philadelphia going down?</h2>
+      <p class="body">Yes, and the homicide decline is dramatic. Pew found Philadelphia had the steepest drop from 2023 to 2024 of the 21 high-homicide cities it examined. In the latest 12 months, homicides fell from 239 to 193 (-19.2%), robbery fell 13.0% and rape 13.0%. Violent crime overall is down 6.0% and property crime is down 5.2%. Aggravated assault, the largest violent category, fell only 2.0%.</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:97%;background:#dc2626;"></span></span><span class="bar-n">15,834</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">16,394</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:94%;background:#dc2626;"></span></span><span class="bar-n">15,387</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:87%;background:#dc2626;"></span></span><span class="bar-n">14,212</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:80%;background:#dc2626;"></span></span><span class="bar-n">13,035</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:66%;background:#d97706;"></span></span><span class="bar-n">52,140</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:86%;background:#d97706;"></span></span><span class="bar-n">68,208</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">79,431</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:90%;background:#d97706;"></span></span><span class="bar-n">71,514</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:86%;background:#d97706;"></span></span><span class="bar-n">68,065</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the Philadelphia Police Department. Reported violent crime was -8.3% in 2025 versus 2024 and -17.7% versus 2021. Reported homicides went from 575 in 2021 to 232 in 2025 (-59.7%).</p>
+      <p class="body">Violent crime peaked in 2022 and has fallen every year since, from 16,394 reported offenses in 2022 to 13,035 in 2025, a drop of about 20%. The homicide decline is steeper: the FBI figures show 575 homicides in 2021, 271 in 2024 and 232 in 2025. The Philadelphia Inquirer, using police department counts, reported 222 homicides in 2025, the fewest since 1966. The department's count is ten lower than the FBI's figure, and the data can't tell us whether that comes from classification differences or timing, but both show the same sharp decline.</p>
+      <p class="body">Local reporting suggests the trend has continued in 2026. Axios Philadelphia, citing police data, reported 101 homicides as of early August 2026, a 25% decline from the same point in 2025, with overall violent crime down 4.2% and property crime down 9.1%. Our own 12-month figures through August 2026 show a similar pattern (-6.0% violent, -5.2% property).</p>
+      <p class="body">Property crime tells a different, more complicated story. Reported property crime rose from 52,140 in 2021 to 79,431 in 2023 before falling to 68,065 in 2025, still well above where it began. Vehicle theft drove much of that: reported vehicle thefts went from 8,909 in 2021 to 23,795 in 2023, fell to 15,651 in 2024, and then ticked up to 16,012 in 2025. The latest 12 months show a 7.0% decline, but the rate is still 5.6 times the national level.</p>
+
+      <h2 class="section-h2">Philadelphia vs. New York, Baltimore, Boston and Pittsburgh</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>Philadelphia</td><td>1,562,379</td><td>809.0</td><td>4,181.8</td><td>-6.0%</td><td>27</td></tr>
+<tr class=""><td>New York</td><td>8,496,850</td><td>617.8</td><td>2,170.4</td><td>-8.0%</td><td>36</td></tr>
+<tr class=""><td>Baltimore</td><td>562,811</td><td>1,355.0</td><td>4,147.9</td><td>-7.0%</td><td>21</td></tr>
+<tr class=""><td>Boston</td><td>671,262</td><td>589.0</td><td>1,970.5</td><td>-1.3%</td><td>37</td></tr>
+<tr class=""><td>Pittsburgh</td><td>306,794</td><td>488.3</td><td>2,528.7</td><td>+4.9%</td><td>38</td></tr>
+<tr class=""><td>Newark</td><td>318,638</td><td>464.2</td><td>1,562.0</td><td>-12.0%</td><td>43</td></tr>
+<tr class="ref"><td>Pennsylvania</td><td>—</td><td>225.7</td><td>1,301.8</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">Among the Northeast cities in the table, Philadelphia has the second-highest violent crime rate and the highest property crime rate. Its violent crime rate (809) is above New York City (618), Boston (589), Pittsburgh (488) and Newark (464), but far below Baltimore (1,355). Its property crime rate (4,182) is about 1.9 times New York's (2,170) and just above Baltimore's (4,148).</p>
+      <p class="body">Comparisons between cities are only rough guides. Each department draws its boundary differently, and cities with large suburban areas inside the city limits can look safer than cities whose boundaries hug the dense urban core.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, Philadelphia reported 163 homicide clearances against 193 homicides (84%), 5,850 violent-crime clearances against 12,640 offenses (46%) and 6,410 property-crime clearances against 65,336 offenses (10%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every Philadelphia ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in Philadelphia, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the Philadelphia Police Department's jurisdiction, which is the City of Philadelphia (the city and county are the same). Suburbs such as Cheltenham, Upper Darby, Camden and Chester are separate jurisdictions with their own departments, so their crime is not in these numbers. Some campus and transit police agencies also report separately.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported. How much of it is reported to police can change from year to year, which matters most for categories like retail theft.</p>
+      <p class="body"><b>Source differences.</b> The Philadelphia Police Department's own crime statistics page uses preliminary counts that can be reclassified later, which is one reason its numbers can differ slightly from the FBI figures used here.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The Philadelphia Police Department's Crime Maps and Stats application shows recent incidents within a radius of an address, and the city's open data portal publishes incident-level Part I and Part II crime data, with addresses rounded to the hundred block. Those tools let you look at one neighborhood instead of the whole city. Crime is rarely spread evenly across a city this large, so a neighborhood's own numbers can differ a lot from the city-wide figure. Check an area's trend over several months, and visit at different times of day, before drawing a conclusion.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=19103" class="tool-link">🔎 Look up a Philadelphia ZIP code</a>
+        <a href="/weather.html" class="tool-link">⛈️ Weather</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/pennsylvania" class="tool-link">📍 Pennsylvania overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in Philadelphia</h2>
+      <details class="faq-item">
+        <summary>Is Philadelphia safe?</summary>
+        <p>Compared with the U.S. as a whole, Philadelphia has high crime rates. In the 12 months through August 2026, the Philadelphia Police Department reported 809 violent crimes and 4,182 property crimes per 100,000 residents, roughly 2.6 and 2.9 times the national rates. That gives Philadelphia a Safety Score of 27 on our scale, where 50 is the U.S. average. Crime is not spread evenly across a city this large, and violent crime has fallen each year since 2022.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in Philadelphia going down?</summary>
+        <p>Yes. In the 12 months through August 2026, violent crime fell 6.0% and property crime fell 5.2% compared with the 12 months before. Homicides fell from 239 to 193. Reported homicides were 575 in 2021 and 232 in 2025 in the FBI data, and local reporting says 2025 was the lowest year since 1966.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Philadelphia worse than Baltimore?</summary>
+        <p>On violent crime, no: Philadelphia&#x27;s rate (809 per 100,000) is well below Baltimore&#x27;s (1,355). On property crime the two are close (4,182 in Philadelphia and 4,148 in Baltimore). Both cover the same 12 months and come from each city&#x27;s police department.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Philadelphia compare with New York City?</summary>
+        <p>Philadelphia&#x27;s violent crime rate (809) is about 31% higher than New York City&#x27;s (618), and its property crime rate (4,182) is about 1.9 times New York&#x27;s (2,170).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every Philadelphia ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Philadelphia Police Department&#x27;s numbers for every Philadelphia ZIP and says so on the page. For neighborhood detail, the Philadelphia Police Department&#x27;s Crime Maps and Stats application and the city&#x27;s open data portal let you look at specific areas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do these numbers include the suburbs?</summary>
+        <p>No. They cover the Philadelphia Police Department&#x27;s jurisdiction, which is the City of Philadelphia. Suburbs such as Upper Darby and Cheltenham, and Camden across the river in New Jersey, have their own police departments.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./Pennsylvania comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, Philadelphia Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        Local trend reporting: <a href="https://www.inquirer.com/crime/crime-rate-philadelphia-2025-homicides-20260102.html" rel="noopener">Philadelphia Inquirer, fewest homicides in nearly 60 years</a>; <a href="https://www.axios.com/local/philadelphia/2026/08/04/homcides-violent-crime-property-crime-declining" rel="noopener">Axios Philadelphia, August 2026</a>; <a href="https://www.pew.org/en/research-and-analysis/articles/2025/12/15/philadelphias-homicides-at-historic-lows" rel="noopener">Pew Charitable Trusts, Philadelphia's homicides at historic lows</a>.<br>
+        Neighborhood data: <a href="https://phillypolice.com/crimestats" rel="noopener">Philadelphia Police Department, Crime Maps and Stats</a> and <a href="https://opendataphilly.org/datasets/crime-incidents" rel="noopener">OpenDataPhilly, Crime Incidents</a>.
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (Philadelphia Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

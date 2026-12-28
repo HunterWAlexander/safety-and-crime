@@ -3,160 +3,271 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>San Diego, CA ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="San Diego is the eighth largest city in the U.S. Look up safety scores and crime statistics for any San Diego ZIP code." />
-  <meta name="keywords" content="san diego zip code safety, safest neighborhoods san diego, san diego crime statistics, san diego neighborhood safety scores" />
+  <title>San Diego Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="San Diego&#x27;s violent crime rate is 388 per 100,000 residents, below Los Angeles and San Jose. Real FBI numbers through August 2026, with trends and comparisons to other California cities." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/san-diego" />
-  <meta property="og:title" content="San Diego ZIP Code Safety Scores" />
-  <meta property="og:description" content="San Diego is the eighth largest city in the U.S. Look up safety scores and crime statistics for any San Diego ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="San Diego Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="San Diego&#x27;s violent crime rate is 388 per 100,000 residents, below Los Angeles and San Jose. Real FBI numbers through August 2026, with trends and comparisons to other California cities." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is San Diego safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with other large U.S. cities, San Diego has relatively low crime, but its rates are still somewhat above the national average. In the 12 months through August 2026, the San Diego Police Department reported 388 violent crimes and 1,566 property crimes per 100,000 residents, roughly 1.2 and 1.08 times the national rates and below the California averages. That gives San Diego a Safety Score of 46 on our scale, where 50 is the U.S. average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in San Diego going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Over several years, yes. The city reports that overall crime fell 6.3% in 2025, its fourth straight annual decline. Over the latest 12 months through August 2026, though, violent crime was flat (+0.4%) and property crime was slightly up (+2.6%), with burglary and vehicle theft down and larceny-theft up. Homicides rose from 26 to 38, but from a very low base."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is San Diego safer than Los Angeles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By these measures, yes. San Diego's violent crime rate (388 per 100,000) is about 40% lower than Los Angeles's (652), and its property crime rate (1,566) is about 26% lower than Los Angeles's (2,115). Both cover the same 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did homicides go up in San Diego?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the 12 months through August 2026, the San Diego Police Department reported 38 homicides compared with 26 in the 12 months before. That is a 46% increase in percentage terms, but it is twelve additional deaths, and homicides had been falling for years before that, to 26 in calendar 2025. The data don't show why the count rose, and counts this small move a lot from period to period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every San Diego ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole San Diego Police Department's numbers for every San Diego ZIP and says so on the page. For neighborhood detail, the SDPD Neighborhood Crime Summary Dashboard lets you look at specific areas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these numbers include Chula Vista, Oceanside or Escondido?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They cover the San Diego Police Department's jurisdiction, which is the City of San Diego. Chula Vista, Oceanside, Escondido and other cities in the county have their own police departments."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;} .qf-value.amber{color:#d97706;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>San Diego, CA — ZIP Code Safety Scores</h1>
-      <p class="sub">San Diego is the eighth largest city in the U.S. Look up safety scores and crime statistics for any San Diego ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>San Diego, CA — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the San Diego Police Department: how San Diego compares with the rest of the country and with other California cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-link">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-link">Phoenix</a>
-        <a href="/philadelphia" class="city-link">Philadelphia</a>
-        <a href="/san-antonio" class="city-link">San Antonio</a>
-        <a href="/san-diego" class="city-linkactive">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-link">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link active">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92101'" style="cursor:pointer;">
-          <div class="zip-num">92101</div>
-          <div class="zip-hood">Downtown San Diego</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92103'" style="cursor:pointer;">
-          <div class="zip-num">92103</div>
-          <div class="zip-hood">Hillcrest / Mission Hills</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92104'" style="cursor:pointer;">
-          <div class="zip-num">92104</div>
-          <div class="zip-hood">North Park</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92107'" style="cursor:pointer;">
-          <div class="zip-num">92107</div>
-          <div class="zip-hood">Ocean Beach</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92108'" style="cursor:pointer;">
-          <div class="zip-num">92108</div>
-          <div class="zip-hood">Mission Valley</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92116'" style="cursor:pointer;">
-          <div class="zip-num">92116</div>
-          <div class="zip-hood">Normal Heights</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92121'" style="cursor:pointer;">
-          <div class="zip-num">92121</div>
-          <div class="zip-hood">Sorrento Valley</div>
-          <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92122'" style="cursor:pointer;">
-          <div class="zip-num">92122</div>
-          <div class="zip-hood">University City</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92130'" style="cursor:pointer;">
-          <div class="zip-num">92130</div>
-          <div class="zip-hood">Carmel Valley</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92131'" style="cursor:pointer;">
-          <div class="zip-num">92131</div>
-          <div class="zip-hood">Scripps Ranch</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value ">46 <span style="font-size:15px;">C</span></div><div class="qf-sub">Below Average · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">388</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">1,566</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value red">+0.4%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">38</div><div class="qf-sub">+46.2% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">San Diego's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the San Diego Police Department reported 5,473 violent crimes and 22,074 property crimes to the FBI. That is about 15 violent and 60 property offenses a day in a city of roughly 1.4 million people.</p>
+      <p class="body">San Diego has the lowest violent and property crime rates of the big cities we cover in detail, though that is a comparison among large cities, not a statement that crime is low. Its violent crime rate (388.3 per 100,000) is about 1.2 times the national rate (316.6) but below the California rate (411.8). Its property crime rate (1,566.2) is about 1.08 times the national rate and also below California's (1,669.4). On our Safety Score, where 50 is the U.S. average, San Diego scores 46 out of 100, a grade of C (below average).</p>
+      <p class="body">Aggravated assault is about 77% of violent crime (297.5 per 100,000, 1.3 times the U.S. rate) and is the main reason the violent rate is above the national average. Robbery (66.2) is about 1.5 times the U.S. rate, homicide (2.7) is below the national rate (3.9), and reported rape (21.9) is below the U.S. rate (35.5). On the property side, larceny-theft (1,175.3) is about 1.1 times the U.S. rate and vehicle theft (261.0) about 1.5 times, while burglary (121.2) is below the national rate (176.2).</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in San Diego</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        San Diego is known for its mild climate and high quality of life, which is reflected in generally favorable safety scores
-        across much of the city compared to other major California metros. Neighborhoods like Carmel Valley and Scripps Ranch
-        consistently show strong safety profiles, while the downtown core and areas near Mission Valley see more typical urban
-        crime patterns.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        San Diego's coastal geography and master-planned suburban communities contribute to some of the more consistent safety
-        scores among major West Coast cities, though tourist-heavy areas near the waterfront can see elevated property crime rates.
-      </p>
+      <h2 class="section-h2">Every offense, compared with California and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>California rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>5,473</td><td>388.3</td><td>316.6</td><td>411.8</td><td class="up">+0.4%</td></tr>
+<tr class=""><td>Homicide</td><td>38</td><td>2.7</td><td>3.9</td><td>3.1</td><td class="up">+46.2%</td></tr>
+<tr class=""><td>Rape</td><td>309</td><td>21.9</td><td>35.5</td><td>32.7</td><td class="down">-7.8%</td></tr>
+<tr class=""><td>Robbery</td><td>933</td><td>66.2</td><td>44.4</td><td>85.0</td><td class="up">+9.1%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>4,193</td><td>297.5</td><td>232.8</td><td>291.0</td><td class="down">-1.0%</td></tr>
+<tr class="tot"><td>All property crime</td><td>22,074</td><td>1,566.2</td><td>1,452.6</td><td>1,669.4</td><td class="up">+2.6%</td></tr>
+<tr class=""><td>Burglary</td><td>1,708</td><td>121.2</td><td>176.2</td><td>225.1</td><td class="down">-29.0%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>16,565</td><td>1,175.3</td><td>1,096.7</td><td>1,165.8</td><td class="up">+14.3%</td></tr>
+<tr class=""><td>Vehicle theft</td><td>3,679</td><td>261.0</td><td>171.0</td><td>262.6</td><td class="down">-17.9%</td></tr>
+<tr class=""><td>Arson</td><td>122</td><td>8.7</td><td>8.8</td><td>15.9</td><td class="down">-14.7%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the San Diego Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (1,409,432). U.S. and California rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+
+      <h2 class="section-h2">Is crime in San Diego going down?</h2>
+      <p class="body">The last 12 months are mixed, and several of the swings are large because of small counts or offense categories that moved in opposite directions. Violent crime is essentially flat (+0.4%) and property crime is slightly up (+2.6%). Under the surface, burglary fell 29% and vehicle theft fell 18%, while larceny-theft rose 14% and robbery rose 9%. Homicides rose from 26 to 38, a 46% increase that amounts to twelve more deaths in a city of 1.4 million people.</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:97%;background:#dc2626;"></span></span><span class="bar-n">5,793</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">5,984</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:98%;background:#dc2626;"></span></span><span class="bar-n">5,861</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:96%;background:#dc2626;"></span></span><span class="bar-n">5,761</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:89%;background:#dc2626;"></span></span><span class="bar-n">5,310</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2021</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">27,900</span></div>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:91%;background:#d97706;"></span></span><span class="bar-n">25,365</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:90%;background:#d97706;"></span></span><span class="bar-n">25,246</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:84%;background:#d97706;"></span></span><span class="bar-n">23,530</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:79%;background:#d97706;"></span></span><span class="bar-n">21,941</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the San Diego Police Department. Reported violent crime was -7.8% in 2025 versus 2024 and -8.3% versus 2021. Reported homicides went from 66 in 2021 to 26 in 2025 (-60.6%).</p>
+      <p class="body">The calendar-year picture is steadier. Reported violent crime fell from 5,984 in 2022 to 5,310 in 2025 (about 11% lower), reported property crime fell from 27,900 in 2021 to 21,941 in 2025 (about 21% lower), and vehicle theft fell from 6,797 in 2023 to 4,208 in 2025. The city's 2025 annual crime report says overall crime fell 6.3% in 2025, the fourth straight annual decrease, and that vehicle thefts and robberies were at their lowest levels in decades.</p>
+      <p class="body">Two local counts differ from the FBI's. San Diego police counted 27 murders in 2025, 25% fewer than in 2024, which is close to the FBI figure of 26. The department's broader "homicide" category had 39 offenses in 2025, including 12 traffic-related deaths, which is the figure some local news reports used. Both are correct; they just count different things, and it is a good example of why we compare direction of change across sources rather than treating any single count as exact.</p>
+      <p class="body">Reported rape is one category that rose on a calendar-year basis, from 312 in 2024 to 339 in 2025, even as it fell 7.8% in the latest 12 months compared with the 12 before. Times of San Diego reported the 2025 increase as the one exception to the city's declines in major violent crime, although the city's own broader sexual assault category, which also counts offenses such as fondling, was reported down 6.9% in 2025. Reporting rates and definitions affect this category more than any other, so the data can't tell us how much of any change reflects actual crime.</p>
+      <p class="body">San Diego moved from the FBI's older summary reporting system to incident-based (NIBRS) reporting in recent years, so the category counts across the five-year series are not always strictly comparable. The direction of the trends is reliable; small differences between individual years are less so.</p>
+
+      <h2 class="section-h2">San Diego vs. Los Angeles, San Jose, Sacramento and Long Beach</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>San Diego</td><td>1,409,432</td><td>388.3</td><td>1,566.2</td><td>+0.4%</td><td>46</td></tr>
+<tr class=""><td>Los Angeles</td><td>3,874,484</td><td>651.9</td><td>2,115.4</td><td>-4.7%</td><td>35</td></tr>
+<tr class=""><td>San Jose</td><td>994,435</td><td>458.3</td><td>2,376.1</td><td>-16.9%</td><td>40</td></tr>
+<tr class=""><td>Sacramento</td><td>538,389</td><td>666.6</td><td>2,043.5</td><td>-8.5%</td><td>35</td></tr>
+<tr class=""><td>Long Beach</td><td>447,317</td><td>539.0</td><td>2,119.5</td><td>-22.5%</td><td>38</td></tr>
+<tr class=""><td>Chula Vista</td><td>279,237</td><td>347.7</td><td>1,040.0</td><td>-3.8%</td><td>50</td></tr>
+<tr class="ref"><td>California</td><td>—</td><td>411.8</td><td>1,669.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">San Diego has a lower violent crime rate than the other big California cities in the table. Its rate (388) is about 40% below Los Angeles (652), 15% below San Jose (458), 42% below Sacramento (667) and 28% below Long Beach (539). On property crime, San Diego (1,566) is below Sacramento (2,044), Los Angeles (2,115), San Jose (2,376) and Long Beach (2,120). Chula Vista, San Diego's southern neighbor, is lower still on both measures (348 violent, 1,040 property).</p>
+      <p class="body">San Diego's homicide rate (2.7) is among the lowest of the big cities where we have a full breakdown. San Jose (2.6) and New York (2.9) are similar, and Los Angeles (5.8), Phoenix, San Antonio, Houston, Dallas and Philadelphia are all higher.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, San Diego reported 30 homicide clearances against 38 homicides (79%), 2,512 violent-crime clearances against 5,473 offenses (46%) and 1,338 property-crime clearances against 22,074 offenses (6%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every San Diego ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in San Diego, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the San Diego Police Department's jurisdiction, which is the City of San Diego. Other cities in the county, including Chula Vista, Oceanside, Escondido, El Cajon and La Mesa, have their own police departments, and the San Diego County Sheriff covers unincorporated areas and contract cities, so their crime is not in these numbers.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported. Rape figures in particular depend on definitions and reporting practices that vary between departments.</p>
+      <p class="body"><b>Small counts.</b> With only a few dozen homicides a year, a change of ten or so can show up as a double-digit percentage swing. The percentage changes in the table are accurate arithmetic, but for small categories the raw counts are a better guide.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The San Diego Police Department's Neighborhood Crime Summary Dashboard shows near real-time crime trends, categories and incident maps for the city or for an individual neighborhood, and the region's ARJIS crime mapping system covers every police agency in San Diego County. Both let you look at one area instead of the whole city. Reports are filed by where an incident happened, so tourist and nightlife districts such as downtown and the beach areas can show high counts that reflect large visiting crowds rather than the experience of residents. Check an area's trend over several months before drawing conclusions.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=92101" class="tool-link">🔎 Look up a San Diego ZIP code</a>
+        <a href="/weather.html" class="tool-link">☀️ Weather</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/california" class="tool-link">📍 California overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in San Diego</h2>
+      <details class="faq-item">
+        <summary>Is San Diego safe?</summary>
+        <p>Compared with other large U.S. cities, San Diego has relatively low crime, but its rates are still somewhat above the national average. In the 12 months through August 2026, the San Diego Police Department reported 388 violent crimes and 1,566 property crimes per 100,000 residents, roughly 1.2 and 1.08 times the national rates and below the California averages. That gives San Diego a Safety Score of 46 on our scale, where 50 is the U.S. average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in San Diego going down?</summary>
+        <p>Over several years, yes. The city reports that overall crime fell 6.3% in 2025, its fourth straight annual decline. Over the latest 12 months through August 2026, though, violent crime was flat (+0.4%) and property crime was slightly up (+2.6%), with burglary and vehicle theft down and larceny-theft up. Homicides rose from 26 to 38, but from a very low base.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is San Diego safer than Los Angeles?</summary>
+        <p>By these measures, yes. San Diego&#x27;s violent crime rate (388 per 100,000) is about 40% lower than Los Angeles&#x27;s (652), and its property crime rate (1,566) is about 26% lower than Los Angeles&#x27;s (2,115). Both cover the same 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why did homicides go up in San Diego?</summary>
+        <p>In the 12 months through August 2026, the San Diego Police Department reported 38 homicides compared with 26 in the 12 months before. That is a 46% increase in percentage terms, but it is twelve additional deaths, and homicides had been falling for years before that, to 26 in calendar 2025. The data don&#x27;t show why the count rose, and counts this small move a lot from period to period.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every San Diego ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole San Diego Police Department&#x27;s numbers for every San Diego ZIP and says so on the page. For neighborhood detail, the SDPD Neighborhood Crime Summary Dashboard lets you look at specific areas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do these numbers include Chula Vista, Oceanside or Escondido?</summary>
+        <p>No. They cover the San Diego Police Department&#x27;s jurisdiction, which is the City of San Diego. Chula Vista, Oceanside, Escondido and other cities in the county have their own police departments.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./California comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, San Diego Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        City crime reporting: <a href="https://www.sandiego.gov/sites/default/files/2026-03/2025-annual-crime-statistics-report.pdf" rel="noopener">City of San Diego, 2025 Annual Crime Statistics Report</a>; <a href="https://www.sandiego.gov/sites/default/files/2026-03/20260309-crime-reduction-streak-continues-for-city-of-san-diego.pdf" rel="noopener">City of San Diego, March 2026 announcement</a>.<br>
+        Local news: <a href="https://timesofsandiego.com/crime/2026/02/11/violent-crime-in-san-diego-is-down-with-one-exception/" rel="noopener">Times of San Diego, violent crime down with one exception</a>.<br>
+        Neighborhood data: <a href="https://www.sandiego.gov/police/data-transparency/crime-statistics/annual-crime-reports" rel="noopener">SDPD Annual Crime Reports and Neighborhood Crime Summary Dashboard</a> and the regional <a href="https://www.sandag.org/data-and-research/criminal-justice-and-public-safety/automated-regional-justice-information-system" rel="noopener">ARJIS crime mapping system</a>.
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (San Diego Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

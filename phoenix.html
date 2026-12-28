@@ -3,160 +3,269 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Phoenix, AZ ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Phoenix is the fifth largest city in the U.S. Look up safety scores and crime statistics for any Phoenix ZIP code." />
-  <meta name="keywords" content="phoenix zip code safety, safest neighborhoods phoenix, phoenix crime statistics, phoenix neighborhood safety scores" />
+  <title>Phoenix Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="Phoenix&#x27;s violent crime rate is 708 per 100,000 residents, about 2.2 times the U.S. rate, and it fell 4.2% in the last year. Real FBI numbers through August 2026, with comparisons to Tucson, Mesa and Tempe." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/phoenix" />
-  <meta property="og:title" content="Phoenix ZIP Code Safety Scores" />
-  <meta property="og:description" content="Phoenix is the fifth largest city in the U.S. Look up safety scores and crime statistics for any Phoenix ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Phoenix Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="Phoenix&#x27;s violent crime rate is 708 per 100,000 residents, about 2.2 times the U.S. rate, and it fell 4.2% in the last year. Real FBI numbers through August 2026, with comparisons to Tucson, Mesa and Tempe." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Phoenix safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with the U.S. as a whole, Phoenix has a high violent crime rate and a moderately high property crime rate. In the 12 months through August 2026, the Phoenix Police Department reported 708 violent crimes and 1,978 property crimes per 100,000 residents, roughly 2.2 and 1.4 times the national rates. That gives Phoenix a Safety Score of 34 on our scale, where 50 is the U.S. average. Crime varies a great deal by area within a city this large, and both violent and property crime have fallen since 2022."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in Phoenix going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Violent crime fell 4.2% and property crime fell 7.1% in the 12 months through August 2026 compared with the 12 months before. Reported violent crime fell from 13,515 in 2022 to 11,777 in 2025, and homicides fell from 217 to 127. Reported rape was up 3.9% in the latest 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Phoenix more dangerous than Tucson?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On violent crime, yes: Phoenix's rate (708 per 100,000) is higher than Tucson's (500). On property crime, no: Tucson's rate (2,244) is higher than Phoenix's (1,978). Both cover the same 12 months and come from each city's police department."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is car theft a problem in Phoenix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is higher than the national average but improving fast. Phoenix's vehicle theft rate was 304 per 100,000 in the 12 months through August 2026, about 1.8 times the U.S. rate. Reported vehicle thefts fell from 9,364 in 2023 to 5,933 in 2025, and fell another 22.2% in the latest 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every Phoenix ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Phoenix Police Department's numbers for every Phoenix ZIP and says so on the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these numbers include Scottsdale, Tempe or Mesa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They cover the Phoenix Police Department's jurisdiction, which is the City of Phoenix. Scottsdale, Tempe, Mesa, Glendale, Chandler and Gilbert have their own departments, and unincorporated areas are covered by the Maricopa County Sheriff's Office."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;} .qf-value.amber{color:#d97706;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Phoenix, AZ — ZIP Code Safety Scores</h1>
-      <p class="sub">Phoenix is the fifth largest city in the U.S. Look up safety scores and crime statistics for any Phoenix ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>Phoenix, AZ — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the Phoenix Police Department: how Phoenix compares with the rest of the country and with other Arizona cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-link">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-linkactive">Phoenix</a>
-        <a href="/philadelphia" class="city-link">Philadelphia</a>
-        <a href="/san-antonio" class="city-link">San Antonio</a>
-        <a href="/san-diego" class="city-link">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-link">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link active">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85001'" style="cursor:pointer;">
-          <div class="zip-num">85001</div>
-          <div class="zip-hood">Downtown Phoenix</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85004'" style="cursor:pointer;">
-          <div class="zip-num">85004</div>
-          <div class="zip-hood">Downtown / Arts District</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85012'" style="cursor:pointer;">
-          <div class="zip-num">85012</div>
-          <div class="zip-hood">Midtown Phoenix</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85016'" style="cursor:pointer;">
-          <div class="zip-num">85016</div>
-          <div class="zip-hood">Biltmore Area</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85018'" style="cursor:pointer;">
-          <div class="zip-num">85018</div>
-          <div class="zip-hood">Arcadia</div>
-          <div class="zip-score" style="color:#d97706;">40 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85032'" style="cursor:pointer;">
-          <div class="zip-num">85032</div>
-          <div class="zip-hood">Paradise Valley Village</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85048'" style="cursor:pointer;">
-          <div class="zip-num">85048</div>
-          <div class="zip-hood">Ahwatukee</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85250'" style="cursor:pointer;">
-          <div class="zip-num">85250</div>
-          <div class="zip-hood">Scottsdale</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85254'" style="cursor:pointer;">
-          <div class="zip-num">85254</div>
-          <div class="zip-hood">North Scottsdale</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=85260'" style="cursor:pointer;">
-          <div class="zip-num">85260</div>
-          <div class="zip-hood">Scottsdale North</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value red">34 <span style="font-size:15px;">D</span></div><div class="qf-sub">Poor · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">708</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">1,978</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value green">-4.2%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">116</div><div class="qf-sub">-2.5% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">Phoenix's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the Phoenix Police Department reported 11,957 violent crimes and 33,393 property crimes to the FBI. That is about 33 violent and 91 property offenses a day in a city of roughly 1.7 million people, the fifth-largest city in the country.</p>
+      <p class="body">Phoenix is a violent-crime city more than a property-crime city. Its violent crime rate (708.1 per 100,000) is about 2.2 times the national rate (316.6) and 1.8 times the Arizona rate (392.0). Its property crime rate (1,977.5) is only about 1.4 times the national rate and above the Arizona rate (1,487.8). On our Safety Score, where 50 is the U.S. average, Phoenix scores 34 out of 100, a grade of D (poor).</p>
+      <p class="body">Aggravated assault is the largest piece of violent crime, about 71% of the total, at 505.2 per 100,000 (2.2 times the U.S. rate). Robbery (132.8) is about 3.0 times the U.S. rate and homicide (6.9) about 1.8 times. Reported rape (63.2) is about 1.8 times the U.S. rate, but rape is the offense where definitions and reporting differ most between departments, so treat that comparison with caution. On the property side, vehicle theft (303.8) is about 1.8 times the U.S. rate, burglary (262.9) about 1.5 times and larceny-theft (1,400.9) about 1.3 times.</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in Phoenix</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Phoenix is the fifth-largest city in the U.S. and has experienced rapid population growth over the past two decades,
-        particularly in suburban areas like Scottsdale and the surrounding Maricopa County communities. This growth has generally
-        correlated with stronger safety scores in newer suburban developments compared to the older urban core.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        As one of the fastest-growing metro areas in the country, Phoenix continues to see new ZIP codes and developments emerge,
-        particularly in the North Scottsdale and Ahwatukee areas, which tend to show favorable safety profiles due to planned
-        community design and lower density compared to the central city.
-      </p>
+      <h2 class="section-h2">Every offense, compared with Arizona and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>Arizona rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>11,957</td><td>708.1</td><td>316.6</td><td>392.0</td><td class="down">-4.2%</td></tr>
+<tr class=""><td>Homicide</td><td>116</td><td>6.9</td><td>3.9</td><td>4.5</td><td class="down">-2.5%</td></tr>
+<tr class=""><td>Rape</td><td>1,068</td><td>63.2</td><td>35.5</td><td>40.8</td><td class="up">+3.9%</td></tr>
+<tr class=""><td>Robbery</td><td>2,242</td><td>132.8</td><td>44.4</td><td>50.8</td><td class="down">-18.3%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>8,531</td><td>505.2</td><td>232.8</td><td>295.9</td><td class="down">-0.7%</td></tr>
+<tr class="tot"><td>All property crime</td><td>33,393</td><td>1,977.5</td><td>1,452.6</td><td>1,487.8</td><td class="down">-7.1%</td></tr>
+<tr class=""><td>Burglary</td><td>4,440</td><td>262.9</td><td>176.2</td><td>164.4</td><td class="down">-4.8%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>23,657</td><td>1,400.9</td><td>1,096.7</td><td>1,159.2</td><td class="down">-3.5%</td></tr>
+<tr class=""><td>Vehicle theft</td><td>5,130</td><td>303.8</td><td>171.0</td><td>156.6</td><td class="down">-22.2%</td></tr>
+<tr class=""><td>Arson</td><td>166</td><td>9.8</td><td>8.8</td><td>7.6</td><td class="down">-7.8%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the Phoenix Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (1,688,662). U.S. and Arizona rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+
+      <h2 class="section-h2">Is crime in Phoenix going down?</h2>
+      <p class="body">Mostly yes. Violent crime reported in the latest 12 months is 4.2% below the 12 months before, with robbery down 18.3% and aggravated assault roughly flat (-0.7%). Property crime is down 7.1%, led by a 22.2% drop in vehicle theft. Homicides barely moved (119 to 116), and reported rape rose 3.9%.</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">13,515</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:96%;background:#dc2626;"></span></span><span class="bar-n">13,033</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:98%;background:#dc2626;"></span></span><span class="bar-n">13,296</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:87%;background:#dc2626;"></span></span><span class="bar-n">11,777</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">47,787</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:87%;background:#d97706;"></span></span><span class="bar-n">41,432</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:81%;background:#d97706;"></span></span><span class="bar-n">38,892</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:73%;background:#d97706;"></span></span><span class="bar-n">34,665</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the Phoenix Police Department. Reported violent crime was -11.4% in 2025 versus 2024 and -12.9% versus 2022. Reported homicides went from 217 in 2022 to 127 in 2025 (-41.5%).</p>
+      <p class="body">The FBI data we have for Phoenix covers full calendar years from 2022, and 2022 was the high point. Reported violent crime fell from 13,515 in 2022 to 11,777 in 2025 (about 13% lower), and homicides fell from 217 to 127. Reported property crime fell by about 27% over the same stretch. Vehicle theft rose to 9,364 in 2023 before falling to 5,933 in 2025.</p>
+      <p class="body">Local reporting lines up with this. AZFamily, citing Phoenix police data, reported 84 homicide cases from January through September 2025, compared with 111 in the same months of 2024 and 137 in 2023. Arizona's Department of Public Safety crime statistics site shows 11,765 violent crime cases for Phoenix PD in 2025, 11.5% fewer than in 2024, which is within a few cases of the 11,777 in our FBI figures. Axios, citing the Major Cities Chiefs Association, reported 59 homicides in the first half of 2025 against 66 a year earlier.</p>
+      <p class="body">One caution about the longer view: homicide counts in the FBI data (for example 127 in 2025) can differ from counts the police department announces, because departments and the FBI classify some deaths differently. Use the direction of change, not the exact count, when comparing sources.</p>
+
+      <h2 class="section-h2">Phoenix vs. Tucson and the Phoenix suburbs</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>Phoenix</td><td>1,688,662</td><td>708.1</td><td>1,977.5</td><td>-4.2%</td><td>34</td></tr>
+<tr class=""><td>Tucson</td><td>556,898</td><td>499.7</td><td>2,243.9</td><td>+18.9%</td><td>39</td></tr>
+<tr class=""><td>Mesa</td><td>519,990</td><td>433.7</td><td>1,154.3</td><td>-1.8%</td><td>46</td></tr>
+<tr class=""><td>Tempe</td><td>191,348</td><td>408.2</td><td>2,802.2</td><td>-3.5%</td><td>40</td></tr>
+<tr class=""><td>Scottsdale</td><td>247,258</td><td>172.3</td><td>1,633.5</td><td>-0.5%</td><td>58</td></tr>
+<tr class=""><td>Gilbert</td><td>293,851</td><td>115.7</td><td>817.1</td><td>-6.8%</td><td>70</td></tr>
+<tr class=""><td>Chandler</td><td>282,191</td><td>114.8</td><td>1,129.4</td><td>-9.5%</td><td>67</td></tr>
+<tr class="ref"><td>Arizona</td><td>—</td><td>392.0</td><td>1,487.8</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">Phoenix's violent crime rate (708) is higher than every Arizona city in the table. Tucson (500) is the nearest, about 29% lower, followed by Mesa (434) and Tempe (408). Scottsdale (172), Gilbert (116) and Chandler (115) are far lower. Property crime tells a different story: Phoenix (1,978) is below Tucson (2,244) and Tempe (2,802) and above Mesa (1,154), Scottsdale, Chandler and Gilbert.</p>
+      <p class="body">These cities are all part of one metro area, but each has its own police department and its own boundaries. A suburb's low rate describes that suburb, not the Phoenix address you might drive to in 20 minutes, and the cities differ in how much of their land is dense, commercial or industrial.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, Phoenix reported 74 homicide clearances against 116 homicides (64%), 3,531 violent-crime clearances against 11,957 offenses (30%) and 3,464 property-crime clearances against 33,393 offenses (10%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every Phoenix ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in Phoenix, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the Phoenix Police Department's jurisdiction, which is the City of Phoenix. Mesa, Tempe, Scottsdale, Glendale, Chandler and Gilbert are separate cities with their own departments, and unincorporated parts of Maricopa County are covered by the Maricopa County Sheriff's Office, so none of their crime is in these numbers, even for addresses that carry a Phoenix mailing address.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported. Rape figures in particular depend on definitions and reporting practices that vary between departments.</p>
+      <p class="body"><b>Years covered.</b> The FBI's full-year figures for Phoenix in our data begin in 2022, so the charts show four years instead of five, and the long-run comparison starts at the 2022 peak.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The Phoenix Police Department posts monthly crime statistics, including a NIBRS agency overview, on the city's website, and Arizona's Department of Public Safety runs a statewide crime statistics site that can be filtered by agency and year. Neither breaks the city down into the ZIP-level scores that other sites advertise. Reports are filed by where an incident happened, so busy commercial corridors can look worse than quiet residential blocks nearby. Phoenix also has hazards that aren't crime, especially extreme summer heat and monsoon storms; our weather tool covers current conditions.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=85004" class="tool-link">🔎 Look up a Phoenix ZIP code</a>
+        <a href="/weather.html" class="tool-link">☀️ Weather</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/arizona" class="tool-link">📍 Arizona overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in Phoenix</h2>
+      <details class="faq-item">
+        <summary>Is Phoenix safe?</summary>
+        <p>Compared with the U.S. as a whole, Phoenix has a high violent crime rate and a moderately high property crime rate. In the 12 months through August 2026, the Phoenix Police Department reported 708 violent crimes and 1,978 property crimes per 100,000 residents, roughly 2.2 and 1.4 times the national rates. That gives Phoenix a Safety Score of 34 on our scale, where 50 is the U.S. average. Crime varies a great deal by area within a city this large, and both violent and property crime have fallen since 2022.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in Phoenix going down?</summary>
+        <p>Yes. Violent crime fell 4.2% and property crime fell 7.1% in the 12 months through August 2026 compared with the 12 months before. Reported violent crime fell from 13,515 in 2022 to 11,777 in 2025, and homicides fell from 217 to 127. Reported rape was up 3.9% in the latest 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Phoenix more dangerous than Tucson?</summary>
+        <p>On violent crime, yes: Phoenix&#x27;s rate (708 per 100,000) is higher than Tucson&#x27;s (500). On property crime, no: Tucson&#x27;s rate (2,244) is higher than Phoenix&#x27;s (1,978). Both cover the same 12 months and come from each city&#x27;s police department.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is car theft a problem in Phoenix?</summary>
+        <p>It is higher than the national average but improving fast. Phoenix&#x27;s vehicle theft rate was 304 per 100,000 in the 12 months through August 2026, about 1.8 times the U.S. rate. Reported vehicle thefts fell from 9,364 in 2023 to 5,933 in 2025, and fell another 22.2% in the latest 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every Phoenix ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Phoenix Police Department&#x27;s numbers for every Phoenix ZIP and says so on the page.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do these numbers include Scottsdale, Tempe or Mesa?</summary>
+        <p>No. They cover the Phoenix Police Department&#x27;s jurisdiction, which is the City of Phoenix. Scottsdale, Tempe, Mesa, Glendale, Chandler and Gilbert have their own departments, and unincorporated areas are covered by the Maricopa County Sheriff&#x27;s Office.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./Arizona comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, Phoenix Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        Local trend reporting: <a href="https://www.azfamily.com/2026/01/01/phoenix-police-data-show-homicides-violent-crime-down-heading-into-2026/" rel="noopener">AZFamily, Phoenix police data on homicides and violent crime</a>; <a href="https://www.axios.com/local/phoenix/2025/08/08/arizona-violent-crime-decline-2024-fbi" rel="noopener">Axios Phoenix, Arizona violent crime decline</a>.<br>
+        State crime statistics: <a href="https://azcrimestatistics.azdps.gov/tops/report/violent-crimes/phoenix-pd/2025/pdf" rel="noopener">Arizona Department of Public Safety, Phoenix PD violent crime 2025</a>.<br>
+        Department statistics: <a href="https://www.phoenix.gov/content/dam/phoenix/policesite/documents/crime-stats-and-maps/2026-nibrs-stats/July%202026%20NIBRS%20Agency%20Crime%20Overview_upd.pdf" rel="noopener">Phoenix Police Department, NIBRS Agency Crime Overview (July 2026)</a>.
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (Phoenix Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
