@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>New York ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="New York is one of the most populous states. Look up safety scores and crime statistics for ZIP codes across New York including NYC, Buffalo, and Albany." />
+  <title>New York Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="New York State crime rates from FBI data for New York City, Upstate cities and suburbs, with comparison to the U.S. and notes on regional hazards." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/new-york-state" />
-  <meta property="og:title" content="New York ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="New York is one of the most populous states. Look up safety scores and crime statistics for ZIP codes across New York including NYC, Buffalo, and Albany." />
+  <meta property="og:title" content="New York Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="New York State crime rates from FBI data for New York City, Upstate cities and suburbs, with comparison to the U.S. and notes on regional hazards." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is New York State safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Safety varies drastically between New York City's five boroughs and the state's much less dense upstate regions like Buffalo, Albany, and the Hudson Valley. Treating New York as a single unit doesn't tell you much — look up specific ZIP codes for a real comparison."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's the safest area of New York State?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the ZIP-level data in this tool, upstate residential neighborhoods and outer-borough areas farther from Manhattan's dense commercial core tend to show stronger scores than the city center, though it still varies block by block."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Buffalo really get that much snow?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Buffalo sits downwind of Lake Erie and regularly sees intense lake-effect snowstorms that can drop feet of snow in a single event — a very different climate reality than NYC or Long Island face."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is New York State expensive to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It depends heavily on where. Manhattan and its downstate suburbs like Long Island and Westchester are among the most expensive housing markets in the country with correspondingly high property taxes, while much of upstate New York is significantly more affordable."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is New York State safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, New York is above the national average for both violent crime (379.7 vs. 316.6 per 100,000 residents) and property crime (1,622 vs. 1,453), for the 12 months through August 2026. The picture differs a lot between New York City, Upstate cities and suburbs, so look at the specific place."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Is New York City safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New York City scores 36 out of 100 on our scale, with 618 violent crimes per 100,000 residents, about double the national rate, and its violent crime appears to have fallen in the latest FBI data, though a problem with rape counts in that feed distorts the exact change. See the New York City page for details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Upstate New York cities safer than New York City?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on the FBI data. Albany, Buffalo, Syracuse, Schenectady and Rochester all have violent crime rates near or above New York City's per resident, and their property crime rates are higher. Suburban towns such as Greenburgh and Irondequoit run well below the national average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which New York towns have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Greenburgh (48 violent per 100,000), Irondequoit (110), New Rochelle (127) and Amherst (143) have the lowest violent crime rates. Our New York dataset covers only 15 agencies, so many low-crime suburbs are not listed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does New York flood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flooding is a real risk in coastal and low-lying parts of New York City and Long Island, along rivers statewide after heavy rain or snowmelt, and in the Hudson Valley during remnants of tropical storms. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>New York — ZIP Code Safety Scores</h1>
-      <p class="sub">New York is one of the most populous states. Look up safety scores and crime statistics for ZIP codes across New York including NYC, Buffalo, and Albany. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>New York — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for New York City, Upstate cities and suburban towns, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,197 +139,83 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link active">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;"><a href="/new-york" style="color:var(--green);text-decoration:none;">New York City</a></div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10001'">
-          <div class="zip-num">10001</div>
-          <div class="zip-hood">Chelsea</div>
-          <div class="zip-score" style="color:#d97706;">42 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=10007'">
-          <div class="zip-num">10007</div>
-          <div class="zip-hood">Financial District</div>
-          <div class="zip-score" style="color:#dc2626;">38 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=10012'">
-          <div class="zip-num">10012</div>
-          <div class="zip-hood">SoHo</div>
-          <div class="zip-score" style="color:#dc2626;">34 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=10021'">
-          <div class="zip-num">10021</div>
-          <div class="zip-hood">Upper East Side</div>
-          <div class="zip-score" style="color:#dc2626;">33 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=10128'">
-          <div class="zip-num">10128</div>
-          <div class="zip-hood">Upper East Side</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Brooklyn</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11201'">
-          <div class="zip-num">11201</div>
-          <div class="zip-hood">Brooklyn Heights</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11215'">
-          <div class="zip-num">11215</div>
-          <div class="zip-hood">Park Slope</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11217'">
-          <div class="zip-num">11217</div>
-          <div class="zip-hood">Gowanus</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11225'">
-          <div class="zip-num">11225</div>
-          <div class="zip-hood">Prospect Lefferts</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=11238'">
-          <div class="zip-num">11238</div>
-          <div class="zip-hood">Prospect Heights</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Buffalo</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=14201'">
-          <div class="zip-num">14201</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=14202'">
-          <div class="zip-num">14202</div>
-          <div class="zip-hood">Downtown Buffalo</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=14209'">
-          <div class="zip-num">14209</div>
-          <div class="zip-hood">Elmwood Village</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=14214'">
-          <div class="zip-num">14214</div>
-          <div class="zip-hood">University Heights</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=14222'">
-          <div class="zip-num">14222</div>
-          <div class="zip-hood">Allentown</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Albany</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=12202'">
-          <div class="zip-num">12202</div>
-          <div class="zip-hood">Downtown Albany</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=12203'">
-          <div class="zip-num">12203</div>
-          <div class="zip-hood">Pine Hills</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=12204'">
-          <div class="zip-num">12204</div>
-          <div class="zip-hood">Arbor Hill</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=12206'">
-          <div class="zip-num">12206</div>
-          <div class="zip-hood">Center Square</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=12208'">
-          <div class="zip-num">12208</div>
-          <div class="zip-hood">Pine Hills West</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-
       <div class="quick-facts">
-        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~19.5 million</div></div>
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~19.6 million</div></div>
         <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Albany</div></div>
         <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">New York City</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes</div></div>
-        <div class="qf-item"><div class="qf-label">Lake-Effect Snow Season</div><div class="qf-value">Nov – Mar (Buffalo area)</div></div>
-        <div class="qf-item"><div class="qf-label">Coastal Storm Season</div><div class="qf-value">Jun – Nov (NYC/Long Island)</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Progressive</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Nov – Mar (lake-effect snow)</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Hazards</div><div class="qf-value">Nor'easters, storm surge</div></div>
       </div>
-
-      <h2 class="section-h2">About Safety Research in New York State</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">New York State is anchored by New York City but also includes diverse upstate regions like Buffalo, Albany, and the Hudson Valley, each with very different safety profiles. NYC's five boroughs see significant variation between dense Manhattan ZIP codes and more residential areas in the outer boroughs, while upstate cities like Buffalo and Albany tend to show patterns more typical of mid-sized Rust Belt cities.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">New York's population density is among the highest of any state, concentrated heavily in the NYC metro area, which means ZIP-code-level research is especially valuable given how much safety can vary within just a few blocks in the city. Upstate New York generally sees lower population density and correspondingly different crime patterns compared to the five boroughs.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Climate risk splits sharply along the same downstate/upstate line as everything else. Western New York, especially Buffalo, sits downwind of Lake Erie and regularly sees intense lake-effect snowstorms that can dump feet of snow in a single event — a very different reality than NYC or Long Island, where the bigger seasonal concern is coastal storms and, in years like 2012 with Hurricane Sandy, direct flooding.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Cost of living follows the same divide. Manhattan and its downstate suburbs — Long Island, Westchester — are among the most expensive housing markets in the country, with property taxes to match. Much of upstate New York is significantly more affordable, which is worth factoring in alongside safety scores if you're comparing where in the state actually makes sense. Our income calculator breaks down what you'd need to earn for a specific ZIP code rather than a statewide average.</p>
-
-      <h2 class="section-h2">New York by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>NYC Metro &amp; Long Island</h4>
-          <p>The most expensive and densest part of the state, with real coastal flood exposure — Hurricane Sandy flooded parts of all five boroughs in 2012. Safety and cost of living both vary block by block.</p>
-        </div>
-        <div class="region-card">
-          <h4>Hudson Valley</h4>
-          <p>A mix of suburban and rural character between NYC and the Capital Region. River flooding is a more relevant hazard here than coastal storm surge.</p>
-        </div>
-        <div class="region-card">
-          <h4>Capital Region (Albany)</h4>
-          <p>Anchored by state government employment, with a more moderate cost of living than downstate. Safety patterns closer to a typical mid-sized Northeast city.</p>
-        </div>
-        <div class="region-card">
-          <h4>Western NY (Buffalo)</h4>
-          <p>Lake-effect snow off Lake Erie is the defining seasonal hazard, sometimes dropping feet of snow in a single storm. Housing costs run well below the state average.</p>
-        </div>
-      </div>
-
-      <h2 class="section-h2">Check Hazard &amp; Cost Data Across New York</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">These jump straight into weather, flood, and income data for major NY metros. Swap the ZIP for your own once you're on the tool page.</p>
+      <h2 class="section-h2">Crime in New York: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put New York at 379.7 violent crimes per 100,000 residents (about 20% above the national rate of 316.6) and 1,622.2 property crimes per 100,000 (about 12% above the national 1,452.6).</p>
+      <p class="body">New York runs above the national average on both measures, but a large share of the state's population lives in New York City, so the state figures are heavily influenced by it. Outside the city, the picture splits: Upstate cities such as Buffalo, Syracuse, Albany and Schenectady have violent crime rates roughly twice the national figure, while several Westchester and Rochester-area suburbs in our data, such as Greenburgh, New Rochelle and Irondequoit, run well below it. Not every suburb does: Mount Vernon and Hempstead are above the national violent rate.</p>
+      <h2 class="section-h2">New York's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td><a href="/new-york">New York</a></td><td>8,496,850</td><td>617.8</td><td>2,170.4</td><td class="down">-8.0%</td><td>36</td></tr>
+<tr><td>Buffalo</td><td>276,384</td><td>681.7</td><td>3,325.8</td><td class="down">-9.1%</td><td>32</td></tr>
+<tr><td>Yonkers</td><td>211,056</td><td>253.0</td><td>802.2</td><td class="down">-15.5%</td><td>58</td></tr>
+<tr><td>Rochester</td><td>206,391</td><td>593.5</td><td>2,569.4</td><td class="up">+2.7%</td><td>35</td></tr>
+<tr><td>Syracuse</td><td>145,890</td><td>613.5</td><td>3,279.9</td><td class="down">-4.0%</td><td>33</td></tr>
+<tr><td>Amherst</td><td>125,750</td><td>143.1</td><td>2,049.3</td><td class="up">+4.7%</td><td>57</td></tr>
+<tr><td>Albany</td><td>102,009</td><td>806.8</td><td>2,756.6</td><td class="down">-3.1%</td><td>30</td></tr>
+<tr><td>New Rochelle</td><td>86,892</td><td>126.6</td><td>1,200.3</td><td class="down">-25.7%</td><td>65</td></tr>
+<tr><td>Cheektowaga</td><td>79,099</td><td>235.1</td><td>2,797.8</td><td class="up">+6.3%</td><td>48</td></tr>
+<tr><td>Mount Vernon</td><td>71,615</td><td>428.7</td><td>1,475.9</td><td class="down">-12.0%</td><td>44</td></tr>
+<tr><td>Schenectady</td><td>69,786</td><td>685.0</td><td>2,659.6</td><td class="down">-5.5%</td><td>33</td></tr>
+<tr><td>Utica</td><td>63,288</td><td>382.4</td><td>2,769.9</td><td class="down">-24.6%</td><td>41</td></tr>
+<tr><td>Hempstead</td><td>59,748</td><td>336.4</td><td>701.3</td><td class="down">-27.2%</td><td>53</td></tr>
+<tr><td>Irondequoit</td><td>50,240</td><td>109.5</td><td>1,289.8</td><td class="down">-22.5%</td><td>66</td></tr>
+<tr><td>Greenburgh</td><td>45,391</td><td>48.5</td><td>982.6</td><td class="down">-26.7%</td><td>76</td></tr>
+<tr class="ref"><td>New York (statewide)</td><td>—</td><td>379.7</td><td>1,622.2</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Buffalo (through June 2026) runs slightly earlier than the rest.</p>
+      <h2 class="section-h2">New York City, Upstate Cities and Suburbs</h2>
+      <p class="body">New York City (618 violent per 100,000, score 36) is not the highest-crime city in the state on a per-resident basis. Albany (807), Schenectady (685), Buffalo (682), Syracuse (614) and Rochester (594) all have violent crime rates near or above the city's, and Buffalo and Syracuse have property crime rates above 3,200 per 100,000 against about 2,170 in New York City. See our <a href="/new-york" style="color:var(--green);">New York City page</a> for a full breakdown, including a data problem with rape counts in the FBI feed.</p>
+      <p class="body">The lowest rates in the table belong to suburbs: Greenburgh (48), Irondequoit (110), New Rochelle (127) and Amherst (143) per 100,000 residents.</p>
+      <p class="body">Our New York dataset is small: 15 agencies, including New York City. Many Long Island and Hudson Valley departments are not in it yet, so this table shows a selection of cities and towns, not the whole state.</p>
+      <h2 class="section-h2">About Safety Research in New York</h2>
+      <p class="body">New York State is really several places. New York City has by far the largest population and the best public transit, with crime patterns that differ sharply by borough and neighborhood. Upstate cities are older industrial cities with population loss and concentrated poverty, and they show up in the FBI data with higher rates. Long Island and Westchester are mostly suburban and have much lower recorded crime, but also much higher housing costs and property taxes.</p>
+      <p class="body">Natural hazards differ by region. Lake-effect snow hits the areas east of Lakes Erie and Ontario, including Buffalo and Syracuse, nor'easters and coastal flooding affect the New York City area and Long Island, and heavy rain from tropical storm remnants can cause river flooding statewide. New York has a progressive state income tax, plus a city income tax for New York City residents, and property taxes that are among the highest in the country in many suburban counties.</p>
+      <h2 class="section-h2">Check Hazard Data for New York</h2>
       <div class="tool-links">
         <a href="/weather.html?zip=10001" class="tool-link">🌦️ NYC Weather &amp; Alerts</a>
-        <a href="/weather.html?zip=14202" class="tool-link">❄️ Buffalo Weather &amp; Snow Alerts</a>
-        <a href="/flood.html?zip=10007" class="tool-link">🌊 Lower Manhattan Flood Risk</a>
+        <a href="/flood.html?zip=10001" class="tool-link">🌊 NYC Flood Risk</a>
+        <a href="/weather.html?zip=14202" class="tool-link">❄️ Buffalo Weather &amp; Snow</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
-        <a href="/new-york" class="tool-link">🏙️ Full NYC Borough Breakdown</a>
       </div>
 
-      <h2 class="section-h2">Common Questions About Safety in New York State</h2>
+      <h2 class="section-h2">Common Questions About Safety in New York</h2>
       <details class="faq-item">
         <summary>Is New York State safe to live in?</summary>
-        <p>Safety varies drastically between New York City's five boroughs and the state's much less dense upstate regions like Buffalo, Albany, and the Hudson Valley. Treating New York as a single unit doesn't tell you much — look up specific ZIP codes for a real comparison.</p>
+        <p>Statewide, New York is above the national average for both violent crime (379.7 vs. 316.6 per 100,000 residents) and property crime (1,622 vs. 1,453), for the 12 months through August 2026. The picture differs a lot between New York City, Upstate cities and suburbs, so look at the specific place.</p>
       </details>
       <details class="faq-item">
-        <summary>What's the safest area of New York State?</summary>
-        <p>Based on the ZIP-level data in this tool, upstate residential neighborhoods and outer-borough areas farther from Manhattan's dense commercial core tend to show stronger scores than the city center, though it still varies block by block.</p>
+        <summary>Is New York City safe?</summary>
+        <p>New York City scores 36 out of 100 on our scale, with 618 violent crimes per 100,000 residents, about double the national rate, and its violent crime appears to have fallen in the latest FBI data, though a problem with rape counts in that feed distorts the exact change. See the New York City page for details.</p>
       </details>
       <details class="faq-item">
-        <summary>Does Buffalo really get that much snow?</summary>
-        <p>Yes. Buffalo sits downwind of Lake Erie and regularly sees intense lake-effect snowstorms that can drop feet of snow in a single event — a very different climate reality than NYC or Long Island face.</p>
+        <summary>Are Upstate New York cities safer than New York City?</summary>
+        <p>Not on the FBI data. Albany, Buffalo, Syracuse, Schenectady and Rochester all have violent crime rates near or above New York City&#x27;s per resident, and their property crime rates are higher. Suburban towns such as Greenburgh and Irondequoit run well below the national average.</p>
       </details>
       <details class="faq-item">
-        <summary>Is New York State expensive to live in?</summary>
-        <p>It depends heavily on where. Manhattan and its downstate suburbs like Long Island and Westchester are among the most expensive housing markets in the country with correspondingly high property taxes, while much of upstate New York is significantly more affordable.</p>
+        <summary>Which New York towns have the lowest crime?</summary>
+        <p>In our data, Greenburgh (48 violent per 100,000), Irondequoit (110), New Rochelle (127) and Amherst (143) have the lowest violent crime rates. Our New York dataset covers only 15 agencies, so many low-crime suburbs are not listed.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does New York flood?</summary>
+        <p>Flooding is a real risk in coastal and low-lying parts of New York City and Long Island, along rivers statewide after heavy rain or snowmelt, and in the Hudson Valley during remnants of tropical storms. Check the flood tool for a specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

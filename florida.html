@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Florida ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="Florida is the third most populous state. Look up safety scores and crime statistics for ZIP codes across Florida including Miami, Orlando, and Tampa." />
+  <title>Florida Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Florida crime rates from FBI data for its 20 largest cities, with statewide comparison to the U.S., big-city vs. suburb patterns, and hurricane and flood notes." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/florida" />
-  <meta property="og:title" content="Florida ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="Florida is the third most populous state. Look up safety scores and crime statistics for ZIP codes across Florida including Miami, Orlando, and Tampa." />
+  <meta property="og:title" content="Florida Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Florida crime rates from FBI data for its 20 largest cities, with statewide comparison to the U.S., big-city vs. suburb patterns, and hurricane and flood notes." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is Florida safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Florida covers everything from dense tourist-heavy urban cores to quiet retirement communities, so a statewide answer doesn't tell you much. Look up your specific ZIP code, and factor in hurricane exposure alongside crime data since both vary a lot depending on where in the state you land."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What part of Florida has the lowest crime?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the ZIP-level data in this tool, newer planned communities away from tourist and entertainment districts, especially in Central Florida, tend to show stronger safety scores than dense downtown areas like Downtown Miami or Brickell."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "When is hurricane season in Florida?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Atlantic hurricane season runs June through November, with the peak typically in August and September. Coastal metros like Miami and Tampa face the most direct storm surge risk, though inland areas like Orlando can still see serious wind and flooding impacts from a storm's path."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Florida homeowners insurance really that expensive?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For many Florida homeowners, yes. Repeated hurricane losses and rising litigation costs pushed several private insurers to stop writing new policies or leave the state entirely in recent years, leaving the state-backed Citizens Property Insurance as a fallback for many homeowners in high-risk areas."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Florida safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Florida is below the national average for both violent crime (273.6 vs. 316.6 per 100,000 residents) and property crime (1,112 vs. 1,453), for the 12 months through August 2026. Rates vary a lot by city, so look at the specific city. Hurricane and flood exposure are often a bigger factor than crime."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Which Florida cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among Florida cities with more than 100,000 residents in our data, the lowest violent crime rates belong to Boca Raton (105), Miramar (127), Port Saint Lucie (128), Coral Springs (142), Hialeah (146) per 100,000 residents. Doral and Port St. Lucie also score in the 70s on our 0–100 scale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Miami safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Miami's violent crime rate (341 per 100,000) is a little above the national average (317) and its property rate (2,132) is above the national figure as well. Its safety score is 46. Suburbs such as Hialeah, Doral and Miramar score much higher."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Florida have a state income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Florida has no state income tax on wages, but homeowners and flood insurance, and in some places HOA fees, are high. Property taxes vary by county."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is hurricane season in Florida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Atlantic hurricane season runs June 1 through November 30, with activity usually peaking from August through October. Check the weather and flood tools for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Florida — ZIP Code Safety Scores</h1>
-      <p class="sub">Florida is the third most populous state. Look up safety scores and crime statistics for ZIP codes across Florida including Miami, Orlando, and Tampa. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>Florida — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Florida's largest cities, compared with the state and the U.S., plus the hurricane and flood risks that shape life in the state. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,197 +139,91 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link active">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Miami</div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=33101'">
-          <div class="zip-num">33101</div>
-          <div class="zip-hood">Downtown Miami</div>
-          <div class="zip-score" style="color:#dc2626;">38 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33109'">
-          <div class="zip-num">33109</div>
-          <div class="zip-hood">Miami Beach</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=33131'">
-          <div class="zip-num">33131</div>
-          <div class="zip-hood">Brickell</div>
-          <div class="zip-score" style="color:#dc2626;">33 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33133'">
-          <div class="zip-num">33133</div>
-          <div class="zip-hood">Coconut Grove</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33146'">
-          <div class="zip-num">33146</div>
-          <div class="zip-hood">Coral Gables</div>
-          <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Orlando</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32801'">
-          <div class="zip-num">32801</div>
-          <div class="zip-hood">Downtown Orlando</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32803'">
-          <div class="zip-num">32803</div>
-          <div class="zip-hood">Colonialtown</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32804'">
-          <div class="zip-num">32804</div>
-          <div class="zip-hood">College Park</div>
-          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32806'">
-          <div class="zip-num">32806</div>
-          <div class="zip-hood">SoDo</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32836'">
-          <div class="zip-num">32836</div>
-          <div class="zip-hood">Dr. Phillips</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Tampa</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33601'">
-          <div class="zip-num">33601</div>
-          <div class="zip-hood">Downtown Tampa</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33606'">
-          <div class="zip-num">33606</div>
-          <div class="zip-hood">Hyde Park</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33609'">
-          <div class="zip-num">33609</div>
-          <div class="zip-hood">South Tampa</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33611'">
-          <div class="zip-num">33611</div>
-          <div class="zip-hood">Bayshore</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=33629'">
-          <div class="zip-num">33629</div>
-          <div class="zip-hood">Palma Ceia</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Jacksonville</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32202'">
-          <div class="zip-num">32202</div>
-          <div class="zip-hood">Downtown Jax</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32205'">
-          <div class="zip-num">32205</div>
-          <div class="zip-hood">Avondale</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32207'">
-          <div class="zip-num">32207</div>
-          <div class="zip-hood">San Marco</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32217'">
-          <div class="zip-num">32217</div>
-          <div class="zip-hood">Mandarin</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=32256'">
-          <div class="zip-num">32256</div>
-          <div class="zip-hood">Southside</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-
       <div class="quick-facts">
         <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~23 million</div></div>
         <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Tallahassee</div></div>
         <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Jacksonville</div></div>
         <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">None</div></div>
         <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov</div></div>
-        <div class="qf-item"><div class="qf-label">Homeowners Insurance</div><div class="qf-value">Among highest in U.S.</div></div>
+        <div class="qf-item"><div class="qf-label">Flood Exposure</div><div class="qf-value">Coastal and inland</div></div>
       </div>
-
+      <h2 class="section-h2">Crime in Florida: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Florida at 273.6 violent crimes per 100,000 residents (about 14% below the national rate of 316.6) and 1,111.5 property crimes per 100,000 (about 23% below the national 1,452.6).</p>
+      <p class="body">Florida runs below the national average on both measures: violent crime about 14% below and property crime about 23% below. Cities vary a lot, from some of the lowest rates in the Southeast in the Miami and Broward suburbs to some of the highest in college and downtown cities.</p>
+      <h2 class="section-h2">Florida's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Jacksonville</td><td>1,008,920</td><td>528.7</td><td>2,158.9</td><td class="up">+3.7%</td><td>38</td></tr>
+<tr><td>Miami</td><td>498,792</td><td>341.0</td><td>2,131.8</td><td class="down">-12.4%</td><td>46</td></tr>
+<tr><td>Tampa</td><td>421,313</td><td>313.8</td><td>872.0</td><td class="down">-11.8%</td><td>53</td></tr>
+<tr><td>Port Saint Lucie</td><td>273,427</td><td>128.0</td><td>576.4</td><td class="up">+9.4%</td><td>71</td></tr>
+<tr><td>Hialeah</td><td>238,769</td><td>146.2</td><td>1,352.4</td><td class="down">-9.8%</td><td>62</td></tr>
+<tr><td>Tallahassee</td><td>206,918</td><td>633.6</td><td>2,454.6</td><td class="up">+1.0%</td><td>34</td></tr>
+<tr><td>Fort Lauderdale</td><td>191,199</td><td>651.7</td><td>2,733.8</td><td class="down">-3.3%</td><td>33</td></tr>
+<tr><td>Gainesville</td><td>150,376</td><td>619.8</td><td>1,560.1</td><td class="down">-3.6%</td><td>37</td></tr>
+<tr><td>Miramar</td><td>144,398</td><td>126.7</td><td>603.9</td><td class="up">+19.6%</td><td>71</td></tr>
+<tr><td>Coral Springs</td><td>141,436</td><td>142.1</td><td>724.0</td><td class="up">+28.0%</td><td>68</td></tr>
+<tr><td>West Palm Beach</td><td>130,449</td><td>337.3</td><td>991.2</td><td class="down">-26.1%</td><td>51</td></tr>
+<tr><td>Lakeland</td><td>127,935</td><td>356.4</td><td>1,254.5</td><td class="down">-4.8%</td><td>49</td></tr>
+<tr><td>Miami Gardens</td><td>117,389</td><td>349.3</td><td>1,721.6</td><td class="down">-3.3%</td><td>47</td></tr>
+<tr><td>Clearwater</td><td>116,679</td><td>247.7</td><td>1,346.4</td><td class="up">+5.1%</td><td>55</td></tr>
+<tr><td>Fort Myers</td><td>103,372</td><td>387.0</td><td>953.8</td><td class="down">-11.1%</td><td>49</td></tr>
+<tr><td>Boca Raton</td><td>103,261</td><td>104.6</td><td>965.5</td><td class="down">-26.5%</td><td>70</td></tr>
+<tr><td>Plantation</td><td>102,187</td><td>260.3</td><td>1,992.4</td><td class="up">+29.1%</td><td>50</td></tr>
+<tr><td>Melbourne</td><td>88,193</td><td>475.1</td><td>1,765.4</td><td class="up">+39.7%</td><td>41</td></tr>
+<tr><td>Homestead</td><td>87,171</td><td>478.4</td><td>1,497.1</td><td class="up">+63.5%</td><td>42</td></tr>
+<tr><td>Kissimmee</td><td>86,213</td><td>407.1</td><td>1,474.3</td><td class="down">-14.0%</td><td>45</td></tr>
+<tr class="ref"><td>Florida (statewide)</td><td>—</td><td>273.6</td><td>1,111.5</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Clearwater (through July 2026) runs slightly earlier than the rest.</p>
+      <h2 class="section-h2">Big Cities vs. Suburbs</h2>
+      <p class="body">Among Florida cities with more than 100,000 residents, the lowest violent crime rates in the FBI data belong to Boca Raton (105), Miramar (127), Port Saint Lucie (128), Coral Springs (142), per 100,000 residents. The highest are Fort Lauderdale (652), Tallahassee (634), Gainesville (620), Jacksonville (529). Tallahassee and Gainesville are both college cities, and both have violent rates around twice the national figure; like other college towns, they also have fewer residents than the daytime population they serve, which raises the per-resident rate.</p>
+      <p class="body">Jacksonville (529 violent per 100,000, score 38) is the state's largest city and has a consolidated city-county government, so its numbers cover a much larger and more varied area than most Florida cities. Miami (46) and Tampa (53) both sit near the national average.</p>
+      <p class="body">Florida's coverage in the FBI data is not complete. Orlando and a handful of other cities, including Pembroke Pines, Palm Bay and Deltona, are left out of the table because their data lacks a prior-year comparison or fails our consistency checks. We would rather leave a city out than show a number we can't stand behind.</p>
       <h2 class="section-h2">About Safety Research in Florida</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Florida's population has grown rapidly over the past decade, particularly in metro areas like Orlando, Tampa, and the broader Miami region. Tourist-heavy areas near beaches and entertainment districts often see elevated property crime statistics due to high foot traffic, while residential suburbs further from tourist zones tend to show stronger safety profiles. The state's year-round warm climate and lack of state income tax have driven significant migration, reshaping the safety landscape of many ZIP codes.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Florida's geography spans everything from dense urban cores in Miami to quiet retirement communities and rapidly developing suburbs around Orlando and Tampa, meaning safety scores can vary considerably even within the same county. Newer planned communities, especially in Central Florida, frequently show some of the more favorable safety statistics in the state.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">A quick fact that surprises a lot of newcomers: Jacksonville, not Miami, is Florida's largest city by population within city limits — Miami's metro area is bigger, but the city itself is comparatively small. That matters for research because "Miami" often gets used as shorthand for the whole South Florida region when the actual ZIP codes involved can behave very differently.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Hurricane exposure is the other major factor that sets Florida apart from most of the country, and it isn't limited to the coast — a storm's wind and rain impact can reach well inland even after landfall. Repeated hurricane losses have also reshaped the insurance market: several private insurers stopped writing new policies or left the state entirely in recent years, leaving the state-backed Citizens Property Insurance as the fallback for many homeowners in higher-risk areas. It's worth checking flood zone and hurricane history alongside crime data, not instead of it.</p>
-
-      <h2 class="section-h2">Florida by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>South Florida (Miami)</h4>
-          <p>The most direct hurricane and storm surge exposure in the state, plus the densest urban core. Tourist and entertainment districts tend to show elevated property crime tied to foot traffic.</p>
-        </div>
-        <div class="region-card">
-          <h4>Central Florida (Orlando)</h4>
-          <p>Tourism-driven economy with rapidly developing suburbs. Less direct storm surge risk than the coast, but still exposed to wind and heavy rainfall from a storm's inland path.</p>
-        </div>
-        <div class="region-card">
-          <h4>Tampa Bay</h4>
-          <p>Storm surge risk from barrier islands and a bay that can funnel water inland during a direct hit — the region has had several close calls with major hurricanes in recent years.</p>
-        </div>
-        <div class="region-card">
-          <h4>North Florida (Jacksonville)</h4>
-          <p>Florida's largest city by population, geographically closer to Georgia than to South Florida in both climate and culture, with less of the tourist-driven crime pattern seen further south.</p>
-        </div>
-      </div>
-
-      <h2 class="section-h2">Check Hazard Data for Florida Metros</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture in a hurricane state. Swap the ZIP for your own once you're on the tool page.</p>
+      <p class="body">Florida's fast population growth, large retiree population, tourism economy and long coastline all shape its safety picture. Many of the fastest-growing communities are newer suburbs in Broward, Palm Beach, St. Lucie and Collier counties, and those tend to have low recorded crime. Tourist corridors and downtown areas of the larger cities have higher rates, partly because of visitors and workers who add to crime counts without adding to the resident population.</p>
+      <p class="body">The bigger differentiator in Florida is often hurricane and flood exposure rather than crime. Hurricane season runs June through November, storm surge and heavy-rain flooding affect coastal and low-lying areas, and Florida homeowners insurance is among the most expensive and hardest to get in the country. Florida has no state income tax, but insurance and, in some areas, HOA and flood insurance costs can offset that in relocation math; our income calculator below shows what you would need to earn in a given ZIP code.</p>
+      <h2 class="section-h2">Check Hazard Data for Florida</h2>
       <div class="tool-links">
-        <a href="/flood.html?zip=33101" class="tool-link">🌊 Miami Flood &amp; Storm Surge Risk</a>
-        <a href="/flood.html?zip=33601" class="tool-link">🌊 Tampa Flood Risk</a>
-        <a href="/weather.html?zip=32801" class="tool-link">🌦️ Orlando Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=33101" class="tool-link">🌊 Miami Flood Risk</a>
+        <a href="/weather.html?zip=33101" class="tool-link">🌀 Miami Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=33602" class="tool-link">💧 Tampa Flood Risk</a>
+        <a href="/weather.html?zip=32202" class="tool-link">🌦️ Jacksonville Weather</a>
+        <a href="/wildfire.html" class="tool-link">🔥 Wildfire Map</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
-        <a href="/safest-neighborhoods-florida.html" class="tool-link">📖 Full Florida Neighborhood Guide</a>
+        <a href="/safest-neighborhoods-florida.html" class="tool-link">📖 Florida Neighborhood Guide</a>
       </div>
 
       <h2 class="section-h2">Common Questions About Safety in Florida</h2>
       <details class="faq-item">
         <summary>Is Florida safe to live in?</summary>
-        <p>Florida covers everything from dense tourist-heavy urban cores to quiet retirement communities, so a statewide answer doesn't tell you much. Look up your specific ZIP code, and factor in hurricane exposure alongside crime data since both vary a lot depending on where in the state you land.</p>
+        <p>Statewide, Florida is below the national average for both violent crime (273.6 vs. 316.6 per 100,000 residents) and property crime (1,112 vs. 1,453), for the 12 months through August 2026. Rates vary a lot by city, so look at the specific city. Hurricane and flood exposure are often a bigger factor than crime.</p>
       </details>
       <details class="faq-item">
-        <summary>What part of Florida has the lowest crime?</summary>
-        <p>Based on the ZIP-level data in this tool, newer planned communities away from tourist and entertainment districts, especially in Central Florida, tend to show stronger safety scores than dense downtown areas like Downtown Miami or Brickell.</p>
+        <summary>Which Florida cities have the lowest crime?</summary>
+        <p>Among Florida cities with more than 100,000 residents in our data, the lowest violent crime rates belong to Boca Raton (105), Miramar (127), Port Saint Lucie (128), Coral Springs (142), Hialeah (146) per 100,000 residents. Doral and Port St. Lucie also score in the 70s on our 0–100 scale.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Miami safe?</summary>
+        <p>Miami&#x27;s violent crime rate (341 per 100,000) is a little above the national average (317) and its property rate (2,132) is above the national figure as well. Its safety score is 46. Suburbs such as Hialeah, Doral and Miramar score much higher.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Florida have a state income tax?</summary>
+        <p>No. Florida has no state income tax on wages, but homeowners and flood insurance, and in some places HOA fees, are high. Property taxes vary by county.</p>
       </details>
       <details class="faq-item">
         <summary>When is hurricane season in Florida?</summary>
-        <p>Atlantic hurricane season runs June through November, with the peak typically in August and September. Coastal metros like Miami and Tampa face the most direct storm surge risk, though inland areas like Orlando can still see serious wind and flooding impacts from a storm's path.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Is Florida homeowners insurance really that expensive?</summary>
-        <p>For many Florida homeowners, yes. Repeated hurricane losses and rising litigation costs pushed several private insurers to stop writing new policies or leave the state entirely in recent years, leaving the state-backed Citizens Property Insurance as a fallback for many homeowners in high-risk areas.</p>
+        <p>The Atlantic hurricane season runs June 1 through November 30, with activity usually peaking from August through October. Check the weather and flood tools for a specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

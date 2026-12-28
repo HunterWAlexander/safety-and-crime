@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>California ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="California is the most populous state in the U.S. Look up safety scores and crime statistics for ZIP codes across California including Los Angeles, San Francisco, and San Diego." />
+  <title>California Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="California crime rates from FBI data for its 20 largest cities, with statewide comparison to the U.S., big-city vs. suburb patterns, and wildfire and earthquake notes." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/california" />
-  <meta property="og:title" content="California ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="California is the most populous state in the U.S. Look up safety scores and crime statistics for ZIP codes across California including Los Angeles, San Francisco, and San Diego." />
+  <meta property="og:title" content="California Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="California crime rates from FBI data for its 20 largest cities, with statewide comparison to the U.S., big-city vs. suburb patterns, and wildfire and earthquake notes." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is California safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "California is too large and geographically varied for one answer. A ZIP code in a master-planned Orange County suburb can look completely different from one in a dense downtown core, even within the same metro area. Look up your specific ZIP code and pair it with wildfire and earthquake data for the full picture."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What part of California has the lowest crime?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the ZIP-level data in this tool, newer suburban developments in Orange County and parts of the Bay Area suburbs tend to show stronger safety scores than dense urban cores like downtown LA or San Francisco's Tenderloin, generally tracking with income and housing age more than anything else."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does California have a lot of wildfires?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, especially in the wildland-urban interface where suburban development meets dry hillside vegetation. Wildfire season generally runs May through November, though dry conditions have pushed serious fires into other months as well. Check the wildfire tool for current fire activity near a specific ZIP code."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I need earthquake insurance in California?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Standard homeowners insurance in California does not cover earthquake damage, so it's a separate decision to make regardless of where in the state you live, since most of California sits within reach of an active fault system. It's worth researching alongside wildfire risk when comparing ZIP codes, not just crime data."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is California safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the city. Statewide, California is above the national average for both violent crime (411.8 vs. 316.6 per 100,000 residents) and property crime (1,669 vs. 1,453), for the 12 months through August 2026. Rates range from under 100 violent crimes per 100,000 in cities like Irvine and Fremont to several times the national rate in a few cities such as Stockton. Look at the city you're considering rather than the state average."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Which California cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among California cities with more than 100,000 residents in our data, the lowest violent crime rates belong to Irvine (80), Fremont (82), Thousand Oaks (125), Santa Clara (139), Simi Valley (140) per 100,000 residents. Irvine has the highest safety score of the 20 largest cities (73)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Los Angeles safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Los Angeles scores 35 out of 100 on our scale, with violent crime (652 per 100,000) about double the national rate and property crime above it. See the Los Angeles page for a full breakdown and for the data caveats around 2024."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is San Diego safer than Los Angeles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the FBI data, yes. San Diego has a violent crime rate of 388 per 100,000 versus 652 for Los Angeles, and a safety score of 46 versus 35."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does California have earthquakes everywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Earthquake risk exists across the whole state, but it varies. The highest hazard is along the San Andreas, Hayward and related faults in the Bay Area, Los Angeles basin and Southern California. Check the earthquake tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>California — ZIP Code Safety Scores</h1>
-      <p class="sub">California is the most populous state in the U.S. Look up safety scores and crime statistics for ZIP codes across California including Los Angeles, San Francisco, and San Diego. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>California — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for California's largest cities, compared with the state and the U.S., plus the natural hazards that shape risk across the state. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,197 +139,92 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link active">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;"><a href="/los-angeles" style="color:var(--green);text-decoration:none;">Los Angeles</a></div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90012'">
-          <div class="zip-num">90012</div>
-          <div class="zip-hood">Downtown LA</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90024'">
-          <div class="zip-num">90024</div>
-          <div class="zip-hood">Westwood</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90046'">
-          <div class="zip-num">90046</div>
-          <div class="zip-hood">West Hollywood</div>
-          <div class="zip-score" style="color:#d97706;">42 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90210'">
-          <div class="zip-num">90210</div>
-          <div class="zip-hood">Beverly Hills</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90291'">
-          <div class="zip-num">90291</div>
-          <div class="zip-hood">Venice</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">San Francisco</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=94102'">
-          <div class="zip-num">94102</div>
-          <div class="zip-hood">Tenderloin</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=94107'">
-          <div class="zip-num">94107</div>
-          <div class="zip-hood">SoMa</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=94110'">
-          <div class="zip-num">94110</div>
-          <div class="zip-hood">Mission District</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=94117'">
-          <div class="zip-num">94117</div>
-          <div class="zip-hood">Haight-Ashbury</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=94123'">
-          <div class="zip-num">94123</div>
-          <div class="zip-hood">Marina District</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;"><a href="/san-diego" style="color:var(--green);text-decoration:none;">San Diego</a></div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92101'">
-          <div class="zip-num">92101</div>
-          <div class="zip-hood">Downtown SD</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92103'">
-          <div class="zip-num">92103</div>
-          <div class="zip-hood">Hillcrest</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92104'">
-          <div class="zip-num">92104</div>
-          <div class="zip-hood">North Park</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92130'">
-          <div class="zip-num">92130</div>
-          <div class="zip-hood">Carmel Valley</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=92131'">
-          <div class="zip-num">92131</div>
-          <div class="zip-hood">Scripps Ranch</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;"><a href="/san-jose" style="color:var(--green);text-decoration:none;">San Jose</a></div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95101'">
-          <div class="zip-num">95101</div>
-          <div class="zip-hood">Downtown SJ</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95110'">
-          <div class="zip-num">95110</div>
-          <div class="zip-hood">Downtown/Arena</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95120'">
-          <div class="zip-num">95120</div>
-          <div class="zip-hood">Almaden Valley</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95125'">
-          <div class="zip-num">95125</div>
-          <div class="zip-hood">Willow Glen</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95126'">
-          <div class="zip-num">95126</div>
-          <div class="zip-hood">Rose Garden</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-
       <div class="quick-facts">
         <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~39 million</div></div>
         <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Sacramento</div></div>
         <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Los Angeles</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (highest top rate in U.S.)</div></div>
-        <div class="qf-item"><div class="qf-label">Wildfire Season</div><div class="qf-value">May – Nov</div></div>
-        <div class="qf-item"><div class="qf-label">Earthquake Risk</div><div class="qf-value">Statewide (San Andreas Fault)</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Progressive, up to 13.3%</div></div>
+        <div class="qf-item"><div class="qf-label">Wildfire Season</div><div class="qf-value">Summer – Fall</div></div>
+        <div class="qf-item"><div class="qf-label">Earthquake Risk</div><div class="qf-value">Statewide</div></div>
       </div>
-
+      <h2 class="section-h2">Crime in California: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put California at 411.8 violent crimes per 100,000 residents (about 30% above the national rate of 316.6) and 1,669.4 property crimes per 100,000 (about 15% above the national 1,452.6).</p>
+      <p class="body">California's violent crime rate runs about 30% above the national rate and its property crime rate about 15% above. The main drivers are robbery (85 per 100,000 vs. 44 nationally), aggravated assault (291 vs. 233) and motor vehicle theft (263 vs. 171). California's homicide and rape rates are at or below the national average.</p>
+      <p class="body">Those statewide numbers come mostly from the large urban cores. The table below shows the 20 largest California cities with reliable FBI data.</p>
+      <h2 class="section-h2">California's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td><a href="/los-angeles">Los Angeles</a></td><td>3,874,484</td><td>651.9</td><td>2,115.4</td><td class="down">-4.7%</td><td>35</td></tr>
+<tr><td><a href="/san-diego">San Diego</a></td><td>1,409,432</td><td>388.3</td><td>1,566.2</td><td class="up">+0.4%</td><td>46</td></tr>
+<tr><td><a href="/san-jose">San Jose</a></td><td>994,435</td><td>458.3</td><td>2,376.1</td><td class="down">-16.9%</td><td>40</td></tr>
+<tr><td>Fresno</td><td>551,969</td><td>654.2</td><td>2,506.3</td><td class="down">-11.5%</td><td>34</td></tr>
+<tr><td>Sacramento</td><td>538,389</td><td>666.6</td><td>2,043.5</td><td class="down">-8.5%</td><td>35</td></tr>
+<tr><td>Long Beach</td><td>447,317</td><td>539.0</td><td>2,119.5</td><td class="down">-22.5%</td><td>38</td></tr>
+<tr><td>Bakersfield</td><td>420,589</td><td>506.9</td><td>2,290.6</td><td class="up">+2.4%</td><td>39</td></tr>
+<tr><td>Anaheim</td><td>344,040</td><td>536.3</td><td>1,706.2</td><td class="up">+3.0%</td><td>39</td></tr>
+<tr><td>Stockton</td><td>325,985</td><td>969.7</td><td>2,267.6</td><td class="down">-10.2%</td><td>28</td></tr>
+<tr><td>Riverside</td><td>325,858</td><td>574.8</td><td>2,098.2</td><td class="up">+6.3%</td><td>37</td></tr>
+<tr><td>Irvine</td><td>321,339</td><td>80.3</td><td>937.6</td><td class="up">+4.0%</td><td>73</td></tr>
+<tr><td>Santa Ana</td><td>317,439</td><td>301.8</td><td>1,250.0</td><td class="down">-23.4%</td><td>52</td></tr>
+<tr><td>Chula Vista</td><td>279,237</td><td>347.7</td><td>1,040.0</td><td class="down">-3.8%</td><td>50</td></tr>
+<tr><td>Fremont</td><td>227,635</td><td>82.1</td><td>1,775.6</td><td class="down">-38.9%</td><td>65</td></tr>
+<tr><td>Modesto</td><td>221,064</td><td>558.2</td><td>1,518.1</td><td class="down">-9.6%</td><td>39</td></tr>
+<tr><td>Fontana</td><td>220,837</td><td>235.9</td><td>1,072.7</td><td class="down">-4.6%</td><td>57</td></tr>
+<tr><td>Moreno Valley</td><td>215,203</td><td>446.6</td><td>1,292.3</td><td class="up">+75.0%</td><td>44</td></tr>
+<tr><td>Oxnard</td><td>200,296</td><td>545.2</td><td>1,270.6</td><td class="down">-6.3%</td><td>41</td></tr>
+<tr><td>Huntington Beach</td><td>191,856</td><td>186.1</td><td>1,137.3</td><td class="down">-1.7%</td><td>61</td></tr>
+<tr><td>Glendale</td><td>185,849</td><td>198.0</td><td>1,777.2</td><td class="down">-31.9%</td><td>55</td></tr>
+<tr class="ref"><td>California (statewide)</td><td>—</td><td>411.8</td><td>1,669.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Long Beach (through June 2026) runs slightly earlier than the rest.</p>
+      <h2 class="section-h2">Big Cities vs. Suburbs</h2>
+      <p class="body">Among California cities with more than 100,000 residents, the lowest violent crime rates in the FBI data belong to Irvine (80), Fremont (82), Thousand Oaks (125), Santa Clara (139), per 100,000 residents. The highest are Stockton (970), Richmond (746), Inglewood (701), Antioch (674). Irvine and Fremont sit at about a quarter of the national violent rate, while Stockton is about three times it.</p>
+      <p class="body">The largest cities fall in a narrow band: Los Angeles (35), Sacramento, Fresno, Long Beach, Bakersfield and Anaheim all score between 34 and 39, while San Diego scores 46 and is lower on violent crime than any of them. Our city pages for <a href="/los-angeles" style="color:var(--green);">Los Angeles</a>, <a href="/san-diego" style="color:var(--green);">San Diego</a> and <a href="/san-jose" style="color:var(--green);">San Jose</a> go into much more detail, including how each city's numbers have changed since 2021.</p>
+      <p class="body">California's coverage in the FBI data is not complete. San Francisco and Oakland are not yet in our city dataset, so we don't publish figures for them here; the ZIP search labels ZIP codes in uncovered cities as estimates rather than showing FBI numbers. Los Angeles also has a known reporting gap in 2024, when the LAPD moved to a new records system, which makes its property crime trend unreliable (see the Los Angeles page).</p>
       <h2 class="section-h2">About Safety Research in California</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">California is the most populous U.S. state, and its safety landscape varies enormously between its iconic coastal cities, inland valleys, and rural mountain communities. Los Angeles and the Bay Area both contain a mix of affluent low-crime neighborhoods and denser urban cores with elevated crime statistics, often within just a few miles of each other. The state's high cost of living has also pushed development into newer suburban areas that frequently show favorable safety scores compared to historic urban centers.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">California's diverse geography means safety research really needs to happen at the ZIP code level rather than relying on city or even neighborhood reputation, since conditions can shift block by block in dense coastal cities. Master-planned communities in areas like Orange County and parts of the Bay Area suburbs consistently rank among the safer ZIP codes statewide.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Crime is only one part of the safety picture here — California carries real wildfire and earthquake exposure that most states don't. Wildland-urban interface neighborhoods, where suburban development backs up against dry hillside vegetation, have seen some of the most destructive fires in state history in recent years. That risk has reshaped the insurance market too: several major insurers have pulled back from writing new homeowners policies in high wildfire-risk areas, pushing more homeowners toward the state's FAIR Plan as a last resort.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Earthquake risk is statewide rather than tied to any one metro, since standard homeowners insurance doesn't cover earthquake damage regardless of ZIP code. Between wildfire, earthquake, and California's high cost of living, it's worth treating hazard and affordability data as seriously as crime scores when comparing neighborhoods — our income calculator can help translate California's above-average housing costs into what you'd actually need to earn for a specific ZIP code.</p>
-
-      <h2 class="section-h2">California by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>LA Metro</h4>
-          <p>Sprawling and diverse, with real wildland-urban interface wildfire risk in the hills bordering many suburbs. Safety and cost both vary sharply by neighborhood, sometimes block by block.</p>
-        </div>
-        <div class="region-card">
-          <h4>Bay Area</h4>
-          <p>Tech-driven economy with some of the highest housing costs in the country. Earthquake exposure is a constant backdrop given the San Andreas Fault's proximity to the region.</p>
-        </div>
-        <div class="region-card">
-          <h4>San Diego</h4>
-          <p>More moderate cost of living than LA or the Bay Area, with a mix of dense urban neighborhoods and master-planned suburban communities that tend to show stronger safety scores.</p>
-        </div>
-        <div class="region-card">
-          <h4>Central Valley &amp; Inland</h4>
-          <p>More affordable than the coast, with a different climate profile — extreme summer heat and a heavier agricultural economy, plus its own wildfire exposure in surrounding foothills.</p>
-        </div>
-      </div>
-
-      <h2 class="section-h2">Check Hazard Data for California Metros</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture in a state with this much wildfire and earthquake exposure. Swap the ZIP for your own once you're on the tool page.</p>
+      <p class="body">California is the most populous U.S. state, and its safety landscape varies enormously between coastal cities, inland valleys and rural mountain communities. Los Angeles and the Bay Area both mix affluent low-crime neighborhoods with denser urban cores with higher crime, sometimes within a few miles of each other. The state's high cost of living has also pushed development into newer suburban areas, such as Irvine and the Bay Area's South Bay suburbs, that show much lower recorded crime than the historic urban centers.</p>
+      <p class="body">Natural hazards matter as much as crime in California. Wildfire season now runs much of the year in many regions and is the main driver of homeowner insurance problems in the state. Earthquakes are a statewide risk, with the highest hazard along the San Andreas and related fault systems. Winter atmospheric-river storms bring flooding and debris flows, especially in burn areas. California has a progressive state income tax with a top rate over 13%, and Proposition 13 limits annual property tax increases for long-time owners, which makes the real cost of a move depend heavily on when and where you buy.</p>
+      <h2 class="section-h2">Check Hazard Data for California</h2>
       <div class="tool-links">
-        <a href="/wildfire.html" class="tool-link">🔥 Statewide Wildfire Map</a>
-        <a href="/earthquake.html?zip=94102" class="tool-link">🌎 San Francisco Earthquake Risk</a>
-        <a href="/weather.html?zip=90012" class="tool-link">🌦️ Los Angeles Weather &amp; Alerts</a>
+        <a href="/wildfire.html" class="tool-link">🔥 Wildfire Risk Map</a>
+        <a href="/earthquake.html" class="tool-link">🌋 Earthquake Hazard</a>
+        <a href="/tsunami.html" class="tool-link">🌊 Tsunami Zones</a>
+        <a href="/flood.html?zip=90012" class="tool-link">💧 Flood Risk</a>
+        <a href="/weather.html?zip=90012" class="tool-link">🌦️ Weather &amp; Alerts</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
-        <a href="/safest-neighborhoods-california.html" class="tool-link">📖 Full California Neighborhood Guide</a>
+        <a href="/safest-neighborhoods-california.html" class="tool-link">📖 California Neighborhood Guide</a>
       </div>
 
       <h2 class="section-h2">Common Questions About Safety in California</h2>
       <details class="faq-item">
         <summary>Is California safe to live in?</summary>
-        <p>California is too large and geographically varied for one answer. A ZIP code in a master-planned Orange County suburb can look completely different from one in a dense downtown core, even within the same metro area. Look up your specific ZIP code and pair it with wildfire and earthquake data for the full picture.</p>
+        <p>It depends on the city. Statewide, California is above the national average for both violent crime (411.8 vs. 316.6 per 100,000 residents) and property crime (1,669 vs. 1,453), for the 12 months through August 2026. Rates range from under 100 violent crimes per 100,000 in cities like Irvine and Fremont to several times the national rate in a few cities such as Stockton. Look at the city you&#x27;re considering rather than the state average.</p>
       </details>
       <details class="faq-item">
-        <summary>What part of California has the lowest crime?</summary>
-        <p>Based on the ZIP-level data in this tool, newer suburban developments in Orange County and parts of the Bay Area suburbs tend to show stronger safety scores than dense urban cores like downtown LA or San Francisco's Tenderloin, generally tracking with income and housing age more than anything else.</p>
+        <summary>Which California cities have the lowest crime?</summary>
+        <p>Among California cities with more than 100,000 residents in our data, the lowest violent crime rates belong to Irvine (80), Fremont (82), Thousand Oaks (125), Santa Clara (139), Simi Valley (140) per 100,000 residents. Irvine has the highest safety score of the 20 largest cities (73).</p>
       </details>
       <details class="faq-item">
-        <summary>Does California have a lot of wildfires?</summary>
-        <p>Yes, especially in the wildland-urban interface where suburban development meets dry hillside vegetation. Wildfire season generally runs May through November, though dry conditions have pushed serious fires into other months as well. Check the wildfire tool for current fire activity near a specific ZIP code.</p>
+        <summary>Is Los Angeles safe?</summary>
+        <p>Los Angeles scores 35 out of 100 on our scale, with violent crime (652 per 100,000) about double the national rate and property crime above it. See the Los Angeles page for a full breakdown and for the data caveats around 2024.</p>
       </details>
       <details class="faq-item">
-        <summary>Do I need earthquake insurance in California?</summary>
-        <p>Standard homeowners insurance in California does not cover earthquake damage, so it's a separate decision to make regardless of where in the state you live, since most of California sits within reach of an active fault system. It's worth researching alongside wildfire risk when comparing ZIP codes, not just crime data.</p>
+        <summary>Is San Diego safer than Los Angeles?</summary>
+        <p>On the FBI data, yes. San Diego has a violent crime rate of 388 per 100,000 versus 652 for Los Angeles, and a safety score of 46 versus 35.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does California have earthquakes everywhere?</summary>
+        <p>Earthquake risk exists across the whole state, but it varies. The highest hazard is along the San Andreas, Hayward and related faults in the Bay Area, Los Angeles basin and Southern California. Check the earthquake tool for a specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
