@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ohio ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="Ohio is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Ohio including Columbus, Cleveland, and Cincinnati." />
+  <title>Ohio Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Ohio crime rates from FBI data for Columbus, Cleveland, Cincinnati and other cities, with comparison to the state and the U.S. and notes on regional hazards." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/ohio" />
-  <meta property="og:title" content="Ohio ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="Ohio is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Ohio including Columbus, Cleveland, and Cincinnati." />
+  <meta property="og:title" content="Ohio Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Ohio crime rates from FBI data for Columbus, Cleveland, Cincinnati and other cities, with comparison to the state and the U.S. and notes on regional hazards." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is Ohio safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ohio's three major metros — Columbus, Cleveland, and Cincinnati — each have different economic histories and safety profiles, and suburban ZIP codes generally look different from urban cores in all three. Look up your specific ZIP code rather than relying on citywide reputation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the safest city in Ohio?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the ZIP-level data in this tool, Cincinnati neighborhoods like Hyde Park tend to show stronger scores, and suburban ZIP codes around all three major metros generally outperform their urban cores. It varies enough block by block that it's worth checking a specific ZIP rather than picking a city on reputation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Columbus vs Cleveland vs Cincinnati: what's actually different?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Columbus is both the state capital and Ohio's largest city, and has seen the most growth and revitalization in recent years. Cleveland sits on Lake Erie and deals with harsher lake-effect winters along with longer-term Rust Belt economic challenges. Cincinnati sits on the Ohio River in the state's south, with a somewhat different climate and culture than the other two."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Ohio affordable to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Generally, yes. Ohio's cost of living runs below the national average in most of its major metros compared to coastal states, though Columbus has seen faster price growth than Cleveland or Cincinnati in recent years due to its population growth."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Ohio safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Ohio is below the national average for both violent crime (278.0 vs. 316.6 per 100,000 residents) and property crime (1,415 vs. 1,453), for the 12 months through August 2026. The larger cities, other than Columbus, run well above the national violent rate, while many suburbs run far below it."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Is Columbus safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Columbus's violent crime rate is 362 per 100,000 residents, a little above the national rate (317), and its property rate is 2,433, above the national figure (1,453). Its safety score is 43 out of 100, higher than Cleveland, Cincinnati, Toledo or Akron."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Cleveland safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cleveland's violent crime rate is 1,228 per 100,000 residents, about 3.9 times the national rate, and its safety score is 22. Violent crime fell about 14% over the latest year in the FBI data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Ohio cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Kettering (83 violent per 100,000), Parma (129), Lakewood (136) and Elyria (206) have the lowest violent rates. Our Ohio data covers only 13 agencies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Ohio get tornadoes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Ohio sees tornadoes most years, mainly from spring through summer, and the western and central parts of the state have the most. Check the weather tool for current alerts on a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Ohio — ZIP Code Safety Scores</h1>
-      <p class="sub">Ohio is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Ohio including Columbus, Cleveland, and Cincinnati. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>Ohio — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Columbus, Cleveland, Cincinnati and other Ohio cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,165 +139,81 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link active">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Columbus</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=43201'">
-          <div class="zip-num">43201</div>
-          <div class="zip-hood">Short North</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=43202'">
-          <div class="zip-num">43202</div>
-          <div class="zip-hood">Clintonville</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=43203'">
-          <div class="zip-num">43203</div>
-          <div class="zip-hood">Near East Side</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=43205'">
-          <div class="zip-num">43205</div>
-          <div class="zip-hood">German Village</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=43215'">
-          <div class="zip-num">43215</div>
-          <div class="zip-hood">Downtown Columbus</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Cleveland</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=44102'">
-          <div class="zip-num">44102</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=44103'">
-          <div class="zip-num">44103</div>
-          <div class="zip-hood">East Side</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=44106'">
-          <div class="zip-num">44106</div>
-          <div class="zip-hood">University Circle</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=44114'">
-          <div class="zip-num">44114</div>
-          <div class="zip-hood">Downtown Cleveland</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=44120'">
-          <div class="zip-num">44120</div>
-          <div class="zip-hood">Shaker Square</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Cincinnati</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=45202'">
-          <div class="zip-num">45202</div>
-          <div class="zip-hood">Downtown Cincinnati</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=45206'">
-          <div class="zip-num">45206</div>
-          <div class="zip-hood">Avondale</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=45208'">
-          <div class="zip-num">45208</div>
-          <div class="zip-hood">Hyde Park</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=45209'">
-          <div class="zip-num">45209</div>
-          <div class="zip-hood">Oakley</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=45220'">
-          <div class="zip-num">45220</div>
-          <div class="zip-hood">Clifton</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-
       <div class="quick-facts">
         <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~11.8 million</div></div>
-        <div class="qf-item"><div class="qf-label">Capital &amp; Largest City</div><div class="qf-value">Columbus</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (progressive)</div></div>
-        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Spring – early summer</div></div>
-        <div class="qf-item"><div class="qf-label">Lake-Effect Snow</div><div class="qf-value">Cleveland area</div></div>
-        <div class="qf-item"><div class="qf-label">Cost of Living</div><div class="qf-value">Below national average</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Columbus</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Columbus</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes, plus city taxes</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Mar – Aug</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Nov – Mar</div></div>
       </div>
-
+      <h2 class="section-h2">Crime in Ohio: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Ohio at 278.0 violent crimes per 100,000 residents (about 12% below the national rate of 316.6) and 1,415.3 property crimes per 100,000 (about 3% below the national 1,452.6).</p>
+      <p class="body">Ohio is below the national average on both measures, but its cities are not. Cleveland, Dayton, Springfield, Canton and Cincinnati all have violent crime rates between 2.7 and 4.0 times the national rate, while Columbus, the state's largest city, runs only a little above it, and many suburbs run far below.</p>
+      <h2 class="section-h2">Ohio's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Columbus</td><td>940,106</td><td>362.0</td><td>2,433.4</td><td class="down">-11.1%</td><td>43</td></tr>
+<tr><td>Cleveland</td><td>363,659</td><td>1,227.8</td><td>3,541.2</td><td class="down">-14.5%</td><td>22</td></tr>
+<tr><td>Cincinnati</td><td>316,260</td><td>841.1</td><td>3,570.8</td><td class="up">+3.5%</td><td>28</td></tr>
+<tr><td>Toledo</td><td>264,490</td><td>766.8</td><td>2,451.5</td><td class="down">-18.4%</td><td>31</td></tr>
+<tr><td>Akron</td><td>189,545</td><td>761.3</td><td>2,421.1</td><td class="down">-16.9%</td><td>31</td></tr>
+<tr><td>Dayton</td><td>136,047</td><td>1,256.2</td><td>4,078.7</td><td class="down">-1.8%</td><td>22</td></tr>
+<tr><td>Parma</td><td>78,925</td><td>129.2</td><td>750.1</td><td class="up">+6.3%</td><td>70</td></tr>
+<tr><td>Canton</td><td>68,866</td><td>1,116.7</td><td>3,438.6</td><td class="up">+2.0%</td><td>24</td></tr>
+<tr><td>Lorain</td><td>65,882</td><td>476.6</td><td>1,299.3</td><td class="down">-17.8%</td><td>43</td></tr>
+<tr><td>Springfield</td><td>58,026</td><td>1,140.9</td><td>3,937.9</td><td class="down">-11.4%</td><td>23</td></tr>
+<tr><td>Kettering</td><td>56,832</td><td>82.7</td><td>1,217.6</td><td class="down">-16.1%</td><td>70</td></tr>
+<tr><td>Elyria</td><td>53,836</td><td>206.2</td><td>1,194.4</td><td class="down">-6.7%</td><td>59</td></tr>
+<tr><td>Lakewood</td><td>49,178</td><td>136.2</td><td>886.6</td><td class="up">+11.7%</td><td>67</td></tr>
+<tr class="ref"><td>Ohio (statewide)</td><td>—</td><td>278.0</td><td>1,415.3</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Parma (through June 2026) runs slightly earlier than the rest.</p>
+      <h2 class="section-h2">Big Cities vs. Suburbs</h2>
+      <p class="body">Dayton (1,256 violent and 4,079 property crimes per 100,000, score 22), Cleveland (1,228, score 22), Springfield (1,141) and Canton (1,117) have the highest rates in the table. Cincinnati (841), Toledo (767) and Akron (761) are lower but still well above the national rate. Cleveland, Toledo and Akron all show large year-over-year declines in violent crime in the latest data.</p>
+      <p class="body">Columbus (362 violent per 100,000, score 43) is the one big Ohio city near the national figure. The suburbs and smaller cities in the table are lower still: Kettering (83), Parma (129), Lakewood (136) and Elyria (206).</p>
+      <p class="body">Our Ohio dataset has 13 agencies. Many suburbs of Columbus, Cleveland and Cincinnati are not in it yet, so this is a selection of cities, not the whole state.</p>
       <h2 class="section-h2">About Safety Research in Ohio</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Ohio's safety landscape is shaped by its three major metros — Columbus, Cleveland, and Cincinnati — each representing different economic histories within the broader Rust Belt region. Columbus has seen significant growth and revitalization in recent years, often correlating with improving safety trends in certain neighborhoods, while parts of Cleveland and Cincinnati still reflect longer-term economic challenges tied to deindustrialization.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">As with many Midwestern states, Ohio's suburban communities surrounding its major cities tend to show meaningfully different safety profiles than the urban cores. Anyone researching a move within Ohio should pay close attention to the specific ZIP code rather than relying on city-wide statistics alone.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">A fact that trips people up: Columbus, not Cleveland or Cincinnati, is both Ohio's state capital and its largest city — Columbus has grown faster than the other two metros over the past decade, partly driven by a diversifying economy beyond traditional manufacturing. Cleveland's location on Lake Erie brings a real lake-effect snow factor into winter weather that Columbus and Cincinnati don't deal with in the same way.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Ohio's cost of living generally runs below the national average across all three metros, which is worth weighing alongside safety scores — a slightly higher-crime ZIP code with meaningfully lower housing costs isn't automatically the wrong choice depending on your priorities. Our income calculator can help put real numbers behind that tradeoff for a specific ZIP code.</p>
-
-      <h2 class="section-h2">Ohio by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>Columbus</h4>
-          <p>Ohio's capital and largest city, with the fastest growth and revitalization of the state's three major metros in recent years.</p>
-        </div>
-        <div class="region-card">
-          <h4>Cleveland</h4>
-          <p>On Lake Erie, with real lake-effect snow in winter and longer-term Rust Belt economic challenges alongside ongoing revitalization, especially near University Circle.</p>
-        </div>
-        <div class="region-card">
-          <h4>Cincinnati</h4>
-          <p>Southern Ohio on the Ohio River, with a somewhat different climate and culture than Cleveland or Columbus, and some of the state's stronger suburban safety scores in areas like Hyde Park.</p>
-        </div>
-        <div class="region-card">
-          <h4>Rural &amp; Small-Town Ohio</h4>
-          <p>Significantly more affordable than any of the three major metros, with a different economic base rooted more in agriculture and smaller-scale manufacturing.</p>
-        </div>
-      </div>
-
-      <h2 class="section-h2">Check Hazard Data for Ohio Metros</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Swap the ZIP for your own once you're on the tool page.</p>
+      <p class="body">Ohio's safety picture follows its economic history. Cleveland, Dayton, Akron, Toledo, Canton and Springfield are older industrial cities that lost large parts of their populations and manufacturing bases, and they show up with higher rates. Columbus, with a growing economy built around state government, Ohio State University and corporate headquarters, has grown rapidly and has a very different profile. Suburbs around all of these cities usually have much lower recorded crime.</p>
+      <p class="body">Natural hazards include tornadoes in spring and summer, lake-effect snow along Lake Erie in the northeast, and flooding along the Ohio River and its tributaries. Ohio has a state income tax, and many cities add their own city income tax, which can matter if you live in one city and work in another.</p>
+      <h2 class="section-h2">Check Hazard Data for Ohio</h2>
       <div class="tool-links">
-        <a href="/weather.html?zip=43215" class="tool-link">🌦️ Columbus Weather &amp; Alerts</a>
-        <a href="/weather.html?zip=44114" class="tool-link">❄️ Cleveland Lake-Effect Snow Alerts</a>
+        <a href="/weather.html?zip=43215" class="tool-link">🌦️ Columbus Weather</a>
+        <a href="/flood.html?zip=45202" class="tool-link">🌊 Cincinnati Flood Risk</a>
+        <a href="/weather.html?zip=44113" class="tool-link">❄️ Cleveland Weather &amp; Snow</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
       </div>
 
       <h2 class="section-h2">Common Questions About Safety in Ohio</h2>
       <details class="faq-item">
         <summary>Is Ohio safe to live in?</summary>
-        <p>Ohio's three major metros — Columbus, Cleveland, and Cincinnati — each have different economic histories and safety profiles, and suburban ZIP codes generally look different from urban cores in all three. Look up your specific ZIP code rather than relying on citywide reputation.</p>
+        <p>Statewide, Ohio is below the national average for both violent crime (278.0 vs. 316.6 per 100,000 residents) and property crime (1,415 vs. 1,453), for the 12 months through August 2026. The larger cities, other than Columbus, run well above the national violent rate, while many suburbs run far below it.</p>
       </details>
       <details class="faq-item">
-        <summary>What is the safest city in Ohio?</summary>
-        <p>Based on the ZIP-level data in this tool, Cincinnati neighborhoods like Hyde Park tend to show stronger scores, and suburban ZIP codes around all three major metros generally outperform their urban cores. It varies enough block by block that it's worth checking a specific ZIP rather than picking a city on reputation.</p>
+        <summary>Is Columbus safe?</summary>
+        <p>Columbus&#x27;s violent crime rate is 362 per 100,000 residents, a little above the national rate (317), and its property rate is 2,433, above the national figure (1,453). Its safety score is 43 out of 100, higher than Cleveland, Cincinnati, Toledo or Akron.</p>
       </details>
       <details class="faq-item">
-        <summary>Columbus vs Cleveland vs Cincinnati: what's actually different?</summary>
-        <p>Columbus is both the state capital and Ohio's largest city, and has seen the most growth and revitalization in recent years. Cleveland sits on Lake Erie and deals with harsher lake-effect winters along with longer-term Rust Belt economic challenges. Cincinnati sits on the Ohio River in the state's south, with a somewhat different climate and culture than the other two.</p>
+        <summary>Is Cleveland safe?</summary>
+        <p>Cleveland&#x27;s violent crime rate is 1,228 per 100,000 residents, about 3.9 times the national rate, and its safety score is 22. Violent crime fell about 14% over the latest year in the FBI data.</p>
       </details>
       <details class="faq-item">
-        <summary>Is Ohio affordable to live in?</summary>
-        <p>Generally, yes. Ohio's cost of living runs below the national average in most of its major metros compared to coastal states, though Columbus has seen faster price growth than Cleveland or Cincinnati in recent years due to its population growth.</p>
+        <summary>Which Ohio cities have the lowest crime?</summary>
+        <p>In our data, Kettering (83 violent per 100,000), Parma (129), Lakewood (136) and Elyria (206) have the lowest violent rates. Our Ohio data covers only 13 agencies.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Ohio get tornadoes?</summary>
+        <p>Yes. Ohio sees tornadoes most years, mainly from spring through summer, and the western and central parts of the state have the most. Check the weather tool for current alerts on a specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

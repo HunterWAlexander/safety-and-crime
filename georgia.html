@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Georgia ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="Georgia is a major Southern state. Look up safety scores and crime statistics for ZIP codes across Georgia including Atlanta and Savannah." />
+  <title>Georgia Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Georgia crime rates from FBI data for Atlanta, its suburbs and other cities, with comparison to the state and the U.S. and notes on regional hazards." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/georgia" />
-  <meta property="og:title" content="Georgia ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="Georgia is a major Southern state. Look up safety scores and crime statistics for ZIP codes across Georgia including Atlanta and Savannah." />
+  <meta property="og:title" content="Georgia Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Georgia crime rates from FBI data for Atlanta, its suburbs and other cities, with comparison to the state and the U.S. and notes on regional hazards." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is Georgia safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Metro Atlanta's rapid sprawl means newer suburban ZIP codes and the historic urban core can look very different, and Savannah or Augusta look different again. Look up your specific ZIP code rather than a statewide reputation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What part of Georgia has the lowest crime?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the ZIP-level data in this tool, newer suburban developments on Metro Atlanta's edges tend to show stronger safety scores than the historic urban core, reflecting newer housing stock and lower density."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does coastal Georgia get hurricanes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Savannah and the rest of coastal Georgia sit within the Atlantic hurricane belt, with the season running June through November. It's a real factor to weigh alongside crime data for anyone considering the coast."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does Atlanta's sprawl affect safety research?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Metro Atlanta has grown into one of the most sprawling regions in the country, so \"Atlanta\" as a single label covers a huge range of very different ZIP codes. Comparing specific ZIP codes rather than relying on the city's overall reputation matters more here than in most metros."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Georgia safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Georgia is below the national average for both violent crime (292.3 vs. 316.6 per 100,000 residents) and property crime (1,260 vs. 1,453), for the 12 months through August 2026. Within the state, rates range from under 100 violent crimes per 100,000 in some north Atlanta suburbs to more than four times the national rate in Albany."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Is Atlanta safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Atlanta scores 30 out of 100 on our scale, with 802 violent crimes per 100,000 residents, about 2.5 times the national rate, and the FBI data shows violent crime up about 21% over the previous year, though year-to-year changes can partly reflect reporting changes. Conditions vary a lot between neighborhoods."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Georgia cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Roswell (77 per 100,000), Sandy Springs (110), Alpharetta (205), Brookhaven (220) and Smyrna (228) have the lowest violent crime rates, all in the metro Atlanta area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Savannah safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We don't show Savannah because its FBI data fails our consistency checks. Check the Savannah Police Department's own crime data for current figures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Georgia get hurricanes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Georgia is less exposed than Florida or the Carolinas, but the coast and southern parts of the state can be hit by hurricanes and tropical storms, and remnants can bring flooding as far inland as Atlanta. Check the weather and flood tools for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Georgia — ZIP Code Safety Scores</h1>
-      <p class="sub">Georgia is a major Southern state. Look up safety scores and crime statistics for ZIP codes across Georgia including Atlanta and Savannah. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>Georgia — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Atlanta, metro Atlanta suburbs and other Georgia cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,165 +139,79 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link active">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Atlanta</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30301'">
-          <div class="zip-num">30301</div>
-          <div class="zip-hood">Downtown Atlanta</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30305'">
-          <div class="zip-num">30305</div>
-          <div class="zip-hood">Buckhead</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30306'">
-          <div class="zip-num">30306</div>
-          <div class="zip-hood">Virginia Highland</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30307'">
-          <div class="zip-num">30307</div>
-          <div class="zip-hood">Inman Park</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30308'">
-          <div class="zip-num">30308</div>
-          <div class="zip-hood">Midtown</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Savannah</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=31401'">
-          <div class="zip-num">31401</div>
-          <div class="zip-hood">Downtown Savannah</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=31404'">
-          <div class="zip-num">31404</div>
-          <div class="zip-hood">East Savannah</div>
-          <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=31405'">
-          <div class="zip-num">31405</div>
-          <div class="zip-hood">West Savannah</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=31406'">
-          <div class="zip-num">31406</div>
-          <div class="zip-hood">Southside</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=31419'">
-          <div class="zip-num">31419</div>
-          <div class="zip-hood">Southwest Savannah</div>
-          <div class="zip-score" style="color:#d97706;">46 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Augusta</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30901'">
-          <div class="zip-num">30901</div>
-          <div class="zip-hood">Downtown Augusta</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30904'">
-          <div class="zip-num">30904</div>
-          <div class="zip-hood">Harrisburg</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30906'">
-          <div class="zip-num">30906</div>
-          <div class="zip-hood">South Augusta</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30907'">
-          <div class="zip-num">30907</div>
-          <div class="zip-hood">Evans</div>
-          <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=30909'">
-          <div class="zip-num">30909</div>
-          <div class="zip-hood">Belair</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-
       <div class="quick-facts">
         <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~11 million</div></div>
-        <div class="qf-item"><div class="qf-label">Capital &amp; Largest City</div><div class="qf-value">Atlanta</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat ~5.39%)</div></div>
-        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov (coastal)</div></div>
-        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Spring (statewide)</div></div>
-        <div class="qf-item"><div class="qf-label">Population Growth</div><div class="qf-value">Among fastest in U.S.</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Atlanta</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Atlanta</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Flat rate</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov (coast)</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Mar – Jun</div></div>
       </div>
-
+      <h2 class="section-h2">Crime in Georgia: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Georgia at 292.3 violent crimes per 100,000 residents (about 8% below the national rate of 316.6) and 1,260.3 property crimes per 100,000 (about 13% below the national 1,452.6).</p>
+      <p class="body">Georgia is below the national average on both measures, and the numbers are shaped by metro Atlanta. Atlanta itself has a violent crime rate of 802 per 100,000, about 2.5 times the national rate, while its affluent northern suburbs (Sandy Springs, Roswell, Alpharetta) run well below it.</p>
+      <h2 class="section-h2">Georgia's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Atlanta</td><td>525,939</td><td>801.8</td><td>2,760.2</td><td class="up">+21.3%</td><td>30</td></tr>
+<tr><td>Columbus</td><td>200,622</td><td>408.7</td><td>1,812.4</td><td class="up">+7.3%</td><td>44</td></tr>
+<tr><td>Athens</td><td>129,208</td><td>369.9</td><td>1,871.4</td><td class="up">+4.4%</td><td>45</td></tr>
+<tr><td>Sandy Springs</td><td>104,987</td><td>109.5</td><td>1,224.9</td><td class="down">-11.5%</td><td>67</td></tr>
+<tr><td>Roswell</td><td>92,178</td><td>77.0</td><td>659.6</td><td class="down">-41.3%</td><td>77</td></tr>
+<tr><td>Warner Robins</td><td>87,667</td><td>537.3</td><td>2,089.7</td><td class="up">+1.7%</td><td>38</td></tr>
+<tr><td>Alpharetta</td><td>67,702</td><td>205.3</td><td>886.2</td><td class="down">-18.7%</td><td>61</td></tr>
+<tr><td>Albany</td><td>66,132</td><td>1,382.1</td><td>3,539.9</td><td class="up">+19.2%</td><td>21</td></tr>
+<tr><td>Brookhaven</td><td>60,038</td><td>219.9</td><td>1,485.7</td><td class="down">-23.3%</td><td>56</td></tr>
+<tr><td>Smyrna</td><td>57,432</td><td>228.1</td><td>872.3</td><td class="down">-0.8%</td><td>59</td></tr>
+<tr><td>Valdosta</td><td>55,729</td><td>452.2</td><td>3,732.3</td><td class="down">-17.6%</td><td>36</td></tr>
+<tr class="ref"><td>Georgia (statewide)</td><td>—</td><td>292.3</td><td>1,260.3</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown.</p>
+      <h2 class="section-h2">Atlanta and Its Suburbs, and the Rest of Georgia</h2>
+      <p class="body">Atlanta (score 30) had one of the largest increases in violent crime in the table in the latest FBI data, up about 21% over the previous year (changes between reporting years can partly reflect reporting changes, so check Atlanta Police Department's own reports as well). Albany, in southwest Georgia (1,382 violent and 3,540 property crimes per 100,000, score 21), has the highest rates in the table. Valdosta has a property crime rate of 3,732, the second highest.</p>
+      <p class="body">The north Atlanta suburbs show the other end: Roswell (77 violent per 100,000, score 77), Sandy Springs (110, score 67), Alpharetta (205), Brookhaven (220) and Smyrna (228). Columbus (409) and Athens (370) fall in between.</p>
+      <p class="body">Our Georgia dataset has 13 agencies. Savannah and Johns Creek are left out because their data fails our consistency checks, and Augusta and Macon are not in our data yet, so this table is a selection of cities, not the whole state.</p>
       <h2 class="section-h2">About Safety Research in Georgia</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Georgia's safety statistics are dominated by the Atlanta metro area, one of the fastest-growing regions in the entire country over the past two decades. Atlanta's rapid suburban sprawl has created significant variation between newer planned communities on the metro's edges and the historic urban core, while smaller Georgia cities like Savannah and Augusta show different patterns tied to tourism and historic preservation.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Georgia's continued population growth, driven partly by business-friendly tax policy, means new ZIP codes and developments continue to emerge across the Atlanta metro, often showing favorable safety profiles reflecting newer housing stock and lower density compared to established urban neighborhoods.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Weather risk splits along a coastal/inland line similar to other Southeastern states. Savannah and the rest of coastal Georgia sit within the Atlantic hurricane belt, with the season running June through November, while Atlanta and the rest of inland Georgia deal more with spring severe thunderstorm season than direct hurricane landfall — though the remnants of Gulf and Atlantic storms can still bring heavy rain and wind well inland.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Georgia's flat ~5.39% state income tax applies statewide, but with sprawl this significant, Atlanta metro cost of living varies a lot between the urban core and outer suburbs. Our income calculator can help translate that gap into what you'd actually need to earn for a specific ZIP code.</p>
-
-      <h2 class="section-h2">Georgia by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>Metro Atlanta</h4>
-          <p>One of the most sprawling metro areas in the country, with sharp variation between the historic urban core and newer suburban developments on the edges.</p>
-        </div>
-        <div class="region-card">
-          <h4>Savannah &amp; Coastal Georgia</h4>
-          <p>Real hurricane exposure June through November, plus a tourism and historic-preservation economy that shapes crime patterns differently than inland Georgia.</p>
-        </div>
-        <div class="region-card">
-          <h4>Augusta (CSRA)</h4>
-          <p>Smaller metro on the Georgia-South Carolina border, with crime patterns generally more moderate than Atlanta's urban core.</p>
-        </div>
-        <div class="region-card">
-          <h4>North Georgia (Mountains)</h4>
-          <p>A different climate and much lower density than Atlanta or the coast, with a more rural economy.</p>
-        </div>
-      </div>
-
-      <h2 class="section-h2">Check Hazard Data for Georgia Metros</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Swap the ZIP for your own once you're on the tool page.</p>
+      <p class="body">Georgia's population is concentrated in metro Atlanta, one of the largest and most spread-out metros in the country, where safety varies sharply between neighboring municipalities. City boundaries often do not match where people actually live, so a city rate can blend very different neighborhoods. Outside Atlanta, the state includes college towns, military communities such as Warner Robins and Columbus, and smaller cities in the south of the state with high poverty and higher recorded crime.</p>
+      <p class="body">The main weather hazards are tropical storms and hurricanes near the coast and in the south, spring tornadoes, summer heat, and flash flooding from heavy rain. Georgia has a flat state income tax, and property tax rates vary by county and school district.</p>
+      <h2 class="section-h2">Check Hazard Data for Georgia</h2>
       <div class="tool-links">
-        <a href="/weather.html?zip=30301" class="tool-link">🌦️ Atlanta Weather &amp; Alerts</a>
-        <a href="/flood.html?zip=31401" class="tool-link">🌊 Savannah Coastal Flood Risk</a>
+        <a href="/weather.html?zip=30303" class="tool-link">🌦️ Atlanta Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=30303" class="tool-link">🌊 Atlanta Flood Risk</a>
+        <a href="/flood.html?zip=31401" class="tool-link">💧 Savannah Flood Risk</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
       </div>
 
       <h2 class="section-h2">Common Questions About Safety in Georgia</h2>
       <details class="faq-item">
         <summary>Is Georgia safe to live in?</summary>
-        <p>Metro Atlanta's rapid sprawl means newer suburban ZIP codes and the historic urban core can look very different, and Savannah or Augusta look different again. Look up your specific ZIP code rather than a statewide reputation.</p>
+        <p>Statewide, Georgia is below the national average for both violent crime (292.3 vs. 316.6 per 100,000 residents) and property crime (1,260 vs. 1,453), for the 12 months through August 2026. Within the state, rates range from under 100 violent crimes per 100,000 in some north Atlanta suburbs to more than four times the national rate in Albany.</p>
       </details>
       <details class="faq-item">
-        <summary>What part of Georgia has the lowest crime?</summary>
-        <p>Based on the ZIP-level data in this tool, newer suburban developments on Metro Atlanta's edges tend to show stronger safety scores than the historic urban core, reflecting newer housing stock and lower density.</p>
+        <summary>Is Atlanta safe?</summary>
+        <p>Atlanta scores 30 out of 100 on our scale, with 802 violent crimes per 100,000 residents, about 2.5 times the national rate, and the FBI data shows violent crime up about 21% over the previous year, though year-to-year changes can partly reflect reporting changes. Conditions vary a lot between neighborhoods.</p>
       </details>
       <details class="faq-item">
-        <summary>Does coastal Georgia get hurricanes?</summary>
-        <p>Yes. Savannah and the rest of coastal Georgia sit within the Atlantic hurricane belt, with the season running June through November. It's a real factor to weigh alongside crime data for anyone considering the coast.</p>
+        <summary>Which Georgia cities have the lowest crime?</summary>
+        <p>In our data, Roswell (77 per 100,000), Sandy Springs (110), Alpharetta (205), Brookhaven (220) and Smyrna (228) have the lowest violent crime rates, all in the metro Atlanta area.</p>
       </details>
       <details class="faq-item">
-        <summary>How does Atlanta's sprawl affect safety research?</summary>
-        <p>Metro Atlanta has grown into one of the most sprawling regions in the country, so "Atlanta" as a single label covers a huge range of very different ZIP codes. Comparing specific ZIP codes rather than relying on the city's overall reputation matters more here than in most metros.</p>
+        <summary>Is Savannah safe?</summary>
+        <p>We don&#x27;t show Savannah because its FBI data fails our consistency checks. Check the Savannah Police Department&#x27;s own crime data for current figures.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Georgia get hurricanes?</summary>
+        <p>Georgia is less exposed than Florida or the Carolinas, but the coast and southern parts of the state can be hit by hurricanes and tropical storms, and remnants can bring flooding as far inland as Atlanta. Check the weather and flood tools for a specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

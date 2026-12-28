@@ -3,55 +3,63 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Illinois ZIP Code Safety Scores — Safety & Crime</title>
-  <meta name="description" content="Illinois is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Illinois including Chicago and Springfield." />
+  <title>Illinois Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Illinois crime rates from FBI data for downstate cities and Chicago suburbs, with comparison to the U.S. and notes on regional hazards." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/illinois" />
-  <meta property="og:title" content="Illinois ZIP Code Safety Scores — Safety & Crime" />
-  <meta property="og:description" content="Illinois is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Illinois including Chicago and Springfield." />
+  <meta property="og:title" content="Illinois Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Illinois crime rates from FBI data for downstate cities and Chicago suburbs, with comparison to the U.S. and notes on regional hazards." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is Illinois safe to live in?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Illinois safety statistics are dominated by Chicago, but Chicago itself shows some of the widest ZIP-to-ZIP variation of any major U.S. metro. Downstate Illinois and Chicago's suburbs look very different again. Look up your specific ZIP code rather than a citywide or statewide reputation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What part of Illinois has the lowest crime?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Based on the ZIP-level data in this tool, suburban communities in areas like Naperville and the broader DuPage County region consistently show stronger safety scores than Chicago's urban core."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does Chicago show such wide safety score variation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Chicago's North Side, South Side, and West Side have well-documented differences in crime patterns tied to decades of differing economic investment and housing density. A single citywide crime statistic tends to obscure just how differently individual neighborhoods, and even individual ZIP codes, actually perform."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's severe weather season like in Illinois?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Illinois sees a real tornado and severe thunderstorm season, typically spring through early summer, along with harsh winter conditions including extreme cold and heavy snow, especially near Lake Michigan. Check the weather tool for current alerts on a specific ZIP code."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Illinois safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the city. Outside Chicago, rates range from under 100 violent crimes per 100,000 residents in many Chicago suburbs to more than three times the national rate in some downstate cities. We do not yet show Chicago itself on this page because its FBI data is under review."
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Question",
+      "name": "Which Illinois cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, the lowest violent crime rates among Illinois cities with more than 50,000 residents belong to Wheaton (37), Arlington Heights (37), Naperville (56), Mount Prospect (58), Schaumburg (66) per 100,000 residents. All are suburbs of Chicago."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Illinois cities have the highest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among larger cities in our data, Peoria (1,140), Rockford (870), Decatur (699) have the highest violent crime rates per 100,000 residents. Peoria also has the highest property crime rate in the table (3,704)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Naperville safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Naperville's violent crime rate is 56 per 100,000 residents, less than a fifth of the national rate, and its property rate is 593. Its safety score is 80 out of 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Illinois have tornadoes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Illinois sees tornadoes most years, mostly from spring through early summer, with the highest risk in central and southern parts of the state. Check the weather tool for current alerts on a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
     .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
     .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
@@ -101,15 +109,28 @@
     .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
     .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
   </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Illinois — ZIP Code Safety Scores</h1>
-      <p class="sub">Illinois is a major Midwestern state. Look up safety scores and crime statistics for ZIP codes across Illinois including Chicago and Springfield. Click any ZIP code to see the full safety report.</p>
-      
+      <h1>Illinois — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Illinois cities outside Chicago, compared with the U.S., plus the regional hazards that shape life in the state. Data covers the 12 months through August 2026.</p>
+
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
         <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
@@ -118,159 +139,88 @@
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link active">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;"><a href="/chicago" style="color:var(--green);text-decoration:none;">Chicago</a></div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=60601'">
-          <div class="zip-num">60601</div>
-          <div class="zip-hood">The Loop</div>
-          <div class="zip-score" style="color:#dc2626;">28 <span class="zip-grade">F</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=60610'">
-          <div class="zip-num">60610</div>
-          <div class="zip-hood">Gold Coast</div>
-          <div class="zip-score" style="color:#dc2626;">27 <span class="zip-grade">F</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=60614'">
-          <div class="zip-num">60614</div>
-          <div class="zip-hood">Lincoln Park</div>
-          <div class="zip-score" style="color:#dc2626;">30 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=60622'">
-          <div class="zip-num">60622</div>
-          <div class="zip-hood">Wicker Park</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=60657'">
-          <div class="zip-num">60657</div>
-          <div class="zip-hood">Lakeview</div>
-          <div class="zip-score" style="color:#dc2626;">27 <span class="zip-grade">F</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Springfield</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=62701'">
-          <div class="zip-num">62701</div>
-          <div class="zip-hood">Downtown Springfield</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=62702'">
-          <div class="zip-num">62702</div>
-          <div class="zip-hood">North End</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=62703'">
-          <div class="zip-num">62703</div>
-          <div class="zip-hood">East Side</div>
-          <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=62704'">
-          <div class="zip-num">62704</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=62711'">
-          <div class="zip-num">62711</div>
-          <div class="zip-hood">Southwest</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Naperville</div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=60540'">
-          <div class="zip-num">60540</div>
-          <div class="zip-hood">Downtown Naperville</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=60563'">
-          <div class="zip-num">60563</div>
-          <div class="zip-hood">North Naperville</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=60564'">
-          <div class="zip-num">60564</div>
-          <div class="zip-hood">South Naperville</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=60565'">
-          <div class="zip-num">60565</div>
-          <div class="zip-hood">West Naperville</div>
-          <div class="zip-score" style="color:#d97706;">52 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-
       <div class="quick-facts">
         <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~12.5 million</div></div>
         <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Springfield</div></div>
         <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Chicago</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes (flat 4.95%)</div></div>
-        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Spring – early summer</div></div>
-        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Harsh, worse near Lake Michigan</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Flat rate</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Mar – Jul</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Nov – Mar</div></div>
       </div>
-
+      <h2 class="section-h2">Crime in Illinois: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Illinois at 203.5 violent crimes per 100,000 residents (about 36% below the national rate of 316.6) and 1,243.9 property crimes per 100,000 (about 14% below the national 1,452.6).</p>
+      <p class="body">Chicago is not in the table below. Its data in the FBI feed currently stops earlier than the rest of the state, and we are checking it against the City of Chicago's own published data before we show it. Until then, this page covers the other large Illinois cities, and the statewide figure above is the FBI's own estimate, which may not reflect every agency, so read it with caution.</p>
+      <p class="body">Outside Chicago the picture splits sharply. Downstate cities such as Peoria, Rockford and Decatur have violent crime rates two to three-and-a-half times the national rate, while most of the Chicago suburbs in our data run at a fraction of it.</p>
+      <h2 class="section-h2">Illinois's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Naperville</td><td>154,062</td><td>55.8</td><td>593.3</td><td class="down">-32.3%</td><td>80</td></tr>
+<tr><td>Joliet</td><td>152,211</td><td>316.7</td><td>1,098.5</td><td class="down">-4.2%</td><td>52</td></tr>
+<tr><td>Rockford</td><td>147,186</td><td>870.3</td><td>2,235.3</td><td class="down">-10.9%</td><td>30</td></tr>
+<tr><td>Peoria</td><td>111,389</td><td>1,140.1</td><td>3,704.1</td><td class="down">-5.9%</td><td>23</td></tr>
+<tr><td>Champaign</td><td>92,875</td><td>383.3</td><td>1,979.0</td><td class="down">-11.0%</td><td>44</td></tr>
+<tr><td>Waukegan</td><td>88,433</td><td>369.8</td><td>1,428.2</td><td class="down">-8.9%</td><td>47</td></tr>
+<tr><td>Cicero</td><td>81,401</td><td>194.1</td><td>1,099.5</td><td class="down">-30.1%</td><td>60</td></tr>
+<tr><td>Schaumburg</td><td>76,773</td><td>66.4</td><td>1,701.1</td><td class="up">+4.1%</td><td>67</td></tr>
+<tr><td>Evanston</td><td>75,562</td><td>121.8</td><td>1,977.2</td><td class="down">-5.2%</td><td>60</td></tr>
+<tr><td>Arlington Heights</td><td>75,155</td><td>37.3</td><td>915.4</td><td class="down">-33.3%</td><td>79</td></tr>
+<tr><td>Bolingbrook</td><td>74,990</td><td>166.7</td><td>556.1</td><td class="down">-19.4%</td><td>67</td></tr>
+<tr><td>Decatur</td><td>68,221</td><td>699.2</td><td>2,538.8</td><td class="up">+12.2%</td><td>33</td></tr>
+<tr><td>Palatine</td><td>65,532</td><td>80.9</td><td>656.2</td><td class="up">+3.9%</td><td>76</td></tr>
+<tr><td>Skokie</td><td>65,401</td><td>139.1</td><td>2,313.4</td><td class="down">-7.1%</td><td>56</td></tr>
+<tr><td>Des Plaines</td><td>58,435</td><td>99.3</td><td>821.4</td><td class="down">-24.7%</td><td>72</td></tr>
+<tr><td>Oak Lawn</td><td>56,136</td><td>90.9</td><td>1,514.2</td><td class="down">-3.8%</td><td>66</td></tr>
+<tr><td>Mount Prospect</td><td>55,157</td><td>58.0</td><td>743.3</td><td class="down">-22.0%</td><td>78</td></tr>
+<tr><td>Berwyn</td><td>54,703</td><td>177.3</td><td>1,601.4</td><td class="down">-17.8%</td><td>58</td></tr>
+<tr><td>Tinley Park</td><td>54,618</td><td>89.7</td><td>1,052.8</td><td class="down">-15.5%</td><td>71</td></tr>
+<tr><td>Wheaton</td><td>53,702</td><td>37.2</td><td>571.7</td><td class="up">+0.0%</td><td>83</td></tr>
+<tr class="ref"><td>Illinois (statewide)</td><td>—</td><td>203.5</td><td>1,243.9</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Evanston (through July 2026) runs slightly earlier than the rest. Chicago is not shown on this page yet.</p>
+      <h2 class="section-h2">Downstate Cities vs. Chicago Suburbs</h2>
+      <p class="body">Peoria (1,140 violent and 3,704 property crimes per 100,000, score 23), Rockford (870, score 30) and Decatur (699, score 33) have the highest rates of the larger Illinois cities in our data. Champaign (383) and Waukegan (370) are closer to the national rate.</p>
+      <p class="body">The suburbs are at the other end. Wheaton (37 violent per 100,000), Arlington Heights (37), Mount Prospect (58), Naperville (56) and Palatine (81) all run at about a quarter of the national violent rate or less, and score between 76 and 83. Cicero and Berwyn, which border Chicago, are also lower than you might expect (194 and 177).</p>
+      <p class="body">Orland Park and Bloomington are left out of the table because their data fails our consistency checks.</p>
       <h2 class="section-h2">About Safety Research in Illinois</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Illinois's safety statistics are heavily influenced by Chicago, the state's dominant metro area and third-largest city in the country. Chicago's well-documented variation between North Side, South Side, and West Side neighborhoods means the city alone shows some of the widest safety score ranges of any major U.S. metro, while downstate Illinois cities like Springfield show patterns more typical of smaller Midwestern communities.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Suburban Chicago communities, particularly in areas like Naperville and the broader DuPage County region, consistently rank among the safer ZIP codes in the state. When researching Illinois safety data, it's important to recognize how much Chicago's internal variation can skew perceptions of the city and state as a whole.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Weather is a real factor too, not just crime. Illinois sits in a genuine severe thunderstorm and tornado corridor, with the highest activity typically in spring and early summer, and winters can turn harsh fast — especially near Lake Michigan, where lake-effect conditions can intensify snowfall along the Chicago shoreline. It's worth checking current weather alerts alongside crime data if you're relocating.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Illinois's flat 4.95% state income tax applies statewide, but cost of living otherwise varies enormously between Chicago's core, its suburbs, and downstate communities like Springfield. Our income calculator can help translate that gap into what you'd actually need to earn for a specific ZIP code rather than relying on statewide averages.</p>
-
-      <h2 class="section-h2">Illinois by Region: What Actually Changes</h2>
-      <div class="region-grid">
-        <div class="region-card">
-          <h4>Chicago Metro</h4>
-          <p>Some of the widest ZIP-to-ZIP safety score variation of any major U.S. city, tied to decades of differing investment across the North, South, and West Sides.</p>
-        </div>
-        <div class="region-card">
-          <h4>Chicago Suburbs (Naperville, DuPage County)</h4>
-          <p>Consistently among the state's safer ZIP codes, with a suburban housing stock and lower density than the urban core.</p>
-        </div>
-        <div class="region-card">
-          <h4>Downstate Illinois (Springfield)</h4>
-          <p>The state capital and much of downstate Illinois show crime patterns more typical of smaller Midwestern communities than a major metro.</p>
-        </div>
-        <div class="region-card">
-          <h4>Rural Illinois</h4>
-          <p>Heavily agricultural, lower density, and more affordable than the Chicago metro, with less severe weather exposure than the lakefront.</p>
-        </div>
-      </div>
-
-      <h2 class="section-h2">Check Hazard Data for Illinois Metros</h2>
-      <p style="font-size:14px;line-height:1.7;color:#444;margin-bottom:8px;">Crime score is one piece of the picture in a state with real tornado and winter storm exposure. Swap the ZIP for your own once you're on the tool page.</p>
+      <p class="body">Illinois's safety landscape is dominated by the Chicago metro area, which holds most of the state's population and includes everything from dense city neighborhoods to affluent collar-county suburbs in DuPage, Lake, Cook and Will counties. Downstate Illinois has smaller, older cities that have lost population and show higher crime rates than the suburbs. Rates that blend the two, such as a state average, tell you little about either place.</p>
+      <p class="body">Weather hazards include spring tornadoes and severe thunderstorms, river flooding on the Mississippi, Illinois and Ohio systems, and harsh winters with lake-effect snow near Lake Michigan. Illinois has a flat state income tax, and property taxes in the Chicago area are among the highest in the country, which is a big factor in housing costs.</p>
+      <h2 class="section-h2">Check Hazard Data for Illinois</h2>
       <div class="tool-links">
         <a href="/weather.html?zip=60601" class="tool-link">🌦️ Chicago Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=60601" class="tool-link">🌊 Chicago Flood Risk</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
-        <a href="/safest-cities" class="tool-link">🏆 Safest Cities Ranking</a>
       </div>
 
       <h2 class="section-h2">Common Questions About Safety in Illinois</h2>
       <details class="faq-item">
         <summary>Is Illinois safe to live in?</summary>
-        <p>Illinois safety statistics are dominated by Chicago, but Chicago itself shows some of the widest ZIP-to-ZIP variation of any major U.S. metro. Downstate Illinois and Chicago's suburbs look very different again. Look up your specific ZIP code rather than a citywide or statewide reputation.</p>
+        <p>It depends on the city. Outside Chicago, rates range from under 100 violent crimes per 100,000 residents in many Chicago suburbs to more than three times the national rate in some downstate cities. We do not yet show Chicago itself on this page because its FBI data is under review.</p>
       </details>
       <details class="faq-item">
-        <summary>What part of Illinois has the lowest crime?</summary>
-        <p>Based on the ZIP-level data in this tool, suburban communities in areas like Naperville and the broader DuPage County region consistently show stronger safety scores than Chicago's urban core.</p>
+        <summary>Which Illinois cities have the lowest crime?</summary>
+        <p>In our data, the lowest violent crime rates among Illinois cities with more than 50,000 residents belong to Wheaton (37), Arlington Heights (37), Naperville (56), Mount Prospect (58), Schaumburg (66) per 100,000 residents. All are suburbs of Chicago.</p>
       </details>
       <details class="faq-item">
-        <summary>Why does Chicago show such wide safety score variation?</summary>
-        <p>Chicago's North Side, South Side, and West Side have well-documented differences in crime patterns tied to decades of differing economic investment and housing density. A single citywide crime statistic tends to obscure just how differently individual neighborhoods, and even individual ZIP codes, actually perform.</p>
+        <summary>Which Illinois cities have the highest crime?</summary>
+        <p>Among larger cities in our data, Peoria (1,140), Rockford (870), Decatur (699) have the highest violent crime rates per 100,000 residents. Peoria also has the highest property crime rate in the table (3,704).</p>
       </details>
       <details class="faq-item">
-        <summary>What's severe weather season like in Illinois?</summary>
-        <p>Illinois sees a real tornado and severe thunderstorm season, typically spring through early summer, along with harsh winter conditions including extreme cold and heavy snow, especially near Lake Michigan. Check the weather tool for current alerts on a specific ZIP code.</p>
+        <summary>Is Naperville safe?</summary>
+        <p>Naperville&#x27;s violent crime rate is 56 per 100,000 residents, less than a fifth of the national rate, and its property rate is 593. Its safety score is 80 out of 100.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Illinois have tornadoes?</summary>
+        <p>Yes. Illinois sees tornadoes most years, mostly from spring through early summer, with the highest risk in central and southern parts of the state. Check the weather tool for current alerts on a specific ZIP code.</p>
       </details>
 
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
