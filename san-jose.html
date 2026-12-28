@@ -3,159 +3,269 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>San Jose, CA ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="San Jose is the tenth largest city in the U.S. and heart of Silicon Valley. Look up safety scores and crime statistics for any San Jose ZIP code." />
-  <meta name="keywords" content="san jose zip code safety, safest neighborhoods san jose, san jose crime statistics, san jose neighborhood safety scores" />
+  <title>San Jose Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="San Jose has one of the lowest homicide rates of any big city (2.6 per 100,000) but above-average property crime. Real FBI numbers through August 2026, with trends and comparisons to San Diego and Los Angeles." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/san-jose" />
-  <meta property="og:title" content="San Jose ZIP Code Safety Scores" />
-  <meta property="og:description" content="San Jose is the tenth largest city in the U.S. and heart of Silicon Valley. Look up safety scores and crime statistics for any San Jose ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="San Jose Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="San Jose has one of the lowest homicide rates of any big city (2.6 per 100,000) but above-average property crime. Real FBI numbers through August 2026, with trends and comparisons to San Diego and Los Angeles." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is San Jose safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with other big cities, San Jose has relatively low violent crime and a very low homicide rate, but its property crime is above average. In the 12 months through August 2026, the San Jose Police Department reported 458 violent crimes and 2,376 property crimes per 100,000 residents, roughly 1.4 and 1.6 times the national rates. That gives San Jose a Safety Score of 40 on our scale, where 50 is the U.S. average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in San Jose going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In the 12 months through August 2026, violent crime fell 16.9% and property crime fell 3.9% compared with the 12 months before. Calendar-year violent crime fell from 6,047 in 2023 to 5,027 in 2025. Homicides rose from 21 to 26 over the latest 12 months, but that is five more deaths in a city of about a million people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is San Jose the safest big city in the country?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its mayor has said so, according to San Jose Spotlight. On our numbers, San Jose has the lowest homicide rate of the big cities we cover in detail (2.6 per 100,000), but San Diego's violent crime rate (388) and property crime rate (1,566) are lower than San Jose's (458 and 2,376). Which city is safest depends on the measure and the cities you include."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does San Jose compare with Los Angeles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "San Jose's violent crime rate (458 per 100,000) is about 30% lower than Los Angeles's (652), but its property crime rate (2,376) is higher than Los Angeles's (2,115). Both cover the same 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every San Jose ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole San Jose Police Department's numbers for every San Jose ZIP and says so on the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these numbers include Santa Clara, Sunnyvale or Palo Alto?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They cover the San Jose Police Department's jurisdiction, which is the City of San Jose. Santa Clara, Sunnyvale, Mountain View, Palo Alto and other nearby cities have their own police departments."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;} .qf-value.amber{color:#d97706;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>San Jose, CA — ZIP Code Safety Scores</h1>
-      <p class="sub">San Jose is the tenth largest city in the U.S. and heart of Silicon Valley. Look up safety scores and crime statistics for any San Jose ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>San Jose, CA — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the San Jose Police Department: how San Jose compares with the rest of the country and with other California cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-link">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-link">Phoenix</a>
-        <a href="/philadelphia" class="city-link">Philadelphia</a>
-        <a href="/san-antonio" class="city-link">San Antonio</a>
-        <a href="/san-diego" class="city-link">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-linkactive">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link active">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95101'" style="cursor:pointer;">
-          <div class="zip-num">95101</div>
-          <div class="zip-hood">Downtown San Jose</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95110'" style="cursor:pointer;">
-          <div class="zip-num">95110</div>
-          <div class="zip-hood">Downtown / Arena</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95112'" style="cursor:pointer;">
-          <div class="zip-num">95112</div>
-          <div class="zip-hood">East San Jose</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95116'" style="cursor:pointer;">
-          <div class="zip-num">95116</div>
-          <div class="zip-hood">Alum Rock</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95117'" style="cursor:pointer;">
-          <div class="zip-num">95117</div>
-          <div class="zip-hood">West San Jose</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95118'" style="cursor:pointer;">
-          <div class="zip-num">95118</div>
-          <div class="zip-hood">Blossom Valley</div>
-          <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95120'" style="cursor:pointer;">
-          <div class="zip-num">95120</div>
-          <div class="zip-hood">Almaden Valley</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95125'" style="cursor:pointer;">
-          <div class="zip-num">95125</div>
-          <div class="zip-hood">Willow Glen</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95126'" style="cursor:pointer;">
-          <div class="zip-num">95126</div>
-          <div class="zip-hood">Rose Garden</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=95128'" style="cursor:pointer;">
-          <div class="zip-num">95128</div>
-          <div class="zip-hood">West San Jose</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value ">40 <span style="font-size:15px;">C</span></div><div class="qf-sub">Below Average · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">458</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">2,376</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value green">-16.9%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">26</div><div class="qf-sub">+23.8% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">San Jose's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the San Jose Police Department reported 4,557 violent crimes and 23,629 property crimes to the FBI. That is about 12 violent and 65 property offenses a day in a city of roughly 1.0 million people.</p>
+      <p class="body">San Jose has far fewer homicides and other violent crime than most big cities, but a property crime rate that is above average. Its violent crime rate (458.3 per 100,000) is about 1.4 times the national rate (316.6), but it is only 1.1 times the California rate (411.8). Its property crime rate (2,376.1) is about 1.6 times the national rate and above California's (1,669.4). On our Safety Score, where 50 is the U.S. average, San Jose scores 40 out of 100, a grade of C (below average).</p>
+      <p class="body">The standout is homicide: 2.6 per 100,000, below the national rate (3.9) and the lowest of the big cities where we have a full breakdown. Aggravated assault is about 68% of violent crime (311.7 per 100,000, 1.3 times the U.S. rate), robbery (93.9) is about 2.1 times, and reported rape (50.0) is about 1.4 times. On the property side, larceny-theft (1,597.1) is about 1.5 times the U.S. rate, vehicle theft (473.0) about 2.8 times and burglary (290.6) about 1.6 times.</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in San Jose</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        San Jose sits at the heart of Silicon Valley and is the tenth-largest city in the U.S. As one of the wealthiest major
-        metros in the country, San Jose generally shows stronger safety profiles than many comparably sized cities, particularly
-        in residential neighborhoods like Almaden Valley and Willow Glen.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        San Jose's high cost of living and tech-driven economy have shaped a city with relatively low density sprawl compared to
-        other major California cities, which tends to correlate with more favorable safety scores across much of the metro area.
-      </p>
+      <h2 class="section-h2">Every offense, compared with California and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>California rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>4,557</td><td>458.3</td><td>316.6</td><td>411.8</td><td class="down">-16.9%</td></tr>
+<tr class=""><td>Homicide</td><td>26</td><td>2.6</td><td>3.9</td><td>3.1</td><td class="up">+23.8%</td></tr>
+<tr class=""><td>Rape</td><td>497</td><td>50.0</td><td>35.5</td><td>32.7</td><td class="down">-20.5%</td></tr>
+<tr class=""><td>Robbery</td><td>934</td><td>93.9</td><td>44.4</td><td>85.0</td><td class="down">-26.5%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>3,100</td><td>311.7</td><td>232.8</td><td>291.0</td><td class="down">-13.2%</td></tr>
+<tr class="tot"><td>All property crime</td><td>23,629</td><td>2,376.1</td><td>1,452.6</td><td>1,669.4</td><td class="down">-3.9%</td></tr>
+<tr class=""><td>Burglary</td><td>2,890</td><td>290.6</td><td>176.2</td><td>225.1</td><td class="down">-19.6%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>15,882</td><td>1,597.1</td><td>1,096.7</td><td>1,165.8</td><td class="up">+2.3%</td></tr>
+<tr class=""><td>Vehicle theft</td><td>4,704</td><td>473.0</td><td>171.0</td><td>262.6</td><td class="down">-11.7%</td></tr>
+<tr class=""><td>Arson</td><td>153</td><td>15.4</td><td>8.8</td><td>15.9</td><td class="up">+7.0%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the San Jose Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (994,435). U.S. and California rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+
+
+      <h2 class="section-h2">Is crime in San Jose going down?</h2>
+      <p class="body">Yes. Violent crime reported in the latest 12 months is 16.9% below the 12 months before, led by robbery (-26.5%), rape (-20.5%) and aggravated assault (-13.2%). Property crime is down 3.9%, with burglary down 19.6% and vehicle theft down 11.7%, while larceny-theft rose slightly (+2.3%). Homicides rose from 21 to 26, but that is five more deaths, so the percentage (+23.8%) overstates the change.</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:83%;background:#dc2626;"></span></span><span class="bar-n">5,046</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">6,047</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:97%;background:#dc2626;"></span></span><span class="bar-n">5,850</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:83%;background:#dc2626;"></span></span><span class="bar-n">5,027</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">25,539</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:96%;background:#d97706;"></span></span><span class="bar-n">24,437</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:99%;background:#d97706;"></span></span><span class="bar-n">25,273</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:94%;background:#d97706;"></span></span><span class="bar-n">23,911</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the San Jose Police Department. Reported violent crime was -14.1% in 2025 versus 2024 and -0.4% versus 2022. Reported homicides went from 35 in 2022 to 23 in 2025 (-34.3%).</p>
+
+      <p class="body">Violent crime peaked in 2023 at 6,047 reported offenses and fell to 5,027 in 2025, a drop of about 17%. San Jose Spotlight, citing FBI and police data, reported that violent crime fell 15% in 2025 and property crime 7%, which is close to our figures (-14.1% and -5.4%). Reported vehicle theft fell from 7,320 in 2023 to 5,177 in 2025, and the Patch version of that report notes it is part of a longer decline that began after a peak in 2017.</p>
+      <p class="body">Homicides have been low and stable. The FBI figures show 35 in 2022, 35 in 2023, 26 in 2024 and 23 in 2025. The San Jose Police Department reported 26 homicides in each of 2024 and 2025, according to NBC Bay Area, so the department's 2025 count is three higher than the FBI's figure. Our data can't tell us why the counts differ. KTVU reported that the department says it has solved 100% of its homicides since 2022 and that the city averages about 33 homicides a year.</p>
+      <p class="body">Reported rape has fallen sharply, from 894 in 2022 to 558 in 2025. Rape is the category most affected by reporting practices and definitions, so we are cautious about reading that as a pure decline in offenses.</p>
+
+      <h2 class="section-h2">San Jose vs. San Diego, Los Angeles and other California cities</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>San Jose</td><td>994,435</td><td>458.3</td><td>2,376.1</td><td>-16.9%</td><td>40</td></tr>
+<tr class=""><td>San Diego</td><td>1,409,432</td><td>388.3</td><td>1,566.2</td><td>+0.4%</td><td>46</td></tr>
+<tr class=""><td>Los Angeles</td><td>3,874,484</td><td>651.9</td><td>2,115.4</td><td>-4.7%</td><td>35</td></tr>
+<tr class=""><td>Long Beach</td><td>447,317</td><td>539.0</td><td>2,119.5</td><td>-22.5%</td><td>38</td></tr>
+<tr class=""><td>Sacramento</td><td>538,389</td><td>666.6</td><td>2,043.5</td><td>-8.5%</td><td>35</td></tr>
+<tr class=""><td>Fresno</td><td>551,969</td><td>654.2</td><td>2,506.3</td><td>-11.5%</td><td>34</td></tr>
+<tr class="ref"><td>California</td><td>—</td><td>411.8</td><td>1,669.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">San Jose's violent crime rate (458) is higher than San Diego's (388), but lower than Los Angeles (652), Sacramento (667) and Fresno (654), and also lower than Long Beach (539). On property crime San Jose (2,376) is above San Diego (1,566) and Los Angeles (2,115) and just below Fresno (2,506).</p>
+      <p class="body">That mix is the point: San Jose's reputation for safety rests mainly on its low homicide and violent crime numbers, while its car break-ins and other thefts are not especially low. Mayor Matt Mahan has called San Jose the safest big city in the country, according to San Jose Spotlight. By the rates in this table, San Diego's violent and property crime rates are lower, so the claim depends on which measure and which cities you count.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, San Jose reported 17 homicide clearances against 26 homicides (65%), 1,833 violent-crime clearances against 4,557 offenses (40%) and 1,619 property-crime clearances against 23,629 offenses (7%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every San Jose ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in San Jose, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the San Jose Police Department's jurisdiction, which is the City of San Jose. Santa Clara, Sunnyvale, Mountain View, Palo Alto and other Silicon Valley cities have their own departments, and the Santa Clara County Sheriff covers unincorporated areas, so their crime is not in these numbers even where an address says San Jose.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported. Rape counts depend on definitions and reporting practices that differ between departments.</p>
+      <p class="body"><b>Small counts.</b> San Jose has only a few dozen homicides a year, so changes of a handful of cases show up as large percentages. The raw counts are a better guide for that category.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The San Jose Police Department publishes monthly crime statistics, including incident counts by offense type, on its website. Those tables are city-wide, so they won't tell you which blocks are quieter than others. Reports are filed by where an incident happened, so shopping districts and transit areas can show higher counts that reflect traffic rather than residents. Check an area's trend over several months before drawing conclusions.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=95113" class="tool-link">🔎 Look up a San Jose ZIP code</a>
+        <a href="/weather.html" class="tool-link">☀️ Weather</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/california" class="tool-link">📍 California overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in San Jose</h2>
+      <details class="faq-item">
+        <summary>Is San Jose safe?</summary>
+        <p>Compared with other big cities, San Jose has relatively low violent crime and a very low homicide rate, but its property crime is above average. In the 12 months through August 2026, the San Jose Police Department reported 458 violent crimes and 2,376 property crimes per 100,000 residents, roughly 1.4 and 1.6 times the national rates. That gives San Jose a Safety Score of 40 on our scale, where 50 is the U.S. average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in San Jose going down?</summary>
+        <p>Yes. In the 12 months through August 2026, violent crime fell 16.9% and property crime fell 3.9% compared with the 12 months before. Calendar-year violent crime fell from 6,047 in 2023 to 5,027 in 2025. Homicides rose from 21 to 26 over the latest 12 months, but that is five more deaths in a city of about a million people.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is San Jose the safest big city in the country?</summary>
+        <p>Its mayor has said so, according to San Jose Spotlight. On our numbers, San Jose has the lowest homicide rate of the big cities we cover in detail (2.6 per 100,000), but San Diego&#x27;s violent crime rate (388) and property crime rate (1,566) are lower than San Jose&#x27;s (458 and 2,376). Which city is safest depends on the measure and the cities you include.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does San Jose compare with Los Angeles?</summary>
+        <p>San Jose&#x27;s violent crime rate (458 per 100,000) is about 30% lower than Los Angeles&#x27;s (652), but its property crime rate (2,376) is higher than Los Angeles&#x27;s (2,115). Both cover the same 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every San Jose ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole San Jose Police Department&#x27;s numbers for every San Jose ZIP and says so on the page.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do these numbers include Santa Clara, Sunnyvale or Palo Alto?</summary>
+        <p>No. They cover the San Jose Police Department&#x27;s jurisdiction, which is the City of San Jose. Santa Clara, Sunnyvale, Mountain View, Palo Alto and other nearby cities have their own police departments.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./California comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, San Jose Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        Local trend reporting: <a href="https://sanjosespotlight.com/reported-crime-in-san-jose-fell-in-2025/" rel="noopener">San Jose Spotlight, reported crime in San Jose fell in 2025</a>; <a href="https://www.nbcbayarea.com/news/local/san-jose-crime-2025/4017383/" rel="noopener">NBC Bay Area, San Jose crime in 2025</a>; <a href="https://patch.com/california/campbell/reported-crime-san-jose-fell-2025" rel="noopener">Patch, reported crime in San Jose fell in 2025</a>; <a href="https://www.ktvu.com/news/san-jose-police-has-100-homicide-clearance-rate" rel="noopener">KTVU, San Jose police homicide clearance rate</a>.<br>
+        Department statistics: <a href="https://www.sjpd.org/records/crime-stats-maps/crime-statistics" rel="noopener">San Jose Police Department, Crime Statistics</a>.
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (San Jose Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

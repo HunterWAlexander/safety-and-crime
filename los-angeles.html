@@ -3,161 +3,271 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Los Angeles, CA ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Los Angeles is the second largest city in the U.S. Look up safety scores and crime statistics for any LA ZIP code." />
-  <meta name="keywords" content="los angeles zip code safety, safest neighborhoods los angeles, los angeles crime statistics, los angeles neighborhood safety scores" />
+  <title>Los Angeles Crime Rate &amp; Safety Score (FBI Data) — Safety &amp; Crime</title>
+  <meta name="description" content="Los Angeles&#x27;s violent crime rate is 652 per 100,000 residents and fell 4.7% in the last year. Real FBI numbers through August 2026, with a plain explanation of the 2024 data gap and comparisons to San Diego and San Jose." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/los-angeles" />
-  <meta property="og:title" content="Los Angeles ZIP Code Safety Scores" />
-  <meta property="og:description" content="Los Angeles is the second largest city in the U.S. Look up safety scores and crime statistics for any LA ZIP code." />
-  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Los Angeles Crime Rate &amp; Safety Score (FBI Data)" />
+  <meta property="og:description" content="Los Angeles&#x27;s violent crime rate is 652 per 100,000 residents and fell 4.7% in the last year. Real FBI numbers through August 2026, with a plain explanation of the 2024 data gap and comparisons to San Diego and San Jose." />
+  <meta property="og:type" content="article" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Los Angeles safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compared with the U.S. as a whole, Los Angeles has high violent crime and moderately high property crime. In the 12 months through August 2026, the Los Angeles Police Department reported 652 violent crimes and 2,115 property crimes per 100,000 residents, roughly 2.1 and 1.5 times the national rates. That gives Los Angeles a Safety Score of 35 on our scale, where 50 is the U.S. average. Crime varies enormously by neighborhood in a city this large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in Los Angeles going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Violent crime is. It fell 4.7% in the 12 months through August 2026 compared with the 12 months before, and from 31,772 reported offenses in 2022 to 25,978 in 2025. LAPD reported 230 homicides in 2025, the fewest since 1966. We can't give a reliable property crime trend, because the LAPD's 2024 records-system change left a gap in the FBI's property data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does this page not show property crime trends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI's counts of Los Angeles property crime were 107,956 in 2023, 55,306 in 2024 and 87,524 in 2025. A drop that large and then a rebound is far more likely to reflect an incomplete 2024 record, after the police department changed records systems in March 2024, than a real change in crime. Rather than show a misleading percentage, we leave the property trend out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Los Angeles safer than San Diego?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By these measures, San Diego has lower crime. Los Angeles's violent crime rate (652 per 100,000) is about 68% higher than San Diego's (388), and its property crime rate (2,115) is about 35% higher than San Diego's (1,566). Both figures cover the same 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does every Los Angeles ZIP code show the same crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Los Angeles Police Department's numbers for every Los Angeles ZIP and says so on the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these numbers include Long Beach, Santa Monica or Beverly Hills?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They cover the Los Angeles Police Department's jurisdiction, which is the City of Los Angeles. Long Beach, Santa Monica, Beverly Hills, Pasadena and others have their own police departments, and the Los Angeles County Sheriff's Department covers unincorporated areas and contract cities."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    .city-wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
-    .city-wrap h1 { font-size: 26px; color: var(--green); margin-bottom: 6px; }
-    .city-wrap .sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
-    .zip-table { display: flex; flex-direction: column; gap: 8px; margin: 20px 0; }
-    .zip-row {
-      display: grid; grid-template-columns: 90px 1fr 100px 120px;
-      align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .zip-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-    .zip-row.low  { border-left: 3px solid #16a34a; }
-    .zip-row.medium { border-left: 3px solid #d97706; }
-    .zip-row.high { border-left: 3px solid #dc2626; }
-    .zip-num  { font-size: 16px; font-weight: 700; }
-    .zip-hood { font-size: 13px; color: #555; }
-    .zip-score { font-size: 16px; font-weight: 700; }
-    .zip-grade { font-size: 13px; font-weight: 600; }
-    .zip-risk { font-size: 12px; font-weight: 600; text-align: right; }
-    .low-text { color: #16a34a; }
-    .medium-text { color: #d97706; }
-    .high-text { color: #dc2626; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--green); text-decoration: none; margin-bottom: 24px; }
-    .back-link:hover { text-decoration: underline; }
-    .search-cta { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center; }
-    .search-cta p { font-size: 14px; color: #15803d; margin-bottom: 12px; }
-    .search-cta a { background: var(--green); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .city-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-    .city-link { background: #f3f4f6; border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; }
-    .city-link:hover { background: #e5e7eb; }
-    .city-link.active { background: var(--green); color: #fff; border-color: var(--green); }
-    @media(max-width:600px){
-      .zip-row { grid-template-columns: 80px 1fr; gap: 6px; }
-      .zip-score, .zip-risk { grid-column: span 1; }
-    }
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:22px;font-weight:700;color:#111827;}
+    .qf-value.red{color:#dc2626;} .qf-value.green{color:#16a34a;} .qf-value.amber{color:#d97706;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .section-h2{font-size:19px;color:var(--green);margin:34px 0 12px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+    table.data tr.cur td{background:#f0fdf4;font-weight:600;}
+    table.data tr.ref td{color:#6b7280;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+    .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0;}
+    .chart-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .chart-card h4{font-size:13px;color:#374151;margin-bottom:10px;}
+    .bar-row{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:12px;}
+    .bar-y{color:#6b7280;} .bar-n{text-align:right;color:#374151;font-variant-numeric:tabular-nums;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;display:block;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .callout{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.7;color:#78350f;margin:16px 0;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .sources{font-size:12px;color:#6b7280;line-height:1.8;}
+    .sources a{color:var(--green);}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
-
   <div style="padding-top:var(--topbar-h);">
-    <div class="city-wrap">
+    <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Los Angeles, CA — ZIP Code Safety Scores</h1>
-      <p class="sub">Los Angeles is the second largest city in the U.S. Look up safety scores and crime statistics for any LA ZIP code. Click any ZIP code to see the full safety report including violent crime, property crime, home values, and more.</p>
+      <h1>Los Angeles, CA — Crime Rate and Safety</h1>
+      <p class="sub">Real FBI crime numbers for the Los Angeles Police Department: how Los Angeles compares with the rest of the country and with other California cities, and whether crime is going up or down.</p>
+      <p class="byline">Data: FBI Crime Data Explorer, 12 months through August 2026 · Refreshed monthly · Page reviewed December 2026</p>
 
-      <div class="city-links">
-        <a href="/houston" class="city-link">Houston</a>
-        <a href="/new-york" class="city-link">New York</a>
-        <a href="/los-angeles" class="city-linkactive">Los Angeles</a>
-        <a href="/chicago" class="city-link">Chicago</a>
-        <a href="/phoenix" class="city-link">Phoenix</a>
-        <a href="/philadelphia" class="city-link">Philadelphia</a>
-        <a href="/san-antonio" class="city-link">San Antonio</a>
-        <a href="/san-diego" class="city-link">San Diego</a>
-        <a href="/dallas" class="city-link">Dallas</a>
-        <a href="/san-jose" class="city-link">San Jose</a>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link active">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
 
-      <div class="zip-table">
-        
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=90001'" style="cursor:pointer;">
-          <div class="zip-num">90001</div>
-          <div class="zip-hood">South LA</div>
-          <div class="zip-score" style="color:#dc2626;">35 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90012'" style="cursor:pointer;">
-          <div class="zip-num">90012</div>
-          <div class="zip-hood">Downtown LA</div>
-          <div class="zip-score" style="color:#d97706;">44 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90024'" style="cursor:pointer;">
-          <div class="zip-num">90024</div>
-          <div class="zip-hood">Westwood / UCLA</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row high" onclick="window.location='/crime.html?zip=90036'" style="cursor:pointer;">
-          <div class="zip-num">90036</div>
-          <div class="zip-hood">Mid-Wilshire</div>
-          <div class="zip-score" style="color:#dc2626;">38 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90046'" style="cursor:pointer;">
-          <div class="zip-num">90046</div>
-          <div class="zip-hood">West Hollywood</div>
-          <div class="zip-score" style="color:#d97706;">42 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90064'" style="cursor:pointer;">
-          <div class="zip-num">90064</div>
-          <div class="zip-hood">West LA</div>
-          <div class="zip-score" style="color:#d97706;">40 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90210'" style="cursor:pointer;">
-          <div class="zip-num">90210</div>
-          <div class="zip-hood">Beverly Hills</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=90291'" style="cursor:pointer;">
-          <div class="zip-num">90291</div>
-          <div class="zip-hood">Venice</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
-        <div class="zip-row low" onclick="window.location='/crime.html?zip=90401'" style="cursor:pointer;">
-          <div class="zip-num">90401</div>
-          <div class="zip-hood">Santa Monica</div>
-          <div class="zip-score" style="color:#16a34a;">72 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div>
-        <div class="zip-row medium" onclick="window.location='/crime.html?zip=91601'" style="cursor:pointer;">
-          <div class="zip-num">91601</div>
-          <div class="zip-hood">North Hollywood</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Safety Score</div><div class="qf-value red">35 <span style="font-size:15px;">D</span></div><div class="qf-sub">Poor · 50 = U.S. average</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value">652</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value">2,115</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value green">-4.7%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value">224</div><div class="qf-sub">+0.9% vs. prior 12 months</div></div>
       </div>
 
+      <h2 class="section-h2">Los Angeles's crime rate in plain terms</h2>
+      <p class="body">In the 12 months through August 2026, the Los Angeles Police Department reported 25,259 violent crimes and 81,961 property crimes to the FBI. That is about 69 violent and 225 property offenses a day in a city of roughly 3.9 million people, the largest in California.</p>
+      <p class="body">Los Angeles's violent crime rate (651.9 per 100,000) is about 2.1 times the national rate (316.6) and 1.6 times the California rate (411.8). Its property crime rate (2,115.4) is about 1.5 times the national rate and a little above California's (1,669.4). On our Safety Score, where 50 is the U.S. average, Los Angeles scores 35 out of 100, a grade of D (poor).</p>
+      <p class="body">Robbery is where the gap is widest: 181.9 per 100,000, about 4.1 times the U.S. rate. Aggravated assault (427.8) is about 1.8 times the U.S. rate and makes up about 66% of violent crime. Homicide (5.8) is about 1.5 times the national rate, and reported rape (36.5) is close to it. On the property side, vehicle theft (443.7) is about 2.6 times the U.S. rate, burglary (259.0) about 1.5 times and larceny-theft (1,400.3) about 1.3 times.</p>
 
-      <h2 style="font-size:19px;color:var(--green);margin:32px 0 12px;">About Safety in Los Angeles</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Los Angeles is the second-largest city in the U.S. and spans an enormous geographic footprint that includes everything from
-        the affluent enclaves of Beverly Hills and Westwood to densely populated urban corridors in South LA. This sheer size means
-        safety profiles can shift dramatically within just a few miles, making ZIP-code-level research especially important for
-        anyone considering a move to the LA metro area.
-      </p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">
-        Like many major West Coast cities, LA has experienced fluctuating crime trends over the past decade, with property crime
-        remaining a persistent concern in certain commercial and tourist-heavy areas. Suburban-style neighborhoods within city
-        limits, particularly in the western and northern parts of LA, tend to show stronger safety scores than the urban core.
-      </p>
+      <h2 class="section-h2">Every offense, compared with California and the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate</th><th>California rate</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>25,259</td><td>651.9</td><td>316.6</td><td>411.8</td><td class="down">-4.7%</td></tr>
+<tr class=""><td>Homicide</td><td>224</td><td>5.8</td><td>3.9</td><td>3.1</td><td class="up">+0.9%</td></tr>
+<tr class=""><td>Rape</td><td>1,414</td><td>36.5</td><td>35.5</td><td>32.7</td><td class="down">-6.3%</td></tr>
+<tr class=""><td>Robbery</td><td>7,046</td><td>181.9</td><td>44.4</td><td>85.0</td><td class="down">-4.6%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>16,575</td><td>427.8</td><td>232.8</td><td>291.0</td><td class="down">-4.8%</td></tr>
+<tr class="tot"><td>All property crime</td><td>81,961</td><td>2,115.4</td><td>1,452.6</td><td>1,669.4</td><td>n/a*</td></tr>
+<tr class=""><td>Burglary</td><td>10,034</td><td>259.0</td><td>176.2</td><td>225.1</td><td class="down">-21.7%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>54,254</td><td>1,400.3</td><td>1,096.7</td><td>1,165.8</td><td>n/a*</td></tr>
+<tr class=""><td>Vehicle theft</td><td>17,192</td><td>443.7</td><td>171.0</td><td>262.6</td><td>n/a*</td></tr>
+<tr class=""><td>Arson</td><td>481</td><td>12.4</td><td>8.8</td><td>15.9</td><td>n/a*</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Offenses reported by the Los Angeles Police Department to the FBI, 12 months through August 2026. Rates use the department's own reported population (3,874,484). U.S. and California rates cover the same 12 months. "Violent crime" is homicide, rape, robbery and aggravated assault. "Property crime" is burglary, larceny-theft, vehicle theft and arson.</p>
+      <p class="note">* Not shown. The FBI's property-crime counts for Los Angeles are incomplete for 2024, after the police department changed records systems in March 2024, so the change from the prior 12 months would be misleading. See the trend section below.</p>
+
+      <h2 class="section-h2">Is crime in Los Angeles going down?</h2>
+      <p class="body">For violent crime, yes, though Los Angeles needs a caution about the data. The Los Angeles Police Department switched to a new records system aligned with the FBI's incident-based (NIBRS) reporting on March 7, 2024, and the FBI's property-crime counts for 2024 look incomplete: reported property crime was 107,956 in 2023, 55,306 in 2024 and 87,524 in 2025. We don't think property crime really halved and then jumped 58%. Because of that, we don't show year-over-year changes for property crime, larceny-theft, vehicle theft or arson on this page (marked "n/a" in the table), and we don't draw conclusions about the property trend.</p>
+      <p class="body">For violent crime, the latest 12 months are 4.7% below the 12 months before, with robbery down 4.6%, aggravated assault down 4.8% and rape down 6.3%. Homicides were essentially unchanged (222 to 224).</p>
+      <div class="chart-grid">
+        <div class="chart-card"><h4>Violent crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#dc2626;"></span></span><span class="bar-n">31,772</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:98%;background:#dc2626;"></span></span><span class="bar-n">31,047</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:83%;background:#dc2626;"></span></span><span class="bar-n">26,380</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:82%;background:#dc2626;"></span></span><span class="bar-n">25,978</span></div>
+        </div>
+        <div class="chart-card"><h4>Property crimes reported per calendar year</h4>
+<div class="bar-row"><span class="bar-y">2022</span><span class="bar-track"><span class="bar-fill" style="width:97%;background:#d97706;"></span></span><span class="bar-n">105,052</span></div>
+<div class="bar-row"><span class="bar-y">2023</span><span class="bar-track"><span class="bar-fill" style="width:100%;background:#d97706;"></span></span><span class="bar-n">107,956</span></div>
+<div class="bar-row"><span class="bar-y">2024</span><span class="bar-track"><span class="bar-fill" style="width:51%;background:#d97706;"></span></span><span class="bar-n">55,306</span></div>
+<div class="bar-row"><span class="bar-y">2025</span><span class="bar-track"><span class="bar-fill" style="width:81%;background:#d97706;"></span></span><span class="bar-n">87,524</span></div>
+        </div>
+      </div>
+      <p class="note">Full calendar years as reported to the FBI by the Los Angeles Police Department. Reported violent crime was -1.5% in 2025 versus 2024 and -18.2% versus 2022. Reported homicides went from 387 in 2022 to 227 in 2025 (-41.3%).</p>
+      <p class="note">The property crime chart shows the FBI's reported figures. The 2024 bar is far lower than 2023 and 2025 because of the records-system change, so it is not a real drop in crime. Violent crime figures for 2024 may also be somewhat low.</p>
+      <p class="body">Over a longer stretch the violent-crime decline is clear. Reported violent crime fell from 31,772 in 2022 to 25,978 in 2025 (about 18% lower), and homicides fell from 387 to 227. The FBI's 2024 numbers may also be low, so the 2024 to 2025 change shown above probably understates the improvement.</p>
+      <p class="body">The department's own homicide counts show this. LAPD reported 230 homicides in 2025, 19% fewer than the 284 in 2024 and the lowest total since 1966, according to LAist and KTLA. The FBI figure for 2025 (227) is within a few cases of that, but the FBI's 2024 figure (246) is well below LAPD's 284. That is another sign the 2024 FBI data is incomplete, and it is why we lean on the department's own count for the 2024 to 2025 comparison.</p>
+      <p class="body">LAPD also reported that shooting victims fell from 981 in 2024 to 899 in 2025, and the chief described the trends for other violent crime as a "mixed bag," with ongoing concern about burglary and vehicle theft, according to the Los Angeles Times. We don't have a reliable multi-year property trend to add to that.</p>
+
+      <h2 class="section-h2">Los Angeles vs. San Diego, San Jose, Long Beach and other California cities</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+        <tbody>
+<tr class="cur"><td>Los Angeles</td><td>3,874,484</td><td>651.9</td><td>2,115.4</td><td>-4.7%</td><td>35</td></tr>
+<tr class=""><td>San Diego</td><td>1,409,432</td><td>388.3</td><td>1,566.2</td><td>+0.4%</td><td>46</td></tr>
+<tr class=""><td>San Jose</td><td>994,435</td><td>458.3</td><td>2,376.1</td><td>-16.9%</td><td>40</td></tr>
+<tr class=""><td>Long Beach</td><td>447,317</td><td>539.0</td><td>2,119.5</td><td>-22.5%</td><td>38</td></tr>
+<tr class=""><td>Sacramento</td><td>538,389</td><td>666.6</td><td>2,043.5</td><td>-8.5%</td><td>35</td></tr>
+<tr class=""><td>Fresno</td><td>551,969</td><td>654.2</td><td>2,506.3</td><td>-11.5%</td><td>34</td></tr>
+<tr class="ref"><td>California</td><td>—</td><td>411.8</td><td>1,669.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">All figures: city police department reports to the FBI, 12 months through August 2026. Safety Score uses the same formula for every city (see <a href="/methodology.html" style="color:var(--green);">how we calculate it</a>).</p>
+      <p class="body">Los Angeles's violent crime rate (652) is about 68% above San Diego's (388) and 42% above San Jose's (458), and it is close to Sacramento (667) and Fresno (654). Long Beach, LA's neighbor to the south, is lower (539). On property crime, Los Angeles (2,115) is in the middle of the group, above San Diego (1,566) and below San Jose (2,376) and Fresno (2,506).</p>
+      <p class="body">Los Angeles is far larger than the other cities in the table, and its numbers combine very different areas, from dense downtown neighborhoods to quiet hillside and valley communities. A single rate can't describe all of them.</p>
+
+      <h2 class="section-h2">How often are crimes solved?</h2>
+      <p class="body">The FBI data also includes clearances, the share of reported offenses that police close, usually by an arrest or by exceptional means. In the same 12 months, Los Angeles reported 183 homicide clearances against 224 homicides (82%), 9,704 violent-crime clearances against 25,259 offenses (38%) and 5,833 property-crime clearances against 81,961 offenses (7%).</p>
+      <p class="note">These percentages divide clearances reported during the 12 months by offenses reported during the same 12 months. A clearance can close an offense from an earlier year, so the ratio is a rough guide and not an exact "solve rate."</p>
+
+      <h2 class="section-h2">What these numbers do and don't tell you</h2>
+      <div class="callout"><b>This is a city-wide picture, not a neighborhood one.</b> The FBI doesn't publish crime by ZIP code, so every Los Angeles ZIP code in our search tool shows the same city-wide numbers. Real differences between neighborhoods exist in Los Angeles, but this data can't show them. We'd rather say so than invent ZIP-level scores.</div>
+      <p class="body"><b>Jurisdiction.</b> The figures cover the Los Angeles Police Department's jurisdiction, which is the City of Los Angeles. The county is a patchwork of other agencies: Long Beach, Santa Monica, Pasadena, Glendale, Burbank, Beverly Hills and other cities have their own police departments, and the Los Angeles County Sheriff's Department covers unincorporated areas and contract cities. Their crime is not in these numbers.</p>
+      <p class="body"><b>Reporting change.</b> The department's March 2024 move to a NIBRS-aligned records system makes some 2024 figures unreliable. Incident-based counts also tally every offense in an incident, while the older summary system counted only the most serious one, so 2022 and 2023 property totals are not directly comparable with later years.</p>
+      <p class="body"><b>Reported crime only.</b> Crime statistics count offenses reported to police, and many crimes, especially theft and sexual assault, go unreported.</p>
+
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">The LAPD publishes crime mapping and statistics on its website, and the city's open data portal hosts incident-level crime data, including a NIBRS offenses dataset that began in 2024 and an older dataset covering 2020 through early 2024 that is no longer updated. Because of the records system change, combining the two takes care. Reports are filed by where an incident happened, so busy commercial and entertainment areas can show high counts that reflect crowds rather than residents. A neighborhood's own numbers can differ a lot from the city-wide figure.</p>
+      <div class="tool-links">
+        <a href="/crime.html?zip=90012" class="tool-link">🔎 Look up a Los Angeles ZIP code</a>
+        <a href="/weather.html" class="tool-link">☀️ Weather</a>
+        <a href="/flood.html" class="tool-link">🌊 Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+        <a href="/california" class="tool-link">📍 California overview</a>
+      </div>
+
+      <h2 class="section-h2">Common questions about crime in Los Angeles</h2>
+      <details class="faq-item">
+        <summary>Is Los Angeles safe?</summary>
+        <p>Compared with the U.S. as a whole, Los Angeles has high violent crime and moderately high property crime. In the 12 months through August 2026, the Los Angeles Police Department reported 652 violent crimes and 2,115 property crimes per 100,000 residents, roughly 2.1 and 1.5 times the national rates. That gives Los Angeles a Safety Score of 35 on our scale, where 50 is the U.S. average. Crime varies enormously by neighborhood in a city this large.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in Los Angeles going down?</summary>
+        <p>Violent crime is. It fell 4.7% in the 12 months through August 2026 compared with the 12 months before, and from 31,772 reported offenses in 2022 to 25,978 in 2025. LAPD reported 230 homicides in 2025, the fewest since 1966. We can&#x27;t give a reliable property crime trend, because the LAPD&#x27;s 2024 records-system change left a gap in the FBI&#x27;s property data.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does this page not show property crime trends?</summary>
+        <p>The FBI&#x27;s counts of Los Angeles property crime were 107,956 in 2023, 55,306 in 2024 and 87,524 in 2025. A drop that large and then a rebound is far more likely to reflect an incomplete 2024 record, after the police department changed records systems in March 2024, than a real change in crime. Rather than show a misleading percentage, we leave the property trend out.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Los Angeles safer than San Diego?</summary>
+        <p>By these measures, San Diego has lower crime. Los Angeles&#x27;s violent crime rate (652 per 100,000) is about 68% higher than San Diego&#x27;s (388), and its property crime rate (2,115) is about 35% higher than San Diego&#x27;s (1,566). Both figures cover the same 12 months.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does every Los Angeles ZIP code show the same crime numbers?</summary>
+        <p>The FBI collects crime counts from police departments, not by ZIP code, so no free public source gives a reliable crime count for each ZIP. Rather than invent differences between neighborhoods, our ZIP search shows the whole Los Angeles Police Department&#x27;s numbers for every Los Angeles ZIP and says so on the page.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do these numbers include Long Beach, Santa Monica or Beverly Hills?</summary>
+        <p>No. They cover the Los Angeles Police Department&#x27;s jurisdiction, which is the City of Los Angeles. Long Beach, Santa Monica, Beverly Hills, Pasadena and others have their own police departments, and the Los Angeles County Sheriff&#x27;s Department covers unincorporated areas and contract cities.</p>
+      </details>
+
       <div class="search-cta">
-        <p>Don't see your ZIP code? Search any U.S. ZIP code for a full safety report.</p>
+        <p>Want the numbers for a specific ZIP code? Search any U.S. ZIP code for a full report.</p>
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
 
+      <h2 class="section-h2">Sources</h2>
+      <p class="sources">
+        Crime counts, rates, clearances and U.S./California comparisons: <a href="https://cde.ucr.cjis.gov/" rel="noopener">FBI Crime Data Explorer</a>, Los Angeles Police Department, 12 months through August 2026. Method: <a href="/methodology.html">Data &amp; Methodology</a>.<br>
+        Homicide counts: <a href="https://laist.com/news/criminal-justice/homicides-fall-to-lowest-level-since-1966-in-city-of-la" rel="noopener">LAist, homicides fall to lowest level since 1966</a>; <a href="https://ktla.com/news/local-news/los-angeles-sees-lowest-number-of-homicides-in-60-years/" rel="noopener">KTLA, Los Angeles sees lowest number of homicides in 60 years</a>; <a href="https://www.nbclosangeles.com/news/local/lapd-los-angeles-homicide-crime/3838373/" rel="noopener">NBC Los Angeles, shooting victims and homicide rate</a>.<br>
+        Violent crime commentary: <a href="https://www.aol.com/news/lapd-chief-says-more-homicides-225106560.html" rel="noopener">Los Angeles Times via AOL, LAPD chief on homicides solved</a>.<br>
+        Records system change and data: <a href="https://catalog.data.gov/dataset/lapd-nibrs-offenses-dataset-2026-to-present" rel="noopener">LAPD NIBRS Offenses Dataset, City of Los Angeles open data</a>.
+      </p>
+
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · Based on FBI UCR historical averages · For informational purposes only.<br>
+        Data: <b>FBI Crime Data Explorer</b> (Los Angeles Police Department) · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
