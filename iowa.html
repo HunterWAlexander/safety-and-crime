@@ -1,113 +1,217 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Iowa ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Iowa is a Midwestern state known for agriculture and friendly communities. Look up safety scores and crime statistics for ZIP codes across Iowa."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/iowa"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iowa Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Iowa crime rates from FBI data for Des Moines, Cedar Rapids, Davenport and other cities, with comparison to the state and the U.S. and notes on tornado and flood risk." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/iowa" />
+  <meta property="og:title" content="Iowa Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Iowa crime rates from FBI data for Des Moines, Cedar Rapids, Davenport and other cities, with comparison to the state and the U.S. and notes on tornado and flood risk." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Iowa safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Iowa is below the national average for both violent crime (235.2 vs. 316.6 per 100,000 residents) and property crime (1,087 vs. 1,453), for the 12 months through August 2026. Des Moines and Davenport are above the national violent rate; Ames, Ankeny, West Des Moines and Iowa City are far below it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Des Moines safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Des Moines scores 34 out of 100, with 663 violent crimes per 100,000 residents (2.1 times the national rate) and a property crime rate of 2,346. Its suburbs Ankeny and West Des Moines score 62 and 59."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Iowa cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Ames (118 violent per 100,000), Ankeny (174), West Des Moines (196), Iowa City (246) and Cedar Rapids (252) have the lowest violent crime rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Iowa get tornadoes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Iowa sees tornadoes every year, with a peak from April through June, and severe straight-line wind storms like the August 2020 derecho. Check the weather tool for current alerts on a specific ZIP code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Iowa flood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Major river floods have hit Cedar Rapids, Des Moines and the Missouri and Mississippi river towns, and flash floods follow heavy rain in smaller streams. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Iowa — ZIP Code Safety Scores</h1>
-      <p class="sub">Iowa is a Midwestern state known for agriculture and friendly communities. Look up safety scores and crime statistics for ZIP codes across Iowa.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Des Moines</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=50301'">
-          <div class="zip-num">50301</div>
-          <div class="zip-hood">Downtown Des Moines</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=50309'">
-          <div class="zip-num">50309</div>
-          <div class="zip-hood">East Village</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=50310'">
-          <div class="zip-num">50310</div>
-          <div class="zip-hood">Northwest</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=50311'">
-          <div class="zip-num">50311</div>
-          <div class="zip-hood">Drake</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=50312'">
-          <div class="zip-num">50312</div>
-          <div class="zip-hood">Waveland Park</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Cedar Rapids</div><div class="zip-row low" onclick="window.location='/crime.html?zip=52401'">
-          <div class="zip-num">52401</div>
-          <div class="zip-hood">Downtown Cedar Rapids</div>
-          <div class="zip-score" style="color:#16a34a;">72 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=52402'">
-          <div class="zip-num">52402</div>
-          <div class="zip-hood">Northeast CR</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=52403'">
-          <div class="zip-num">52403</div>
-          <div class="zip-hood">Southeast CR</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=52404'">
-          <div class="zip-num">52404</div>
-          <div class="zip-hood">Southwest CR</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=52405'">
-          <div class="zip-num">52405</div>
-          <div class="zip-hood">Northwest CR</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Iowa</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Iowa's safety landscape is shaped by its two largest metros, Des Moines and Cedar Rapids, both of which have benefited from diversified economies tied to insurance, agriculture, and technology sectors. Des Moines in particular has seen significant growth and downtown revitalization, generally correlating with favorable safety trends.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Iowa's predominantly rural character outside its major metros means safety patterns across much of the state reflect smaller, close-knit communities rather than typical urban crime statistics. This rural character contributes to Iowa generally showing favorable statewide safety trends compared to more urbanized states.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Iowa — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Des Moines, Cedar Rapids, Davenport and other Iowa cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~3.2 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Des Moines</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Des Moines</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Flat rate</div></div>
+        <div class="qf-item"><div class="qf-label">Tornado Season</div><div class="qf-value">Apr – Jun</div></div>
+        <div class="qf-item"><div class="qf-label">River Flooding</div><div class="qf-value">Spring – Summer</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Iowa: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Iowa at 235.2 violent crimes per 100,000 residents (about 26% below the national rate of 316.6) and 1,087.4 property crimes per 100,000 (about 25% below the national 1,452.6).</p>
+      <p class="body">Iowa is below the national average on both measures (235.2 violent crimes per 100,000 vs. 316.6, and 1,087 property crimes vs. 1,453). The state's larger cities vary: Des Moines (663 violent per 100,000) and Davenport (658) run about twice the national rate, while Ames, Ankeny, West Des Moines and Iowa City are well below it.</p>
+      <h2 class="section-h2">Iowa's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Des Moines</td><td>212,933</td><td>662.6</td><td>2,346.3</td><td class="up">+2.1%</td><td>34</td></tr>
+<tr><td>Cedar Rapids</td><td>137,918</td><td>252.3</td><td>1,921.4</td><td class="down">-4.7%</td><td>51</td></tr>
+<tr><td>Davenport</td><td>100,761</td><td>658.0</td><td>2,846.3</td><td class="up">+0.3%</td><td>33</td></tr>
+<tr><td>Sioux City</td><td>87,125</td><td>477.5</td><td>2,705.3</td><td class="down">-7.3%</td><td>38</td></tr>
+<tr><td>Ankeny</td><td>78,916</td><td>173.6</td><td>1,067.0</td><td class="up">+28.0%</td><td>62</td></tr>
+<tr><td>Iowa City</td><td>77,166</td><td>246.2</td><td>1,443.6</td><td class="down">-15.2%</td><td>54</td></tr>
+<tr><td>West Des Moines</td><td>74,901</td><td>196.3</td><td>1,313.7</td><td class="up">+34.9%</td><td>59</td></tr>
+<tr><td>Ames</td><td>69,676</td><td>117.7</td><td>1,014.7</td><td class="down">-12.8%</td><td>68</td></tr>
+<tr><td>Waterloo</td><td>67,531</td><td>429.4</td><td>2,419.6</td><td class="down">-4.9%</td><td>41</td></tr>
+<tr><td>Council Bluffs</td><td>62,635</td><td>531.7</td><td>2,806.7</td><td class="up">+2.5%</td><td>36</td></tr>
+<tr><td>Dubuque</td><td>58,822</td><td>345.1</td><td>1,302.2</td><td class="down">-15.1%</td><td>49</td></tr>
+<tr class="ref"><td>Iowa (statewide)</td><td>—</td><td>235.2</td><td>1,087.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown.</p>
+      <h2 class="section-h2">Des Moines, the Quad Cities and the Rest</h2>
+      <p class="body">Des Moines scores 34 out of 100, with a violent rate of 663 and a property rate of 2,346 per 100,000. Davenport (33), Council Bluffs (532 violent, score 36), Sioux City (478) and Waterloo (429) are also above the national violent rate. Property crime rates run above 2,300 per 100,000 in Davenport, Council Bluffs, Sioux City, Waterloo and Des Moines.</p>
+      <p class="body">The lowest rates are in Ames (118 violent per 100,000, score 68), Ankeny (174), West Des Moines (196), Iowa City (246) and Cedar Rapids (252). Very large year-over-year swings in small and mid-sized cities, such as West Des Moines's 35% and Ankeny's 28% increases, more often reflect changes in how a department reports than real changes in crime, so we don't read them as trends.</p>
+      <p class="body">Our Iowa dataset has 11 agencies, covering the main cities. Most small towns and rural counties are not included.</p>
+      <h2 class="section-h2">About Safety Research in Iowa</h2>
+      <p class="body">Iowa is a largely rural state with a handful of mid-sized cities. Des Moines and its suburbs (Ankeny, West Des Moines) hold the largest population, followed by the Cedar Rapids–Iowa City corridor and the Mississippi River cities of Davenport and Dubuque. College towns such as Ames and Iowa City run low on violent crime. Industrial river cities such as Davenport, Waterloo and Council Bluffs run higher.</p>
+      <p class="body">Severe weather defines Iowa's risk profile: tornadoes and severe thunderstorms in spring and summer, the 2020 derecho that caused widespread damage in Cedar Rapids and across the state, river flooding along the Cedar, Des Moines, Mississippi and Missouri rivers (Cedar Rapids in 2008 and communities along the Missouri in 2019), and blizzards in winter. Iowa has a flat state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Iowa</h2>
+      <div class="tool-links">
+        <a href="/weather.html?zip=50309" class="tool-link">🌪️ Des Moines Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=52401" class="tool-link">🌊 Cedar Rapids Flood Risk</a>
+        <a href="/flood.html?zip=52801" class="tool-link">💧 Davenport Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Iowa</h2>
+      <details class="faq-item">
+        <summary>Is Iowa safe to live in?</summary>
+        <p>Statewide, Iowa is below the national average for both violent crime (235.2 vs. 316.6 per 100,000 residents) and property crime (1,087 vs. 1,453), for the 12 months through August 2026. Des Moines and Davenport are above the national violent rate; Ames, Ankeny, West Des Moines and Iowa City are far below it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Des Moines safe?</summary>
+        <p>Des Moines scores 34 out of 100, with 663 violent crimes per 100,000 residents (2.1 times the national rate) and a property crime rate of 2,346. Its suburbs Ankeny and West Des Moines score 62 and 59.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Iowa cities have the lowest crime?</summary>
+        <p>In our data, Ames (118 violent per 100,000), Ankeny (174), West Des Moines (196), Iowa City (246) and Cedar Rapids (252) have the lowest violent crime rates.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Iowa get tornadoes?</summary>
+        <p>Yes. Iowa sees tornadoes every year, with a peak from April through June, and severe straight-line wind storms like the August 2020 derecho. Check the weather tool for current alerts on a specific ZIP code.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Iowa flood?</summary>
+        <p>Yes. Major river floods have hit Cedar Rapids, Des Moines and the Missouri and Mississippi river towns, and flash floods follow heavy rain in smaller streams. Check the flood tool for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

@@ -1,138 +1,218 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Wisconsin ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Wisconsin is a Midwestern state known for cheese, beer, and the Green Bay Packers. Look up safety scores and crime statistics for ZIP codes across Wisconsin."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/wisconsin"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wisconsin Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Wisconsin crime rates from FBI data for Milwaukee, Madison, Green Bay and other cities, with comparison to the state and the U.S. and notes on winter and flood hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/wisconsin" />
+  <meta property="og:title" content="Wisconsin Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Wisconsin crime rates from FBI data for Milwaukee, Madison, Green Bay and other cities, with comparison to the state and the U.S. and notes on winter and flood hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Wisconsin safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Wisconsin is well below the national average for both violent crime (226.9 vs. 316.6 per 100,000 residents) and property crime (925 vs. 1,453), for the 12 months through August 2026. Milwaukee is well above the national violent rate; most other cities in our data are below it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Milwaukee safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Milwaukee scores 28 out of 100 on our scale, with 989 violent crimes per 100,000 residents, about 3.1 times the national rate. Violent crime fell about 20% in the latest year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Madison safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Madison's violent crime rate (211 per 100,000) is about two-thirds of the national rate, and its property crime rate (1,773) is above the state average but only a little above the national figure (1,453). Its safety score is 55."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Wisconsin cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Janesville (123 violent per 100,000), Waukesha (124), Appleton (159), Eau Claire (172) and West Allis (184) have the lowest violent crime rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Wisconsin flood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Heavy rain has caused serious flash flooding in Milwaukee, Madison and the Driftless Area in southwest Wisconsin in recent years, and spring snowmelt raises river levels. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Wisconsin — ZIP Code Safety Scores</h1>
-      <p class="sub">Wisconsin is a Midwestern state known for cheese, beer, and the Green Bay Packers. Look up safety scores and crime statistics for ZIP codes across Wisconsin.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Milwaukee</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53201'">
-          <div class="zip-num">53201</div>
-          <div class="zip-hood">Downtown Milwaukee</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53202'">
-          <div class="zip-num">53202</div>
-          <div class="zip-hood">Lower East Side</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53203'">
-          <div class="zip-num">53203</div>
-          <div class="zip-hood">Westown</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53204'">
-          <div class="zip-num">53204</div>
-          <div class="zip-hood">Walker's Point</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53205'">
-          <div class="zip-num">53205</div>
-          <div class="zip-hood">Harambee</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Madison</div><div class="zip-row low" onclick="window.location='/crime.html?zip=53701'">
-          <div class="zip-num">53701</div>
-          <div class="zip-hood">Downtown Madison</div>
-          <div class="zip-score" style="color:#16a34a;">71 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53703'">
-          <div class="zip-num">53703</div>
-          <div class="zip-hood">Isthmus</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=53704'">
-          <div class="zip-num">53704</div>
-          <div class="zip-hood">East Side</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=53705'">
-          <div class="zip-num">53705</div>
-          <div class="zip-hood">West Side</div>
-          <div class="zip-score" style="color:#16a34a;">74 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=53711'">
-          <div class="zip-num">53711</div>
-          <div class="zip-hood">Monroe Street</div>
-          <div class="zip-score" style="color:#16a34a;">75 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Green Bay</div><div class="zip-row low" onclick="window.location='/crime.html?zip=54301'">
-          <div class="zip-num">54301</div>
-          <div class="zip-hood">Downtown Green Bay</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=54302'">
-          <div class="zip-num">54302</div>
-          <div class="zip-hood">East Green Bay</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=54303'">
-          <div class="zip-num">54303</div>
-          <div class="zip-hood">West Green Bay</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=54304'">
-          <div class="zip-num">54304</div>
-          <div class="zip-hood">Southwest Green Bay</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=54311'">
-          <div class="zip-num">54311</div>
-          <div class="zip-hood">Howard</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Wisconsin</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Wisconsin's safety statistics are anchored by Milwaukee, the state's largest city, along with Madison, the state capital and home to the University of Wisconsin. Milwaukee's manufacturing heritage has shaped a safety profile with more neighborhood-level variation compared to the more compact, university-driven Madison metro.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Green Bay, known nationally for its NFL franchise, represents a smaller and more close-knit community compared to Milwaukee, generally showing favorable safety statistics typical of many mid-sized Wisconsin cities.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Wisconsin — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Milwaukee, Madison, Green Bay and other Wisconsin cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~5.9 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Madison</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Milwaukee</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Progressive</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Nov – Mar (severe)</div></div>
+        <div class="qf-item"><div class="qf-label">Severe Storm Season</div><div class="qf-value">Apr – Aug</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Wisconsin: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Wisconsin at 226.9 violent crimes per 100,000 residents (about 28% below the national rate of 316.6) and 925.3 property crimes per 100,000 (about 36% below the national 1,452.6).</p>
+      <p class="body">Wisconsin is well below the national average on both measures: violent crime about 28% below (226.9 vs. 316.6 per 100,000) and property crime about 36% below (925 vs. 1,453). Milwaukee is the exception. Its violent rate (989 per 100,000) is about 3.1 times the national rate, while Madison (211) and most of the other cities in our data run below it.</p>
+      <h2 class="section-h2">Wisconsin's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Milwaukee</td><td>559,717</td><td>988.7</td><td>1,961.9</td><td class="down">-20.3%</td><td>28</td></tr>
+<tr><td>Madison</td><td>287,992</td><td>210.8</td><td>1,773.3</td><td class="up">+3.1%</td><td>55</td></tr>
+<tr><td>Green Bay</td><td>106,069</td><td>539.3</td><td>1,219.0</td><td class="up">+22.2%</td><td>41</td></tr>
+<tr><td>Kenosha</td><td>99,483</td><td>292.5</td><td>686.5</td><td class="down">-4.0%</td><td>56</td></tr>
+<tr><td>Racine</td><td>78,032</td><td>385.7</td><td>1,576.3</td><td class="up">+0.7%</td><td>46</td></tr>
+<tr><td>Appleton</td><td>75,283</td><td>159.4</td><td>952.4</td><td class="down">-23.6%</td><td>65</td></tr>
+<tr><td>Eau Claire</td><td>73,060</td><td>172.5</td><td>1,500.1</td><td class="up">+11.5%</td><td>59</td></tr>
+<tr><td>Waukesha</td><td>71,542</td><td>124.4</td><td>855.4</td><td class="down">-7.3%</td><td>69</td></tr>
+<tr><td>Oshkosh</td><td>67,327</td><td>282.2</td><td>1,451.1</td><td class="up">+14.5%</td><td>52</td></tr>
+<tr><td>Janesville</td><td>66,624</td><td>123.1</td><td>1,347.9</td><td class="down">-4.7%</td><td>64</td></tr>
+<tr><td>West Allis</td><td>59,618</td><td>184.5</td><td>1,420.7</td><td class="down">-13.4%</td><td>59</td></tr>
+<tr><td>La Crosse</td><td>50,663</td><td>412.5</td><td>2,885.7</td><td class="up">+3.0%</td><td>40</td></tr>
+<tr class="ref"><td>Wisconsin (statewide)</td><td>—</td><td>226.9</td><td>925.3</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown.</p>
+      <h2 class="section-h2">Milwaukee, Madison and the Rest</h2>
+      <p class="body">Milwaukee scores 28 out of 100, and its violent crime fell about 20% in the latest year. Green Bay (539 violent, score 41, up about 22%), La Crosse (412) and Racine (386) are above the national violent rate. La Crosse also has the highest property crime rate in the table (2,886 per 100,000), and Milwaukee's property rate (1,962) is above the national figure but far below its violent crime multiple.</p>
+      <p class="body">Madison, the state capital and home of the University of Wisconsin, scores 55 with a violent rate of 211 and a property rate of 1,773. The lowest violent crime rates in our data are in Janesville (123), Waukesha (124), Appleton (159), Eau Claire (172) and West Allis (184).</p>
+      <p class="body">Our Wisconsin dataset has 12 agencies, covering the larger cities. Many Milwaukee suburbs and most small towns are not in it.</p>
+      <h2 class="section-h2">About Safety Research in Wisconsin</h2>
+      <p class="body">Wisconsin's urban population is concentrated in Milwaukee and its suburbs, Madison, and the Fox Valley (Appleton, Green Bay, Oshkosh). Milwaukee is by far the largest city and has the state's highest crime rates, while the suburbs around it, as well as Madison, the Fox Valley and most smaller cities, have rates well below the national average. Outside the cities the state is rural, with farms and forests.</p>
+      <p class="body">Weather is the main hazard. Winters are long and severe, with heavy snow, ice and extreme cold, and the Lake Michigan shoreline gets lake-effect snow. Tornadoes and severe thunderstorms occur from spring through summer, and flash and river flooding has hit parts of Milwaukee, Madison and the Driftless Area hard in recent years. Wisconsin has a progressive state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Wisconsin</h2>
+      <div class="tool-links">
+        <a href="/weather.html?zip=53202" class="tool-link">🌦️ Milwaukee Weather &amp; Alerts</a>
+        <a href="/flood.html?zip=53202" class="tool-link">🌊 Milwaukee Flood Risk</a>
+        <a href="/flood.html?zip=53703" class="tool-link">💧 Madison Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Wisconsin</h2>
+      <details class="faq-item">
+        <summary>Is Wisconsin safe to live in?</summary>
+        <p>Statewide, Wisconsin is well below the national average for both violent crime (226.9 vs. 316.6 per 100,000 residents) and property crime (925 vs. 1,453), for the 12 months through August 2026. Milwaukee is well above the national violent rate; most other cities in our data are below it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Milwaukee safe?</summary>
+        <p>Milwaukee scores 28 out of 100 on our scale, with 989 violent crimes per 100,000 residents, about 3.1 times the national rate. Violent crime fell about 20% in the latest year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Madison safe?</summary>
+        <p>Madison&#x27;s violent crime rate (211 per 100,000) is about two-thirds of the national rate, and its property crime rate (1,773) is above the state average but only a little above the national figure (1,453). Its safety score is 55.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Wisconsin cities have the lowest crime?</summary>
+        <p>In our data, Janesville (123 violent per 100,000), Waukesha (124), Appleton (159), Eau Claire (172) and West Allis (184) have the lowest violent crime rates.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Wisconsin flood?</summary>
+        <p>Yes. Heavy rain has caused serious flash flooding in Milwaukee, Madison and the Driftless Area in southwest Wisconsin in recent years, and spring snowmelt raises river levels. Check the flood tool for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
