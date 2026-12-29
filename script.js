@@ -233,6 +233,13 @@ function fbiLooksReliable(rec) {
   if (p.ttm_rate_per_100k < 400) return false;                      // implausibly low property rate
   if (Math.abs(p.yoy_change_pct || 0) > 50) return false;           // property crime can't really move 50% in a year
   if (Math.abs(v.yoy_change_pct || 0) > 100) return false;          // same for violent crime
+  // Small agencies: a handful of incidents moves the rate a lot, so use tighter limits.
+  if ((rec.population || 0) < 60000) {
+    if (Math.abs(v.yoy_change_pct || 0) > 50) return false;
+    if (Math.abs(p.yoy_change_pct || 0) > 40) return false;
+    if (v.ttm_rate_per_100k < 31) return false;
+    if (/\b(County|Parish|Borough)\b/.test(rec.city || "") && v.ttm_rate_per_100k < 45) return false;
+  }
   return true;
 }
 
