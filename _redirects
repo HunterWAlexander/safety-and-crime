@@ -6,3 +6,14 @@
 # Content merged into /new-york; this 301s the old URL so any existing
 # links or indexing carry over instead of 404ing.
 /new-york-city  /new-york  301
+
+# Retired pages (Dec 2026). The neighborhood guides were built on old regional
+# estimates, not FBI data; index-backup.html was a duplicate of the homepage.
+/safest-neighborhoods-texas  /texas  301
+/safest-neighborhoods-texas.html  /texas  301
+/safest-neighborhoods-california  /california  301
+/safest-neighborhoods-california.html  /california  301
+/safest-neighborhoods-florida  /florida  301
+/safest-neighborhoods-florida.html  /florida  301
+/index-backup  /  301
+/index-backup.html  /  301

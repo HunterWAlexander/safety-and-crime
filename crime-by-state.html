@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crime Rates by State, Ranked: All 50 States and D.C. (FBI Data, 2026)</title>
+  <meta name="description" content="Violent and property crime rates for all 50 states and D.C., ranked from lowest to highest using FBI data for the 12 months through August 2026." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/crime-by-state" />
+  <meta property="og:title" content="Crime Rates by State, Ranked: All 50 States and D.C. (FBI Data, 2026)" />
+  <meta property="og:description" content="Violent and property crime rates for all 50 states and D.C., ranked from lowest to highest using FBI data for the 12 months through August 2026." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which state has the lowest crime rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among the 49 states and D.C. we rank, Maine has the lowest violent crime rate at 90.8 per 100,000 residents for the 12 months through August 2026, followed by New Hampshire (121.8) and Rhode Island (140.7). The U.S. rate is 316.6."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which state has the highest violent crime rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among the 50 states, New Mexico has the highest at 650.1 violent crimes per 100,000 residents, followed by Alaska (630.5) and Arkansas (546.0). The District of Columbia is higher (809.9), but it is a single city rather than a state, so it is not comparable in the same way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why aren't Illinois and Connecticut ranked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Their statewide totals are likely understated. Chicago's figures are not published yet, which lowers Illinois' total, and Connecticut's total reflects incomplete reporting. We show their numbers but do not rank them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do these numbers come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each state's rate comes from the FBI Crime Data Explorer, calculated per 100,000 residents for the latest 12 months with complete data, and compared with the U.S. rate for the same period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the state with the lowest crime rate the safest place to live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. State rates average very different communities, and reporting varies by state. For a decision about where to live, look at the city or police department level and visit in person."
+      }
+    }
+  ]
+}
+</script>
+  <style>
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
+    .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
+<link rel="stylesheet" href="/hub-nav.css" /></head>
+<body style="background:#f3f4f6;">
+  <div id="hub-header"></div>
+  <div style="padding-top:var(--topbar-h);">
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Crime Rates by State, Ranked</h1>
+      <p class="sub">All 50 states and the District of Columbia, ranked by real FBI violent crime data for the 12 months through August 2026.</p>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">States ranked</div><div class="qf-value">49 of 51</div></div>
+        <div class="qf-item"><div class="qf-label">Data period</div><div class="qf-value">12 mo. to Aug 2026</div></div>
+        <div class="qf-item"><div class="qf-label">U.S. violent rate</div><div class="qf-value">316.6</div></div>
+        <div class="qf-item"><div class="qf-label">U.S. property rate</div><div class="qf-value">1,452.6</div></div>
+      </div>
+      <p class="body">This table ranks the 50 states and the District of Columbia by the violent crime rate the FBI reports for each, using the 12 months through August 2026. Rates are reported crimes per 100,000 residents. 26 of the 49 ranked states have a violent crime rate below the U.S. figure. The safety score combines violent and property crime (70% / 30%) and puts the U.S. average at 50, so a higher score means lower crime. Click a state for its city-by-city breakdown.</p>
+      <h2 class="section-h2">Lowest Violent Crime Rates</h2>
+      <div class="tbl-wrap"><table class="data">
+<thead><tr><th>State</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Safety score</th></tr></thead>
+<tbody>
+<tr><td>1. <a href="/maine">Maine</a></td><td>90.8</td><td>869.3</td><td>72</td></tr>
+<tr><td>2. <a href="/new-hampshire">New Hampshire</a></td><td>121.8</td><td>800.9</td><td>70</td></tr>
+<tr><td>3. <a href="/rhode-island">Rhode Island</a></td><td>140.7</td><td>834.7</td><td>67</td></tr>
+<tr><td>4. <a href="/hawaii">Hawaii</a></td><td>150.5</td><td>1,109.2</td><td>64</td></tr>
+<tr><td>5. <a href="/new-jersey">New Jersey</a></td><td>183.1</td><td>1,186.4</td><td>61</td></tr>
+<tr><td>6. <a href="/wyoming">Wyoming</a></td><td>188.9</td><td>992.4</td><td>62</td></tr>
+<tr><td>7. <a href="/vermont">Vermont</a></td><td>196.5</td><td>1,177.7</td><td>60</td></tr>
+<tr><td>8. <a href="/kentucky">Kentucky</a></td><td>201.0</td><td>1,230.2</td><td>59</td></tr>
+<tr><td>9. <a href="/virginia">Virginia</a></td><td>203.9</td><td>1,312.0</td><td>58</td></tr>
+<tr><td>10. <a href="/nebraska">Nebraska</a></td><td>213.3</td><td>1,297.3</td><td>57</td></tr>
+</tbody></table></div>
+      <h2 class="section-h2">Highest Violent Crime Rates</h2>
+      <div class="tbl-wrap"><table class="data">
+<thead><tr><th>State</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Safety score</th></tr></thead>
+<tbody>
+<tr><td>49. <a href="/washington-dc">District of Columbia</a></td><td>809.9</td><td>2,719.8</td><td>30</td></tr>
+<tr><td>48. <a href="/new-mexico">New Mexico</a></td><td>650.1</td><td>2,167.1</td><td>35</td></tr>
+<tr><td>47. <a href="/alaska">Alaska</a></td><td>630.5</td><td>1,478.5</td><td>37</td></tr>
+<tr><td>46. <a href="/arkansas">Arkansas</a></td><td>546.0</td><td>1,634.9</td><td>39</td></tr>
+<tr><td>45. <a href="/tennessee">Tennessee</a></td><td>444.5</td><td>1,413.3</td><td>44</td></tr>
+<tr><td>44. <a href="/louisiana">Louisiana</a></td><td>440.3</td><td>1,671.4</td><td>43</td></tr>
+<tr><td>43. <a href="/kansas">Kansas</a></td><td>424.4</td><td>1,651.1</td><td>44</td></tr>
+<tr><td>42. <a href="/michigan">Michigan</a></td><td>420.9</td><td>1,215.4</td><td>46</td></tr>
+<tr><td>41. <a href="/missouri">Missouri</a></td><td>417.8</td><td>1,528.1</td><td>45</td></tr>
+<tr><td>40. <a href="/california">California</a></td><td>411.8</td><td>1,669.4</td><td>44</td></tr>
+</tbody></table></div>
+      <p class="note">Ranks run from 1 (lowest violent crime rate) to 49 (highest).</p>
+      <h2 class="section-h2">All States, From Lowest to Highest Violent Crime</h2>
+      <div class="tbl-wrap"><table class="data">
+<thead><tr><th>State</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Safety score</th></tr></thead>
+<tbody>
+<tr><td>1. <a href="/maine">Maine</a></td><td>90.8</td><td>869.3</td><td>72</td></tr>
+<tr><td>2. <a href="/new-hampshire">New Hampshire</a></td><td>121.8</td><td>800.9</td><td>70</td></tr>
+<tr><td>3. <a href="/rhode-island">Rhode Island</a></td><td>140.7</td><td>834.7</td><td>67</td></tr>
+<tr><td>4. <a href="/hawaii">Hawaii</a></td><td>150.5</td><td>1,109.2</td><td>64</td></tr>
+<tr><td>5. <a href="/new-jersey">New Jersey</a></td><td>183.1</td><td>1,186.4</td><td>61</td></tr>
+<tr><td>6. <a href="/wyoming">Wyoming</a></td><td>188.9</td><td>992.4</td><td>62</td></tr>
+<tr><td>7. <a href="/vermont">Vermont</a></td><td>196.5</td><td>1,177.7</td><td>60</td></tr>
+<tr><td>8. <a href="/kentucky">Kentucky</a></td><td>201.0</td><td>1,230.2</td><td>59</td></tr>
+<tr><td>9. <a href="/virginia">Virginia</a></td><td>203.9</td><td>1,312.0</td><td>58</td></tr>
+<tr><td>10. <a href="/nebraska">Nebraska</a></td><td>213.3</td><td>1,297.3</td><td>57</td></tr>
+<tr><td>11. <a href="/north-dakota">North Dakota</a></td><td>215.6</td><td>1,334.3</td><td>57</td></tr>
+<tr><td>12. <a href="/utah">Utah</a></td><td>218.7</td><td>1,231.0</td><td>58</td></tr>
+<tr><td>13. <a href="/mississippi">Mississippi</a></td><td>220.5</td><td>1,281.1</td><td>57</td></tr>
+<tr><td>14. <a href="/indiana">Indiana</a></td><td>223.7</td><td>955.0</td><td>59</td></tr>
+<tr><td>15. <a href="/idaho">Idaho</a></td><td>224.0</td><td>597.8</td><td>62</td></tr>
+<tr><td>16. <a href="/minnesota">Minnesota</a></td><td>224.7</td><td>1,387.7</td><td>56</td></tr>
+<tr><td>17. <a href="/pennsylvania">Pennsylvania</a></td><td>225.7</td><td>1,301.8</td><td>57</td></tr>
+<tr><td>18. <a href="/wisconsin">Wisconsin</a></td><td>226.9</td><td>925.3</td><td>59</td></tr>
+<tr><td>19. <a href="/iowa">Iowa</a></td><td>235.2</td><td>1,087.4</td><td>57</td></tr>
+<tr><td>20. <a href="/west-virginia">West Virginia</a></td><td>255.1</td><td>1,036.1</td><td>56</td></tr>
+<tr><td>21. <a href="/florida">Florida</a></td><td>273.6</td><td>1,111.5</td><td>55</td></tr>
+<tr><td>22. <a href="/ohio">Ohio</a></td><td>278.0</td><td>1,415.3</td><td>52</td></tr>
+<tr><td>23. <a href="/washington">Washington</a></td><td>283.3</td><td>1,853.3</td><td>50</td></tr>
+<tr><td>24. <a href="/georgia">Georgia</a></td><td>292.3</td><td>1,260.3</td><td>52</td></tr>
+<tr><td>25. <a href="/massachusetts">Massachusetts</a></td><td>310.5</td><td>1,010.1</td><td>53</td></tr>
+<tr><td>26. <a href="/oregon">Oregon</a></td><td>316.2</td><td>2,143.9</td><td>47</td></tr>
+<tr><td>27. <a href="/south-dakota">South Dakota</a></td><td>318.8</td><td>1,399.6</td><td>50</td></tr>
+<tr><td>28. <a href="/north-carolina">North Carolina</a></td><td>322.9</td><td>1,681.8</td><td>49</td></tr>
+<tr><td>29. <a href="/texas">Texas</a></td><td>329.0</td><td>1,693.6</td><td>48</td></tr>
+<tr><td>30. <a href="/alabama">Alabama</a></td><td>333.6</td><td>1,389.2</td><td>49</td></tr>
+<tr><td>31. <a href="/maryland">Maryland</a></td><td>334.0</td><td>1,687.4</td><td>48</td></tr>
+<tr><td>32. <a href="/delaware">Delaware</a></td><td>349.6</td><td>1,526.7</td><td>48</td></tr>
+<tr><td>33. <a href="/nevada">Nevada</a></td><td>351.8</td><td>1,827.3</td><td>46</td></tr>
+<tr><td>34. <a href="/south-carolina">South Carolina</a></td><td>362.3</td><td>1,613.9</td><td>47</td></tr>
+<tr><td>35. <a href="/montana">Montana</a></td><td>370.4</td><td>1,334.5</td><td>48</td></tr>
+<tr><td>36. <a href="/oklahoma">Oklahoma</a></td><td>371.5</td><td>1,646.2</td><td>46</td></tr>
+<tr><td>37. <a href="/new-york-state">New York</a></td><td>379.7</td><td>1,622.2</td><td>46</td></tr>
+<tr><td>38. <a href="/arizona">Arizona</a></td><td>392.0</td><td>1,487.8</td><td>46</td></tr>
+<tr><td>39. <a href="/colorado">Colorado</a></td><td>398.2</td><td>2,050.8</td><td>43</td></tr>
+<tr><td>40. <a href="/california">California</a></td><td>411.8</td><td>1,669.4</td><td>44</td></tr>
+<tr><td>41. <a href="/missouri">Missouri</a></td><td>417.8</td><td>1,528.1</td><td>45</td></tr>
+<tr><td>42. <a href="/michigan">Michigan</a></td><td>420.9</td><td>1,215.4</td><td>46</td></tr>
+<tr><td>43. <a href="/kansas">Kansas</a></td><td>424.4</td><td>1,651.1</td><td>44</td></tr>
+<tr><td>44. <a href="/louisiana">Louisiana</a></td><td>440.3</td><td>1,671.4</td><td>43</td></tr>
+<tr><td>45. <a href="/tennessee">Tennessee</a></td><td>444.5</td><td>1,413.3</td><td>44</td></tr>
+<tr><td>46. <a href="/arkansas">Arkansas</a></td><td>546.0</td><td>1,634.9</td><td>39</td></tr>
+<tr><td>47. <a href="/alaska">Alaska</a></td><td>630.5</td><td>1,478.5</td><td>37</td></tr>
+<tr><td>48. <a href="/new-mexico">New Mexico</a></td><td>650.1</td><td>2,167.1</td><td>35</td></tr>
+<tr><td>49. <a href="/washington-dc">District of Columbia</a></td><td>809.9</td><td>2,719.8</td><td>30</td></tr>
+<tr class="ref"><td><a href="/connecticut">Connecticut</a> †</td><td>100.0</td><td>1,100.9</td><td>not ranked</td></tr>
+<tr class="ref"><td><a href="/illinois">Illinois</a> †</td><td>203.5</td><td>1,243.9</td><td>not ranked</td></tr>
+<tr class="ref"><td>United States</td><td>316.6</td><td>1,452.6</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">† Illinois and Connecticut are shown but not ranked. Chicago's figures are not published yet, which pulls Illinois' total down, and Connecticut's statewide total reflects incomplete reporting. Both are likely understated.</p>
+      <h2 class="section-h2">What to Keep in Mind</h2>
+      <p class="body"><b>State totals depend on who reports.</b> A state rate covers the police agencies in that state that reported to the FBI. States where fewer agencies report, or where a very large city is missing, can look safer than they are. That is why Illinois and Connecticut are not ranked here.</p>
+      <p class="body"><b>States hide huge differences.</b> Every state has places well above and well below its own average. The city-by-city tables on each state page show the spread, and a ZIP code search shows the figures for a specific city or police department.</p>
+      <p class="body"><b>Rankings shift with reporting changes.</b> A department changing how it submits data can move a state's rate without any real change in crime. The numbers refresh monthly, so positions close together are not meaningfully different.</p>
+      <div class="tool-links">
+        <a href="/safest-cities" class="tool-link">🏆 Safest and Least Safe Large Cities</a>
+        <a href="/methodology.html" class="tool-link">📖 Data &amp; Methodology</a>
+        <a href="/crime.html" class="tool-link">🚨 ZIP Code Search</a>
+      </div>
+      <h2 class="section-h2">Common Questions</h2>
+      <details class="faq-item">
+        <summary>Which state has the lowest crime rate?</summary>
+        <p>Among the 49 states and D.C. we rank, Maine has the lowest violent crime rate at 90.8 per 100,000 residents for the 12 months through August 2026, followed by New Hampshire (121.8) and Rhode Island (140.7). The U.S. rate is 316.6.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which state has the highest violent crime rate?</summary>
+        <p>Among the 50 states, New Mexico has the highest at 650.1 violent crimes per 100,000 residents, followed by Alaska (630.5) and Arkansas (546.0). The District of Columbia is higher (809.9), but it is a single city rather than a state, so it is not comparable in the same way.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why aren&#x27;t Illinois and Connecticut ranked?</summary>
+        <p>Their statewide totals are likely understated. Chicago&#x27;s figures are not published yet, which lowers Illinois&#x27; total, and Connecticut&#x27;s total reflects incomplete reporting. We show their numbers but do not rank them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where do these numbers come from?</summary>
+        <p>Each state&#x27;s rate comes from the FBI Crime Data Explorer, calculated per 100,000 residents for the latest 12 months with complete data, and compared with the U.S. rate for the same period.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is the state with the lowest crime rate the safest place to live?</summary>
+        <p>Not necessarily. State rates average very different communities, and reporting varies by state. For a decision about where to live, look at the city or police department level and visit in person.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
+        <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
+        <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
+        <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
+      </footer>
+    </div>
+  </div>
+<script src="/hub-nav.js"></script>
+</body>
+</html>
