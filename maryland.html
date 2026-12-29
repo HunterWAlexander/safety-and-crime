@@ -1,138 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Maryland ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Maryland is a Mid-Atlantic state with proximity to Washington D.C. Look up safety scores and crime statistics for ZIP codes across Maryland."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/maryland"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maryland Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Maryland crime rates from FBI data for Baltimore, Frederick, Rockville and other cities, with comparison to the state and the U.S. and notes on coastal flood and storm risk." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/maryland" />
+  <meta property="og:title" content="Maryland Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Maryland crime rates from FBI data for Baltimore, Frederick, Rockville and other cities, with comparison to the state and the U.S. and notes on coastal flood and storm risk." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Maryland safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Maryland's violent crime rate is 334.0 per 100,000 residents versus 316.6 nationally, and its property crime rate is 1,687 versus 1,453, for the 12 months through August 2026. Baltimore is far above those averages; Rockville, Bowie and Gaithersburg are well below them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Baltimore safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Baltimore scores 21 out of 100, with 1,355 violent crimes per 100,000 residents, about 4.3 times the national rate, and 4,148 property crimes. Violent crime fell about 7% in the latest year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Maryland cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our limited data, Rockville (157 violent per 100,000), Bowie (161) and Gaithersburg (179) have the lowest violent crime rates. Large suburban county departments are not in the data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Frederick, Maryland safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Frederick's violent crime rate is 350 per 100,000 residents, a little above the national rate, and its property rate is 1,286, a bit below the national figure. Its safety score is 49."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Maryland have flooding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tidal and coastal flooding affects the Chesapeake Bay shore and Baltimore harbor, and heavy rain can cause flash flooding inland. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Maryland — ZIP Code Safety Scores</h1>
-      <p class="sub">Maryland is a Mid-Atlantic state with proximity to Washington D.C. Look up safety scores and crime statistics for ZIP codes across Maryland.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Baltimore</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21201'">
-          <div class="zip-num">21201</div>
-          <div class="zip-hood">Downtown Baltimore</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21202'">
-          <div class="zip-num">21202</div>
-          <div class="zip-hood">Inner Harbor</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21210'">
-          <div class="zip-num">21210</div>
-          <div class="zip-hood">Roland Park</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21211'">
-          <div class="zip-num">21211</div>
-          <div class="zip-hood">Hampden</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21218'">
-          <div class="zip-num">21218</div>
-          <div class="zip-hood">Waverly</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Rockville</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=20850'">
-          <div class="zip-num">20850</div>
-          <div class="zip-hood">Downtown Rockville</div>
-          <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=20851'">
-          <div class="zip-num">20851</div>
-          <div class="zip-hood">East Rockville</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=20852'">
-          <div class="zip-num">20852</div>
-          <div class="zip-hood">North Bethesda</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=20853'">
-          <div class="zip-num">20853</div>
-          <div class="zip-hood">Wheaton</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=20854'">
-          <div class="zip-num">20854</div>
-          <div class="zip-hood">Potomac</div>
-          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Annapolis</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21401'">
-          <div class="zip-num">21401</div>
-          <div class="zip-hood">Downtown Annapolis</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21402'">
-          <div class="zip-num">21402</div>
-          <div class="zip-hood">Annapolis East</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21403'">
-          <div class="zip-num">21403</div>
-          <div class="zip-hood">Eastport</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=21409'">
-          <div class="zip-num">21409</div>
-          <div class="zip-hood">Cape St. Claire</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=21412'">
-          <div class="zip-num">21412</div>
-          <div class="zip-hood">Riva</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Maryland</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Maryland's proximity to Washington D.C. has shaped much of its safety landscape, particularly in suburban communities like Rockville and Bethesda that benefit from federal employment and high median incomes. Baltimore, the state's largest city, has a notably different economic history and safety profile shaped by deindustrialization.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Annapolis, the state capital, shows yet another distinct pattern tied to government and naval employment. Maryland's wide range of economic centers — from D.C. suburbs to the Baltimore urban core to coastal communities — creates significant variation in safety statistics across the state.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Maryland — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Baltimore, Frederick, Rockville and other Maryland cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~6.3 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Annapolis</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Baltimore</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes, plus county</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Flooding</div><div class="qf-value">Chesapeake Bay</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Maryland: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Maryland at 334.0 violent crimes per 100,000 residents (about 5% above the national rate of 316.6) and 1,687.4 property crimes per 100,000 (about 16% above the national 1,452.6).</p>
+      <p class="body">Maryland's statewide violent crime rate is about 5% above the national rate (334.0 vs. 316.6 per 100,000) and its property crime rate is about 16% above it (1,687 vs. 1,453). The state average hides a wide spread: Baltimore (1,355 violent per 100,000) is more than four times the national violent rate, while Rockville, Bowie and Gaithersburg are about half of it.</p>
+      <h2 class="section-h2">Maryland's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Baltimore</td><td>562,811</td><td>1,355.0</td><td>4,147.9</td><td class="down">-7.0%</td><td>21</td></tr>
+<tr><td>Frederick</td><td>92,564</td><td>350.0</td><td>1,285.6</td><td class="down">-13.1%</td><td>49</td></tr>
+<tr><td>Gaithersburg</td><td>70,993</td><td>178.9</td><td>977.6</td><td class="down">-29.1%</td><td>63</td></tr>
+<tr><td>Rockville</td><td>68,690</td><td>157.2</td><td>1,231.6</td><td class="up">+31.7%</td><td>62</td></tr>
+<tr><td>Bowie</td><td>58,471</td><td>160.8</td><td>1,676.0</td><td class="down">-20.3%</td><td>59</td></tr>
+<tr class="ref"><td>Maryland (statewide)</td><td>—</td><td>334.0</td><td>1,687.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Large county police departments are not in the data yet.</p>
+      <h2 class="section-h2">Baltimore and the Suburban Cities</h2>
+      <p class="body">Baltimore scores 21 out of 100 on our scale, with 1,355 violent crimes per 100,000 residents (4.3 times the national rate) and a property crime rate of 4,148 (2.9 times). Violent crime fell about 7% in the latest year and property crime rose about 3%. Baltimore is an independent city, separate from Baltimore County, so its figures cover only the city itself.</p>
+      <p class="body">The suburban cities in the data run far lower: Rockville (157 violent per 100,000, score 62), Bowie (161), Gaithersburg (179) and Frederick (350). Rockville's violent crime rose about 32% in the latest year from a small base, while Gaithersburg's fell about 29%. Very large year-over-year swings in small and mid-sized cities, such as Rockville's and Gaithersburg's changes, more often reflect changes in how a department reports than real changes in crime, so we don't read them as trends.</p>
+      <p class="body">The big county police departments (Montgomery, Prince George's, Baltimore County, Anne Arundel and Howard) are not in our dataset yet, and together they cover a large share of Maryland's population. Our Maryland dataset has only 5 agencies, so this table is a limited selection, not a picture of the whole state.</p>
+      <h2 class="section-h2">About Safety Research in Maryland</h2>
+      <p class="body">Maryland's population is concentrated in the Baltimore metro area and in the Washington, D.C. suburbs of Montgomery and Prince George's counties, with smaller cities such as Frederick and Annapolis. Local police coverage is a mix of city departments and county police departments, which is why city-level data only covers part of the state.</p>
+      <p class="body">The main hazards are coastal and tidal flooding around the Chesapeake Bay and Baltimore harbor (nuisance flooding is increasingly common), flash flooding from heavy rain in places like Ellicott City, hurricane and tropical storm impacts, and winter storms. Maryland has a state income tax and a separate county income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Maryland</h2>
+      <div class="tool-links">
+        <a href="/flood.html?zip=21201" class="tool-link">🌊 Baltimore Flood Risk</a>
+        <a href="/weather.html?zip=21201" class="tool-link">🌦️ Baltimore Weather &amp; Alerts</a>
+        <a href="/weather.html?zip=21701" class="tool-link">🌦️ Frederick Weather</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Maryland</h2>
+      <details class="faq-item">
+        <summary>Is Maryland safe to live in?</summary>
+        <p>Statewide, Maryland&#x27;s violent crime rate is 334.0 per 100,000 residents versus 316.6 nationally, and its property crime rate is 1,687 versus 1,453, for the 12 months through August 2026. Baltimore is far above those averages; Rockville, Bowie and Gaithersburg are well below them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Baltimore safe?</summary>
+        <p>Baltimore scores 21 out of 100, with 1,355 violent crimes per 100,000 residents, about 4.3 times the national rate, and 4,148 property crimes. Violent crime fell about 7% in the latest year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Maryland cities have the lowest crime?</summary>
+        <p>In our limited data, Rockville (157 violent per 100,000), Bowie (161) and Gaithersburg (179) have the lowest violent crime rates. Large suburban county departments are not in the data.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Frederick, Maryland safe?</summary>
+        <p>Frederick&#x27;s violent crime rate is 350 per 100,000 residents, a little above the national rate, and its property rate is 1,286, a bit below the national figure. Its safety score is 49.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Maryland have flooding?</summary>
+        <p>Yes. Tidal and coastal flooding affects the Chesapeake Bay shore and Baltimore harbor, and heavy rain can cause flash flooding inland. Check the flood tool for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

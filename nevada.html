@@ -1,138 +1,210 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Nevada ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Nevada is a Western state known for Las Vegas and natural landscapes. Look up safety scores and crime statistics for ZIP codes across Nevada."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/nevada"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nevada Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Nevada crime rates from FBI data for Las Vegas, Henderson, North Las Vegas and Sparks, with comparison to the state and the U.S. and notes on heat, flood and earthquake risk." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/nevada" />
+  <meta property="og:title" content="Nevada Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Nevada crime rates from FBI data for Las Vegas, Henderson, North Las Vegas and Sparks, with comparison to the state and the U.S. and notes on heat, flood and earthquake risk." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Nevada safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Nevada is above the national average for both violent crime (351.8 vs. 316.6 per 100,000 residents) and property crime (1,827 vs. 1,453), for the 12 months through August 2026. Henderson is below the national violent rate; Las Vegas, North Las Vegas and Sparks are somewhat above it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Las Vegas safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Las Vegas Metropolitan Police Department reports 380 violent crimes per 100,000 residents (1.2 times the national rate) and 2,213 property crimes, a safety score of 44. Both fell about 10–12% in the latest year. The rates are per resident, and the area also has a very large number of visitors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Henderson safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Henderson scores 57 out of 100, with a violent crime rate of 207 per 100,000 residents, about two thirds of the national rate, and a property rate of 1,415, a little below the national average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Nevada have a state income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nevada has no personal state income tax, though it has sales and other taxes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How hot does Las Vegas get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Summer highs in Las Vegas regularly exceed 100°F and extreme heat is a real health risk. Check the weather tool for current heat alerts on a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Nevada — ZIP Code Safety Scores</h1>
-      <p class="sub">Nevada is a Western state known for Las Vegas and natural landscapes. Look up safety scores and crime statistics for ZIP codes across Nevada.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Las Vegas</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89101'">
-          <div class="zip-num">89101</div>
-          <div class="zip-hood">Downtown Las Vegas</div>
-          <div class="zip-score" style="color:#d97706;">43 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89102'">
-          <div class="zip-num">89102</div>
-          <div class="zip-hood">Chinatown</div>
-          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89103'">
-          <div class="zip-num">89103</div>
-          <div class="zip-hood">Spring Valley</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89104'">
-          <div class="zip-num">89104</div>
-          <div class="zip-hood">East Las Vegas</div>
-          <div class="zip-score" style="color:#d97706;">41 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89109'">
-          <div class="zip-num">89109</div>
-          <div class="zip-hood">The Strip</div>
-          <div class="zip-score" style="color:#d97706;">49 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Henderson</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89002'">
-          <div class="zip-num">89002</div>
-          <div class="zip-hood">Basic</div>
-          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89011'">
-          <div class="zip-num">89011</div>
-          <div class="zip-hood">Green Valley</div>
-          <div class="zip-score" style="color:#d97706;">47 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89014'">
-          <div class="zip-num">89014</div>
-          <div class="zip-hood">Green Valley South</div>
-          <div class="zip-score" style="color:#d97706;">45 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89015'">
-          <div class="zip-num">89015</div>
-          <div class="zip-hood">Downtown Henderson</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89052'">
-          <div class="zip-num">89052</div>
-          <div class="zip-hood">Seven Hills</div>
-          <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Reno</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89501'">
-          <div class="zip-num">89501</div>
-          <div class="zip-hood">Downtown Reno</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89502'">
-          <div class="zip-num">89502</div>
-          <div class="zip-hood">South Reno</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=89503'">
-          <div class="zip-num">89503</div>
-          <div class="zip-hood">Old Southwest</div>
-          <div class="zip-score" style="color:#16a34a;">73 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89505'">
-          <div class="zip-num">89505</div>
-          <div class="zip-hood">Midtown</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=89509'">
-          <div class="zip-num">89509</div>
-          <div class="zip-hood">Southwest Reno</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Nevada</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Nevada's safety statistics are dominated by the Las Vegas metro area, which has a unique economy built around tourism, entertainment, and hospitality. The Strip and surrounding tourist areas see distinct crime patterns related to high visitor traffic, while residential suburbs like Henderson show notably different and often more favorable safety profiles.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Reno, the state's second-largest metro, has seen significant economic diversification beyond gaming in recent years, generally correlating with evolving safety trends. Nevada's rapid population growth continues to reshape ZIP codes throughout both metro areas.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Nevada — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Las Vegas, Henderson, North Las Vegas and Sparks, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~3.3 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Carson City</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Las Vegas</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">None</div></div>
+        <div class="qf-item"><div class="qf-label">Extreme Heat</div><div class="qf-value">Jun – Sep</div></div>
+        <div class="qf-item"><div class="qf-label">Flash Flood</div><div class="qf-value">Jul – Sep</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Nevada: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Nevada at 351.8 violent crimes per 100,000 residents (about 11% above the national rate of 316.6) and 1,827.3 property crimes per 100,000 (about 26% above the national 1,452.6).</p>
+      <p class="body">Nevada is above the national average on both measures: violent crime about 11% above (351.8 vs. 316.6 per 100,000) and property crime about 26% above (1,827 vs. 1,453). Violent crime fell in all four cities in our data except North Las Vegas, and property crime fell in all four.</p>
+      <h2 class="section-h2">Nevada's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Las Vegas</td><td>1,712,136</td><td>380.1</td><td>2,213.3</td><td class="down">-11.9%</td><td>44</td></tr>
+<tr><td>Henderson</td><td>358,366</td><td>207.3</td><td>1,414.8</td><td class="down">-11.0%</td><td>57</td></tr>
+<tr><td>North Las Vegas</td><td>302,881</td><td>349.6</td><td>1,533.6</td><td class="up">+3.9%</td><td>48</td></tr>
+<tr><td>Sparks</td><td>112,191</td><td>340.5</td><td>2,282.7</td><td class="down">-6.4%</td><td>45</td></tr>
+<tr class="ref"><td>Nevada (statewide)</td><td>—</td><td>351.8</td><td>1,827.3</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Reno is not in the data yet.</p>
+      <h2 class="section-h2">Las Vegas, Henderson and the Rest</h2>
+      <p class="body">The Las Vegas Metropolitan Police Department covers the City of Las Vegas and the unincorporated parts of Clark County, including the Strip, so its population (1,712,136) is much larger than the city proper. It reports 380 violent and 2,213 property crimes per 100,000 residents, a score of 44. Because that population figure counts residents, not the tourists who fill the Strip each year, per-resident rates there are likely overstated compared with a city without heavy visitor traffic.</p>
+      <p class="body">Henderson is the safest of the four (207 violent per 100,000, score 57), with property crime (1,415) slightly below the national rate. North Las Vegas (350 violent, 1,534 property; violent crime up about 4%) and Sparks (340, 2,283) are near the Las Vegas figures on violence.</p>
+      <p class="body">Reno is not in our dataset yet, so the Reno–Sparks area is only partly covered. Our Nevada dataset has 4 agencies, so this table is a selection, not the whole state.</p>
+      <h2 class="section-h2">About Safety Research in Nevada</h2>
+      <p class="body">Roughly three quarters of Nevada's population lives in Clark County (Las Vegas, Henderson, North Las Vegas), with most of the rest around Reno and Sparks in the northwest. The Las Vegas area includes a large tourism economy, so crime statistics for the metro area reflect both residents and a very large number of visitors.</p>
+      <p class="body">The main natural hazards are extreme summer heat in the Las Vegas valley, flash flooding when desert storms hit hard, dust storms, wildfire in the Sierra foothills near Reno, and earthquakes, particularly in western Nevada, which is among the more seismically active parts of the country. Nevada has no state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Nevada</h2>
+      <div class="tool-links">
+        <a href="/weather.html?zip=89101" class="tool-link">🌡️ Las Vegas Weather &amp; Heat</a>
+        <a href="/flood.html?zip=89101" class="tool-link">🌊 Las Vegas Flood Risk</a>
+        <a href="/earthquake.html" class="tool-link">🌋 Earthquake Hazard</a>
+        <a href="/wildfire.html" class="tool-link">🔥 Wildfire Risk Map</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Nevada</h2>
+      <details class="faq-item">
+        <summary>Is Nevada safe to live in?</summary>
+        <p>Statewide, Nevada is above the national average for both violent crime (351.8 vs. 316.6 per 100,000 residents) and property crime (1,827 vs. 1,453), for the 12 months through August 2026. Henderson is below the national violent rate; Las Vegas, North Las Vegas and Sparks are somewhat above it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Las Vegas safe?</summary>
+        <p>The Las Vegas Metropolitan Police Department reports 380 violent crimes per 100,000 residents (1.2 times the national rate) and 2,213 property crimes, a safety score of 44. Both fell about 10–12% in the latest year. The rates are per resident, and the area also has a very large number of visitors.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Henderson safe?</summary>
+        <p>Henderson scores 57 out of 100, with a violent crime rate of 207 per 100,000 residents, about two thirds of the national rate, and a property rate of 1,415, a little below the national average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Nevada have a state income tax?</summary>
+        <p>No. Nevada has no personal state income tax, though it has sales and other taxes.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How hot does Las Vegas get?</summary>
+        <p>Summer highs in Las Vegas regularly exceed 100°F and extreme heat is a real health risk. Check the weather tool for current heat alerts on a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
