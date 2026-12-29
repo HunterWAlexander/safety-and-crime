@@ -1,138 +1,220 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Connecticut ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Connecticut is a small but densely populated Northeastern state. Look up safety scores and crime statistics for ZIP codes across Connecticut."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/connecticut"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connecticut Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Connecticut crime rates from FBI data for Bridgeport, Hartford, New Haven and other cities, with comparison to the U.S. and notes on coastal and winter hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/connecticut" />
+  <meta property="og:title" content="Connecticut Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Connecticut crime rates from FBI data for Bridgeport, Hartford, New Haven and other cities, with comparison to the U.S. and notes on coastal and winter hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Connecticut safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the city level, Hartford, New Haven and New Britain have violent crime rates above the national average, while most other Connecticut cities in our data are below it. The statewide FBI figure (100.0 violent per 100,000) looks low compared with its cities, so we would not rely on it. Data covers the 12 months through August 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Hartford safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hartford scores 42 out of 100 on our scale, with 443 violent crimes per 100,000 residents, about 1.4 times the national rate, and a property crime rate of 2,082. Violent crime was down about 6% in the latest year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is New Haven safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New Haven scores 41 out of 100, with 374 violent crimes per 100,000 residents (1.2 times the national rate) and the state's highest property crime rate in our data (3,017 per 100,000). Violent crime was down about 17% in the latest year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Connecticut cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Stratford (56 violent per 100,000), Norwalk (67), West Haven (74), Milford (74) and East Hartford (76) have the lowest violent crime rates. Many small, affluent towns are not in our data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Connecticut flood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Coastal Connecticut is exposed to storm surge and coastal flooding from nor'easters and tropical storms, and river flooding can follow heavy rain statewide. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Connecticut — ZIP Code Safety Scores</h1>
-      <p class="sub">Connecticut is a small but densely populated Northeastern state. Look up safety scores and crime statistics for ZIP codes across Connecticut.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Hartford</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06101'">
-          <div class="zip-num">06101</div>
-          <div class="zip-hood">Downtown Hartford</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06103'">
-          <div class="zip-num">06103</div>
-          <div class="zip-hood">South End</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06105'">
-          <div class="zip-num">06105</div>
-          <div class="zip-hood">West End</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06106'">
-          <div class="zip-num">06106</div>
-          <div class="zip-hood">South Hartford</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06112'">
-          <div class="zip-num">06112</div>
-          <div class="zip-hood">North Hartford</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">New Haven</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06510'">
-          <div class="zip-num">06510</div>
-          <div class="zip-hood">Downtown New Haven</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06511'">
-          <div class="zip-num">06511</div>
-          <div class="zip-hood">East Rock</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06512'">
-          <div class="zip-num">06512</div>
-          <div class="zip-hood">East Haven</div>
-          <div class="zip-score" style="color:#d97706;">67 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06515'">
-          <div class="zip-num">06515</div>
-          <div class="zip-hood">Westville</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06519'">
-          <div class="zip-num">06519</div>
-          <div class="zip-hood">Fair Haven</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Stamford</div><div class="zip-row low" onclick="window.location='/crime.html?zip=06901'">
-          <div class="zip-num">06901</div>
-          <div class="zip-hood">Downtown Stamford</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06902'">
-          <div class="zip-num">06902</div>
-          <div class="zip-hood">South End</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06903'">
-          <div class="zip-num">06903</div>
-          <div class="zip-hood">Newfield</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06905'">
-          <div class="zip-num">06905</div>
-          <div class="zip-hood">Mid-Stamford</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=06907'">
-          <div class="zip-num">06907</div>
-          <div class="zip-hood">Springdale</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Connecticut</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Connecticut's safety landscape is shaped by its proximity to both New York City and Boston, with significant variation between its urban centers like Hartford and New Haven and its affluent suburban communities closer to the coast. Hartford's role as the state capital and insurance industry hub creates a safety profile typical of many smaller Northeastern cities.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Connecticut's high population density relative to its small geographic size means safety can vary noticeably even within short distances, particularly between urban centers and the wealthy suburban communities that surround them throughout Fairfield County and beyond.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Connecticut — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Bridgeport, Hartford, New Haven and other Connecticut cities, compared with the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~3.6 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Hartford</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Bridgeport</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Progressive</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Weather</div><div class="qf-value">Nov – Mar (nor'easters)</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Hazards</div><div class="qf-value">Storm surge</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Connecticut: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Connecticut at 100.0 violent crimes per 100,000 residents (about 68% below the national rate of 316.6) and 1,100.9 property crimes per 100,000 (about 24% below the national 1,452.6).</p>
+      <p class="body">The FBI's statewide figure for Connecticut (100.0 violent crimes per 100,000) is much lower than the rates of Connecticut's larger cities, which suggests it does not capture every agency. We show it for reference but would not rely on it. At the city level, Hartford (443 violent per 100,000), New Haven (374) and New Britain (360) are above the national violent rate (317), while Bridgeport, Stamford, Waterbury and most of the smaller cities in our data are below it.</p>
+      <h2 class="section-h2">Connecticut's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Bridgeport</td><td>152,588</td><td>230.7</td><td>1,187.5</td><td class="down">-17.9%</td><td>57</td></tr>
+<tr><td>Stamford</td><td>140,066</td><td>158.5</td><td>1,017.4</td><td class="up">+13.8%</td><td>64</td></tr>
+<tr><td>New Haven</td><td>139,715</td><td>374.3</td><td>3,016.9</td><td class="down">-17.2%</td><td>41</td></tr>
+<tr><td>Hartford</td><td>122,548</td><td>443.1</td><td>2,081.6</td><td class="down">-6.2%</td><td>42</td></tr>
+<tr><td>Waterbury</td><td>116,419</td><td>269.7</td><td>2,325.2</td><td class="down">-1.9%</td><td>48</td></tr>
+<tr><td>Norwalk</td><td>94,366</td><td>66.8</td><td>1,088.3</td><td class="up">+10.5%</td><td>73</td></tr>
+<tr><td>Danbury</td><td>89,355</td><td>90.6</td><td>698.3</td><td class="down">-56.9%</td><td>74</td></tr>
+<tr><td>New Britain</td><td>76,622</td><td>360.2</td><td>1,781.5</td><td class="down">-12.4%</td><td>46</td></tr>
+<tr><td>Hamden</td><td>61,706</td><td>121.5</td><td>1,983.6</td><td class="down">-51.3%</td><td>60</td></tr>
+<tr><td>Meriden</td><td>60,906</td><td>119.9</td><td>1,707.5</td><td class="down">-27.0%</td><td>62</td></tr>
+<tr><td>West Haven</td><td>55,336</td><td>74.1</td><td>831.3</td><td class="up">+13.9%</td><td>75</td></tr>
+<tr><td>Stratford</td><td>53,961</td><td>55.6</td><td>1,497.4</td><td class="down">-11.8%</td><td>70</td></tr>
+<tr><td>Milford</td><td>53,760</td><td>74.4</td><td>1,599.7</td><td class="down">-18.4%</td><td>67</td></tr>
+<tr><td>East Hartford</td><td>51,190</td><td>76.2</td><td>1,414.3</td><td class="down">-15.2%</td><td>68</td></tr>
+<tr class="ref"><td>Connecticut (statewide)</td><td>—</td><td>100.0</td><td>1,100.9</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Hamden (through June 2026), Milford (through June 2026) runs slightly earlier than the rest. The statewide figure should be read with caution; see above.</p>
+      <h2 class="section-h2">Cities and Suburbs</h2>
+      <p class="body">Hartford (score 42) has the highest violent rate in the table, followed by New Haven (41) and New Britain (46). New Haven also has the highest property crime rate (3,017 per 100,000), and Waterbury (2,325) is next. Bridgeport (231 violent, score 57) and Stamford (158, score 64) are the state's two largest cities and both run below the national violent rate.</p>
+      <p class="body">Norwalk (67 violent per 100,000, score 73), Danbury (91), Stratford (56), West Haven (74), Milford (74) and East Hartford (76) have very low violent crime rates. Very large year-over-year swings in small and mid-sized cities, such as Danbury and Hamden, which show violent crime declines of 57% and 51%, more often reflect changes in how a department reports than real changes in crime, so we don't read them as trends. Hamden and Milford's data runs through June 2026.</p>
+      <p class="body">West Hartford and Fairfield are left out because their data fails our consistency checks. Our Connecticut dataset has 16 agencies, mostly cities above about 50,000 residents.</p>
+      <h2 class="section-h2">About Safety Research in Connecticut</h2>
+      <p class="body">Connecticut is a small, wealthy state with stark differences between places. Its older cities (Bridgeport, New Haven, Hartford, Waterbury) have more poverty and higher recorded crime than the affluent suburbs and shoreline towns around them, and most of those suburbs are too small to appear in our data. Towns in Connecticut have their own police departments, so a few miles can cross several jurisdictions.</p>
+      <p class="body">The main natural hazards are nor'easters and winter storms, coastal flooding and storm surge along Long Island Sound, and occasional tropical storms and hurricanes. Connecticut has a progressive state income tax and relatively high property taxes, which vary widely by town.</p>
+      <h2 class="section-h2">Check Hazard Data for Connecticut</h2>
+      <div class="tool-links">
+        <a href="/weather.html?zip=06103" class="tool-link">🌦️ Hartford Weather</a>
+        <a href="/flood.html?zip=06510" class="tool-link">🌊 New Haven Flood Risk</a>
+        <a href="/flood.html?zip=06902" class="tool-link">💧 Stamford Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Connecticut</h2>
+      <details class="faq-item">
+        <summary>Is Connecticut safe to live in?</summary>
+        <p>At the city level, Hartford, New Haven and New Britain have violent crime rates above the national average, while most other Connecticut cities in our data are below it. The statewide FBI figure (100.0 violent per 100,000) looks low compared with its cities, so we would not rely on it. Data covers the 12 months through August 2026.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Hartford safe?</summary>
+        <p>Hartford scores 42 out of 100 on our scale, with 443 violent crimes per 100,000 residents, about 1.4 times the national rate, and a property crime rate of 2,082. Violent crime was down about 6% in the latest year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is New Haven safe?</summary>
+        <p>New Haven scores 41 out of 100, with 374 violent crimes per 100,000 residents (1.2 times the national rate) and the state&#x27;s highest property crime rate in our data (3,017 per 100,000). Violent crime was down about 17% in the latest year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Connecticut cities have the lowest crime?</summary>
+        <p>In our data, Stratford (56 violent per 100,000), Norwalk (67), West Haven (74), Milford (74) and East Hartford (76) have the lowest violent crime rates. Many small, affluent towns are not in our data.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Connecticut flood?</summary>
+        <p>Coastal Connecticut is exposed to storm surge and coastal flooding from nor&#x27;easters and tropical storms, and river flooding can follow heavy rain statewide. Check the flood tool for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

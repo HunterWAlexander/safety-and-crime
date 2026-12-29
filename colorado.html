@@ -1,138 +1,219 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Colorado ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Colorado is a Mountain West state known for outdoor recreation. Look up safety scores and crime statistics for ZIP codes across Colorado."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/colorado"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colorado Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Colorado crime rates from FBI data for Denver, Colorado Springs and Front Range cities, with comparison to the state and the U.S. and notes on wildfire and hail risk." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/colorado" />
+  <meta property="og:title" content="Colorado Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Colorado crime rates from FBI data for Denver, Colorado Springs and Front Range cities, with comparison to the state and the U.S. and notes on wildfire and hail risk." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Colorado safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Colorado is above the national average for both violent crime (398.2 vs. 316.6 per 100,000 residents) and property crime (2,051 vs. 1,453), for the 12 months through August 2026. Denver, Colorado Springs and Lakewood have the highest rates; Front Range suburbs such as Broomfield, Loveland and Centennial run well below them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Denver safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Denver scores 28 out of 100 on our scale, with 808 violent crimes per 100,000 residents (2.6 times the national rate) and a property crime rate of 4,028 (2.8 times the national rate). Violent crime fell about 12% in the latest year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Colorado cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Broomfield (142 violent per 100,000), Loveland (194), Centennial (201) and Fort Collins (248) have the lowest violent crime rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Boulder safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Boulder's violent crime rate is 346 per 100,000 residents, a little above the national rate (317), and its property rate is 2,232, above the national figure. Its safety score is 45."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is wildfire a big risk in Colorado?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Wildfire is one of Colorado's major hazards, especially in the foothills and mountain communities, and it has reached suburban neighborhoods in the past. Check the wildfire tool for a specific area."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Colorado — ZIP Code Safety Scores</h1>
-      <p class="sub">Colorado is a Mountain West state known for outdoor recreation. Look up safety scores and crime statistics for ZIP codes across Colorado.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Denver</div><div class="zip-row low" onclick="window.location='/crime.html?zip=80202'">
-          <div class="zip-num">80202</div>
-          <div class="zip-hood">Downtown Denver</div>
-          <div class="zip-score" style="color:#16a34a;">73 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=80203'">
-          <div class="zip-num">80203</div>
-          <div class="zip-hood">Capitol Hill</div>
-          <div class="zip-score" style="color:#d97706;">61 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80209'">
-          <div class="zip-num">80209</div>
-          <div class="zip-hood">Washington Park</div>
-          <div class="zip-score" style="color:#16a34a;">74 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80218'">
-          <div class="zip-num">80218</div>
-          <div class="zip-hood">Cherry Creek</div>
-          <div class="zip-score" style="color:#16a34a;">73 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80246'">
-          <div class="zip-num">80246</div>
-          <div class="zip-hood">Glendale</div>
-          <div class="zip-score" style="color:#16a34a;">75 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Colorado Springs</div><div class="zip-row low" onclick="window.location='/crime.html?zip=80903'">
-          <div class="zip-num">80903</div>
-          <div class="zip-hood">Downtown COS</div>
-          <div class="zip-score" style="color:#16a34a;">79 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80904'">
-          <div class="zip-num">80904</div>
-          <div class="zip-hood">Old Colorado City</div>
-          <div class="zip-score" style="color:#16a34a;">84 <span class="zip-grade">A-</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80906'">
-          <div class="zip-num">80906</div>
-          <div class="zip-hood">Broadmoor</div>
-          <div class="zip-score" style="color:#16a34a;">77 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80909'">
-          <div class="zip-num">80909</div>
-          <div class="zip-hood">East COS</div>
-          <div class="zip-score" style="color:#16a34a;">75 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80920'">
-          <div class="zip-num">80920</div>
-          <div class="zip-hood">Briargate</div>
-          <div class="zip-score" style="color:#16a34a;">89 <span class="zip-grade">A-</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Boulder</div><div class="zip-row low" onclick="window.location='/crime.html?zip=80301'">
-          <div class="zip-num">80301</div>
-          <div class="zip-hood">East Boulder</div>
-          <div class="zip-score" style="color:#16a34a;">78 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80302'">
-          <div class="zip-num">80302</div>
-          <div class="zip-hood">Downtown Boulder</div>
-          <div class="zip-score" style="color:#16a34a;">83 <span class="zip-grade">A-</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80303'">
-          <div class="zip-num">80303</div>
-          <div class="zip-hood">South Boulder</div>
-          <div class="zip-score" style="color:#16a34a;">71 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80304'">
-          <div class="zip-num">80304</div>
-          <div class="zip-hood">North Boulder</div>
-          <div class="zip-score" style="color:#16a34a;">76 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=80305'">
-          <div class="zip-num">80305</div>
-          <div class="zip-hood">South Boulder</div>
-          <div class="zip-score" style="color:#16a34a;">81 <span class="zip-grade">A-</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Colorado</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Colorado's population growth over the past two decades has been concentrated heavily along the Front Range corridor connecting Denver, Boulder, and Colorado Springs. Denver's rapid growth and gentrification in recent years has reshaped safety patterns across many of its central neighborhoods, while Boulder's university-driven economy supports generally favorable safety statistics.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Colorado Springs, anchored partly by a significant military presence, shows somewhat different safety patterns than Denver, reflecting its distinct economic base. Mountain communities and rural areas across Colorado tend to show very different crime patterns than the urbanized Front Range.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Colorado — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Denver, Colorado Springs and other Colorado cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~5.9 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Denver</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Denver</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Flat rate</div></div>
+        <div class="qf-item"><div class="qf-label">Wildfire Season</div><div class="qf-value">Year-round risk</div></div>
+        <div class="qf-item"><div class="qf-label">Hail Season</div><div class="qf-value">Apr – Sep</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Colorado: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Colorado at 398.2 violent crimes per 100,000 residents (about 26% above the national rate of 316.6) and 2,050.8 property crimes per 100,000 (about 41% above the national 1,452.6).</p>
+      <p class="body">Colorado is above the national average on both measures: violent crime about 26% higher (398.2 vs. 316.6 per 100,000) and property crime about 41% higher (2,051 vs. 1,453). The property crime numbers stand out: Denver (4,028 per 100,000) and Lakewood (4,384) are about 2.8 and 3 times the national rate, and most Front Range cities in our data are above it.</p>
+      <h2 class="section-h2">Colorado's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Denver</td><td>733,212</td><td>808.2</td><td>4,027.9</td><td class="down">-12.2%</td><td>28</td></tr>
+<tr><td>Colorado Springs</td><td>496,560</td><td>669.2</td><td>2,841.5</td><td class="down">-2.7%</td><td>33</td></tr>
+<tr><td>Fort Collins</td><td>171,159</td><td>248.3</td><td>1,445.4</td><td class="down">-21.7%</td><td>54</td></tr>
+<tr><td>Lakewood</td><td>157,016</td><td>598.7</td><td>4,383.6</td><td class="down">-16.2%</td><td>31</td></tr>
+<tr><td>Thornton</td><td>147,837</td><td>250.3</td><td>2,115.8</td><td class="down">-8.0%</td><td>50</td></tr>
+<tr><td>Arvada</td><td>121,261</td><td>262.2</td><td>2,139.2</td><td class="down">-11.4%</td><td>49</td></tr>
+<tr><td>Westminster</td><td>114,969</td><td>263.5</td><td>2,844.2</td><td class="down">-16.5%</td><td>46</td></tr>
+<tr><td>Centennial</td><td>109,020</td><td>200.9</td><td>1,248.4</td><td class="down">-5.2%</td><td>59</td></tr>
+<tr><td>Boulder</td><td>106,426</td><td>345.8</td><td>2,232.5</td><td class="up">+9.5%</td><td>45</td></tr>
+<tr><td>Longmont</td><td>99,973</td><td>334.1</td><td>2,424.7</td><td class="down">-21.2%</td><td>45</td></tr>
+<tr><td>Loveland</td><td>82,330</td><td>194.3</td><td>1,316.7</td><td class="down">-13.0%</td><td>59</td></tr>
+<tr><td>Broomfield</td><td>79,451</td><td>142.2</td><td>1,437.4</td><td class="down">-10.3%</td><td>62</td></tr>
+<tr><td>Grand Junction</td><td>71,807</td><td>427.5</td><td>2,254.7</td><td class="down">-24.8%</td><td>41</td></tr>
+<tr class="ref"><td>Colorado (statewide)</td><td>—</td><td>398.2</td><td>2,050.8</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown.</p>
+      <h2 class="section-h2">Denver, Colorado Springs and the Front Range</h2>
+      <p class="body">Denver scores 28 out of 100 on our scale, with 808 violent crimes per 100,000 residents (2.6 times the national rate), down about 12% in the latest year. Colorado Springs (669 violent, score 33) and Lakewood (599, score 31) are also well above the national violent rate. Lakewood's property crime rate is the highest in the table.</p>
+      <p class="body">Fort Collins (248 violent, score 54), Thornton (250), Arvada (262), Westminster (264) and Centennial (201) are a little below the national violent rate, and Broomfield (142, score 62) and Loveland (194) are lower still. Boulder (346) is the only city in the table where violent crime rose noticeably in the latest year (up about 10%), and its property rate is 2,232.</p>
+      <p class="body">Our Colorado dataset has 13 agencies, covering the Front Range and Grand Junction but not the mountain towns or most of the rural parts of the state.</p>
+      <h2 class="section-h2">About Safety Research in Colorado</h2>
+      <p class="body">Most Coloradans live along the Front Range from Fort Collins through Denver to Colorado Springs, a long strip of cities and suburbs that has grown fast. Property crime is a recurring issue in the Denver metro area, and the data shows rates well above the national figure in Denver, Lakewood, Westminster and Colorado Springs. Mountain and western Colorado have smaller populations and different issues.</p>
+      <p class="body">Natural hazards are serious. Wildfire is a major risk statewide, and the 2021 Marshall Fire in Boulder County destroyed over 1,000 homes in suburban neighborhoods. Hail is common on the Front Range and drives high insurance costs, blizzards and heavy snow affect the whole state in winter, and flash floods and mountain avalanches add to the list. Colorado has a flat state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Colorado</h2>
+      <div class="tool-links">
+        <a href="/wildfire.html" class="tool-link">🔥 Wildfire Risk Map</a>
+        <a href="/weather.html?zip=80202" class="tool-link">🌦️ Denver Weather &amp; Hail Alerts</a>
+        <a href="/flood.html?zip=80202" class="tool-link">🌊 Denver Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Colorado</h2>
+      <details class="faq-item">
+        <summary>Is Colorado safe to live in?</summary>
+        <p>Statewide, Colorado is above the national average for both violent crime (398.2 vs. 316.6 per 100,000 residents) and property crime (2,051 vs. 1,453), for the 12 months through August 2026. Denver, Colorado Springs and Lakewood have the highest rates; Front Range suburbs such as Broomfield, Loveland and Centennial run well below them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Denver safe?</summary>
+        <p>Denver scores 28 out of 100 on our scale, with 808 violent crimes per 100,000 residents (2.6 times the national rate) and a property crime rate of 4,028 (2.8 times the national rate). Violent crime fell about 12% in the latest year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Colorado cities have the lowest crime?</summary>
+        <p>In our data, Broomfield (142 violent per 100,000), Loveland (194), Centennial (201) and Fort Collins (248) have the lowest violent crime rates.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Boulder safe?</summary>
+        <p>Boulder&#x27;s violent crime rate is 346 per 100,000 residents, a little above the national rate (317), and its property rate is 2,232, above the national figure. Its safety score is 45.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is wildfire a big risk in Colorado?</summary>
+        <p>Yes. Wildfire is one of Colorado&#x27;s major hazards, especially in the foothills and mountain communities, and it has reached suburban neighborhoods in the past. Check the wildfire tool for a specific area.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
