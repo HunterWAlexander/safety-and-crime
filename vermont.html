@@ -1,113 +1,214 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Vermont ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Vermont is a small Northeastern state known for maple syrup and fall foliage. Look up safety scores and crime statistics for ZIP codes across Vermont."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/vermont"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vermont Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Vermont crime rates from FBI data for Burlington and other Vermont communities, with comparison to the U.S. and notes on local hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/vermont" />
+  <meta property="og:title" content="Vermont Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Vermont crime rates from FBI data for Burlington and other Vermont communities, with comparison to the U.S. and notes on local hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Vermont safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Vermont's violent crime rate is 196.5 per 100,000 residents versus 316.6 nationally, and its property crime rate is 1,178 versus 1,453, for the 12 months through August 2026. In our data the violent rate ranges from 119 in Williston to 620 in Brattleboro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Essex safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Essex scores 64 out of 100, with 148 violent crimes per 100,000 residents (0.5 times the national rate) and 1,176 property crimes (0.8 times)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Vermont places have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Williston has the lowest violent crime rate (119 per 100,000) and Brattleboro the highest (620). Only agencies with complete data are included, so many smaller towns are not shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate these numbers for Vermont?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rates come from each police department's reports to the FBI Crime Data Explorer, calculated per 100,000 residents over the latest 12 months with complete data. The safety score runs from 0 to 100, with 50 equal to the U.S. average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Vermont have flooding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Vermont's river valleys flood repeatedly, as in Tropical Storm Irene in 2011 and the July 2023 floods. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Vermont — ZIP Code Safety Scores</h1>
-      <p class="sub">Vermont is a small Northeastern state known for maple syrup and fall foliage. Look up safety scores and crime statistics for ZIP codes across Vermont.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Burlington</div><div class="zip-row low" onclick="window.location='/crime.html?zip=05401'">
-          <div class="zip-num">05401</div>
-          <div class="zip-hood">Downtown Burlington</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05402'">
-          <div class="zip-num">05402</div>
-          <div class="zip-hood">South Burlington</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05403'">
-          <div class="zip-num">05403</div>
-          <div class="zip-hood">Williston</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05404'">
-          <div class="zip-num">05404</div>
-          <div class="zip-hood">Winooski</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05405'">
-          <div class="zip-num">05405</div>
-          <div class="zip-hood">UVM Area</div>
-          <div class="zip-score" style="color:#d97706;">56 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Montpelier</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05601'">
-          <div class="zip-num">05601</div>
-          <div class="zip-hood">Downtown Montpelier</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05602'">
-          <div class="zip-num">05602</div>
-          <div class="zip-hood">East Montpelier</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05641'">
-          <div class="zip-num">05641</div>
-          <div class="zip-hood">Barre</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=05651'">
-          <div class="zip-num">05651</div>
-          <div class="zip-hood">Berlin</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=05671'">
-          <div class="zip-num">05671</div>
-          <div class="zip-hood">Waterbury</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Vermont</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Vermont's small population and strong rural character set it apart from most other states for safety research, with Burlington serving as its largest city and primary economic center. Burlington's compact size and strong sense of community generally correlate with favorable safety trends compared to many similarly sized cities elsewhere.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Montpelier, the smallest state capital in the country by population, reflects Vermont's overall preference for small-scale, close-knit communities throughout the state, contributing to generally favorable statewide safety statistics.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Vermont — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Burlington and other Vermont communities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~0.65 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Montpelier</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Burlington</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes, progressive</div></div>
+        <div class="qf-item"><div class="qf-label">Flood Risk</div><div class="qf-value">Rivers & flash floods</div></div>
+        <div class="qf-item"><div class="qf-label">Winter Storms</div><div class="qf-value">Nov – Apr</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Vermont: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Vermont at 196.5 violent crimes per 100,000 residents (about 38% below the national rate of 316.6) and 1,177.7 property crimes per 100,000 (about 19% below the national 1,452.6).</p>
+      <p class="body">Statewide figures blend cities with large rural areas, so they say little about any one town. The table below shows the 8 largest Vermont police agencies with complete, reliable FBI data.</p>
+      <h2 class="section-h2">Vermont's Largest Police Agencies</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>Agency</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Essex</td><td>22,284</td><td>148.1</td><td>1,175.7</td><td class="up">+26.9%</td><td>64</td></tr>
+<tr><td>South Burlington</td><td>22,106</td><td>158.3</td><td>3,673.2</td><td class="down">-37.5%</td><td>47</td></tr>
+<tr><td>Rutland</td><td>15,512</td><td>573.7</td><td>2,585.1</td><td class="up">+25.4%</td><td>36</td></tr>
+<tr><td>Bennington</td><td>15,075</td><td>510.8</td><td>1,253.7</td><td class="down">-1.3%</td><td>42</td></tr>
+<tr><td>Brattleboro</td><td>11,928</td><td>620.4</td><td>2,833.7</td><td class="down">-12.9%</td><td>34</td></tr>
+<tr><td>Milton</td><td>10,817</td><td>166.4</td><td>739.6</td><td class="down">-10.0%</td><td>66</td></tr>
+<tr><td>Hartford</td><td>10,648</td><td>272.4</td><td>1,230.3</td><td class="up">+38.1%</td><td>54</td></tr>
+<tr><td>Williston</td><td>10,075</td><td>119.1</td><td>3,076.9</td><td class="up">+20.0%</td><td>53</td></tr>
+<tr class="ref"><td>Vermont (statewide)</td><td>—</td><td>196.5</td><td>1,177.7</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Williston (through July 2026) runs slightly earlier than the rest. Burlington is not in the data yet.</p>
+      <h2 class="section-h2">Vermont's Agencies Compared</h2>
+      <p class="body">Essex is the largest city in the table (22,284 residents). It reports 148 violent and 1,176 property crimes per 100,000 residents, a safety score of 64, and violent crime up about 27% in the latest year. The highest violent crime rate in the table is Brattleboro (620 per 100,000, score 34) and the lowest is Williston (119, score 53). 3 of the 8 agencies shown are above the national violent crime rate of 316.6 per 100,000, and 5 are at or below it.</p>
+      <p class="body">Very large year-over-year swings in small and mid-sized cities, such as South Burlington's drop of 38%, Hartford's rise of 38%, more often reflect changes in how a department reports than real changes in crime, so we don't read them as trends.</p>
+      <p class="body">Our Vermont dataset has 15 agencies with complete, reliable data; the table shows the 8 largest. Agencies with missing months, late reporting or very small populations are left out, because rates from them swing widely on a handful of incidents. Treat the table as a selection of reporting agencies, not a ranking of every community in the state.</p>
+      <h2 class="section-h2">About Safety Research in Vermont</h2>
+      <p class="body">Vermont is a small, rural state with no city above about 45,000 people. Burlington and its suburbs form the largest urban area, and most of the state is served by small town police departments, county sheriffs and the Vermont State Police.</p>
+      <p class="body">The main natural hazard is flooding. Tropical Storm Irene in 2011 and major floods in July 2023 and again in 2024 caused heavy damage in river valleys, including Montpelier. Winter storms, ice and extreme cold are routine. Vermont has a progressive state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Vermont</h2>
+      <div class="tool-links">
+        <a href="/flood.html?zip=05401" class="tool-link">🌊 Burlington Flood Risk</a>
+        <a href="/weather.html?zip=05401" class="tool-link">🌦️ Burlington Weather</a>
+        <a href="/weather.html?zip=05602" class="tool-link">🌦️ Montpelier Weather</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Vermont</h2>
+      <details class="faq-item">
+        <summary>Is Vermont safe to live in?</summary>
+        <p>Statewide, Vermont&#x27;s violent crime rate is 196.5 per 100,000 residents versus 316.6 nationally, and its property crime rate is 1,178 versus 1,453, for the 12 months through August 2026. In our data the violent rate ranges from 119 in Williston to 620 in Brattleboro.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Essex safe?</summary>
+        <p>Essex scores 64 out of 100, with 148 violent crimes per 100,000 residents (0.5 times the national rate) and 1,176 property crimes (0.8 times).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Vermont places have the lowest crime?</summary>
+        <p>In our data, Williston has the lowest violent crime rate (119 per 100,000) and Brattleboro the highest (620). Only agencies with complete data are included, so many smaller towns are not shown.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do you calculate these numbers for Vermont?</summary>
+        <p>Rates come from each police department&#x27;s reports to the FBI Crime Data Explorer, calculated per 100,000 residents over the latest 12 months with complete data. The safety score runs from 0 to 100, with 50 equal to the U.S. average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Vermont have flooding?</summary>
+        <p>Yes. Vermont&#x27;s river valleys flood repeatedly, as in Tropical Storm Irene in 2011 and the July 2023 floods. Check the flood tool for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

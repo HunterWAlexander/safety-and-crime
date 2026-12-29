@@ -1,113 +1,222 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Louisiana ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Louisiana is a Southern state known for its unique culture and cuisine. Look up safety scores and crime statistics for ZIP codes across Louisiana."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/louisiana"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Louisiana Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Louisiana crime rates from FBI data for New Orleans, Baton Rouge and other Louisiana cities, with comparison to the U.S. and notes on local hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/louisiana" />
+  <meta property="og:title" content="Louisiana Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Louisiana crime rates from FBI data for New Orleans, Baton Rouge and other Louisiana cities, with comparison to the U.S. and notes on local hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Louisiana safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Louisiana's violent crime rate is 440.3 per 100,000 residents versus 316.6 nationally, and its property crime rate is 1,671 versus 1,453, for the 12 months through August 2026. In our data the violent rate ranges from 188 in Lafourche Parish to 1,115 in Lafayette."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Shreveport safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shreveport scores 26 out of 100, with 993 violent crimes per 100,000 residents (3.1 times the national rate) and 3,329 property crimes (2.3 times)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Louisiana places have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Lafourche Parish has the lowest violent crime rate (188 per 100,000) and Lafayette the highest (1,115). Only agencies with complete data are included, so many smaller towns are not shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate these numbers for Louisiana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rates come from each police department's reports to the FBI Crime Data Explorer, calculated per 100,000 residents over the latest 12 months with complete data. The safety score runs from 0 to 100, with 50 equal to the U.S. average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Louisiana get hurricanes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Louisiana is one of the states most exposed to Gulf hurricanes, with storm surge and flooding across the coast and well inland. Check the flood and weather tools for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Louisiana — ZIP Code Safety Scores</h1>
-      <p class="sub">Louisiana is a Southern state known for its unique culture and cuisine. Look up safety scores and crime statistics for ZIP codes across Louisiana.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">New Orleans</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70112'">
-          <div class="zip-num">70112</div>
-          <div class="zip-hood">Central Business District</div>
-          <div class="zip-score" style="color:#d97706;">50 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row high" onclick="window.location='/crime.html?zip=70113'">
-          <div class="zip-num">70113</div>
-          <div class="zip-hood">Garden District</div>
-          <div class="zip-score" style="color:#dc2626;">38 <span class="zip-grade">D</span></div>
-          <div class="zip-risk high-text">High Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70115'">
-          <div class="zip-num">70115</div>
-          <div class="zip-hood">Uptown</div>
-          <div class="zip-score" style="color:#d97706;">48 <span class="zip-grade">C</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70116'">
-          <div class="zip-num">70116</div>
-          <div class="zip-hood">French Quarter</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70119'">
-          <div class="zip-num">70119</div>
-          <div class="zip-hood">Mid-City</div>
-          <div class="zip-score" style="color:#d97706;">51 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Baton Rouge</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70801'">
-          <div class="zip-num">70801</div>
-          <div class="zip-hood">Downtown Baton Rouge</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=70802'">
-          <div class="zip-num">70802</div>
-          <div class="zip-hood">South Baton Rouge</div>
-          <div class="zip-score" style="color:#16a34a;">73 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=70806'">
-          <div class="zip-num">70806</div>
-          <div class="zip-hood">Mid City</div>
-          <div class="zip-score" style="color:#16a34a;">76 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70808'">
-          <div class="zip-num">70808</div>
-          <div class="zip-hood">Garden District</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=70810'">
-          <div class="zip-num">70810</div>
-          <div class="zip-hood">Southdowns</div>
-          <div class="zip-score" style="color:#d97706;">67 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Louisiana</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Louisiana's safety statistics are shaped significantly by New Orleans, a city with a unique cultural and economic identity tied to tourism, the French Quarter, and a complex post-Katrina recovery. New Orleans' distinct neighborhoods, from the historic French Quarter to the Garden District, show notably different safety characteristics.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Baton Rouge, the state capital, has a different economic base tied more heavily to government employment and petrochemical industries, generally showing different safety patterns than New Orleans. Louisiana's unique cultural geography means safety research benefits especially from ZIP-code-level detail.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Louisiana — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for New Orleans, Baton Rouge and other Louisiana cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~4.6 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Baton Rouge</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">New Orleans</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov</div></div>
+        <div class="qf-item"><div class="qf-label">Flood Risk</div><div class="qf-value">Statewide</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Louisiana: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Louisiana at 440.3 violent crimes per 100,000 residents (about 39% above the national rate of 316.6) and 1,671.4 property crimes per 100,000 (about 15% above the national 1,452.6).</p>
+      <p class="body">Statewide figures blend cities with large rural areas, so they say little about any one town. The table below shows the 15 largest Louisiana police agencies with complete, reliable FBI data.</p>
+      <h2 class="section-h2">Louisiana's Largest Police Agencies</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>Agency</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Jefferson Parish</td><td>327,213</td><td>263.4</td><td>1,898.2</td><td class="down">-1.3%</td><td>51</td></tr>
+<tr><td>Shreveport</td><td>174,114</td><td>993.0</td><td>3,328.9</td><td class="down">-18.7%</td><td>26</td></tr>
+<tr><td>East Baton Rouge Parish</td><td>172,971</td><td>248.0</td><td>2,450.1</td><td class="down">-6.9%</td><td>50</td></tr>
+<tr><td>Livingston Parish</td><td>138,874</td><td>360.8</td><td>1,162.9</td><td class="up">+3.7%</td><td>49</td></tr>
+<tr><td>Lafayette</td><td>122,489</td><td>1,115.2</td><td>3,419.9</td><td class="down">-0.2%</td><td>24</td></tr>
+<tr><td>Ascension Parish</td><td>121,933</td><td>211.6</td><td>1,097.3</td><td class="down">-4.1%</td><td>59</td></tr>
+<tr><td>Tangipahoa Parish</td><td>100,704</td><td>635.5</td><td>1,255.2</td><td class="up">+5.1%</td><td>38</td></tr>
+<tr><td>Ouachita Parish</td><td>97,012</td><td>477.3</td><td>2,164.7</td><td class="down">-3.5%</td><td>40</td></tr>
+<tr><td>Calcasieu Parish</td><td>91,876</td><td>582.3</td><td>2,145.3</td><td class="down">-6.8%</td><td>37</td></tr>
+<tr><td>Lake Charles</td><td>80,280</td><td>649.0</td><td>2,305.7</td><td class="up">+1.8%</td><td>34</td></tr>
+<tr><td>Lafourche Parish</td><td>78,411</td><td>187.5</td><td>1,122.3</td><td class="down">-30.0%</td><td>61</td></tr>
+<tr><td>Lafayette Parish</td><td>77,451</td><td>260.8</td><td>856.0</td><td class="up">+2.5%</td><td>57</td></tr>
+<tr><td>Terrebonne Parish</td><td>71,999</td><td>269.4</td><td>1,834.7</td><td class="down">-11.8%</td><td>51</td></tr>
+<tr><td>Kenner</td><td>64,250</td><td>281.7</td><td>1,898.8</td><td class="down">-6.2%</td><td>50</td></tr>
+<tr><td>Rapides Parish</td><td>63,837</td><td>601.5</td><td>1,799.9</td><td class="up">+0.8%</td><td>37</td></tr>
+<tr class="ref"><td>Louisiana (statewide)</td><td>—</td><td>440.3</td><td>1,671.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for East Baton Rouge Parish (through February 2026) runs slightly earlier than the rest. New Orleans and the City of Baton Rouge are not in the data yet.</p>
+      <h2 class="section-h2">Louisiana's Agencies Compared</h2>
+      <p class="body">Shreveport is the largest city in the table (174,114 residents). It reports 993 violent and 3,329 property crimes per 100,000 residents, a safety score of 26, and violent crime down about 19% in the latest year. The highest violent crime rate in the table is Lafayette (1,115 per 100,000, score 24) and the lowest is Lafourche Parish (188, score 61). 8 of the 15 agencies shown are above the national violent crime rate of 316.6 per 100,000, and 7 are at or below it.</p>
+      <p class="body">County and parish entries are sheriff's or county police offices. They mostly cover unincorporated areas and towns without their own departments, which are different populations from a city's, so they shouldn't be compared directly with a city's police department.</p>
+      <p class="body">Very large year-over-year swings in small and mid-sized cities, such as Lafourche Parish's drop of 30%, more often reflect changes in how a department reports than real changes in crime, so we don't read them as trends.</p>
+      <p class="body">Our Louisiana dataset has 63 agencies with complete, reliable data; the table shows the 15 largest. Agencies with missing months, late reporting or very small populations are left out, because rates from them swing widely on a handful of incidents. Treat the table as a selection of reporting agencies, not a ranking of every community in the state.</p>
+      <h2 class="section-h2">About Safety Research in Louisiana</h2>
+      <p class="body">Louisiana's population centers are the New Orleans metro area, Baton Rouge, Lafayette, Shreveport–Bossier City in the northwest, and Lake Charles. Instead of counties it has 64 parishes, and law enforcement is split between city police departments and parish sheriffs, which affects how crime is reported.</p>
+      <p class="body">Hurricanes and flooding define Louisiana's hazards. Hurricane Katrina (2005) and Hurricane Ida (2021) caused major damage, and heavy rain can flood low-lying areas well inland, as in the 2016 Baton Rouge floods. Tornadoes are also common. Louisiana has a state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Louisiana</h2>
+      <div class="tool-links">
+        <a href="/flood.html?zip=70112" class="tool-link">🌊 New Orleans Flood Risk</a>
+        <a href="/weather.html?zip=70112" class="tool-link">🌀 New Orleans Weather &amp; Alerts</a>
+        <a href="/weather.html?zip=70801" class="tool-link">🌦️ Baton Rouge Weather</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Louisiana</h2>
+      <details class="faq-item">
+        <summary>Is Louisiana safe to live in?</summary>
+        <p>Statewide, Louisiana&#x27;s violent crime rate is 440.3 per 100,000 residents versus 316.6 nationally, and its property crime rate is 1,671 versus 1,453, for the 12 months through August 2026. In our data the violent rate ranges from 188 in Lafourche Parish to 1,115 in Lafayette.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Shreveport safe?</summary>
+        <p>Shreveport scores 26 out of 100, with 993 violent crimes per 100,000 residents (3.1 times the national rate) and 3,329 property crimes (2.3 times).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Louisiana places have the lowest crime?</summary>
+        <p>In our data, Lafourche Parish has the lowest violent crime rate (188 per 100,000) and Lafayette the highest (1,115). Only agencies with complete data are included, so many smaller towns are not shown.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do you calculate these numbers for Louisiana?</summary>
+        <p>Rates come from each police department&#x27;s reports to the FBI Crime Data Explorer, calculated per 100,000 residents over the latest 12 months with complete data. The safety score runs from 0 to 100, with 50 equal to the U.S. average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Louisiana get hurricanes?</summary>
+        <p>Yes. Louisiana is one of the states most exposed to Gulf hurricanes, with storm surge and flooding across the coast and well inland. Check the flood and weather tools for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

@@ -1,113 +1,220 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Rhode Island ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Rhode Island is the smallest U.S. state with a rich colonial history. Look up safety scores and crime statistics for ZIP codes across Rhode Island."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/rhode-island"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rhode Island Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Rhode Island crime rates from FBI data for Providence and other Rhode Island cities, with comparison to the U.S. and notes on local hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/rhode-island" />
+  <meta property="og:title" content="Rhode Island Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Rhode Island crime rates from FBI data for Providence and other Rhode Island cities, with comparison to the U.S. and notes on local hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Rhode Island safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Rhode Island's violent crime rate is 140.7 per 100,000 residents versus 316.6 nationally, and its property crime rate is 835 versus 1,453, for the 12 months through August 2026. In our data the violent rate ranges from 54 in North Kingstown to 304 in Providence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Providence safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Providence scores 51 out of 100, with 304 violent crimes per 100,000 residents (1.0 times the national rate) and 1,521 property crimes (1.0 times)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Rhode Island places have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, North Kingstown has the lowest violent crime rate (54 per 100,000) and Providence the highest (304). Only agencies with complete data are included, so many smaller towns are not shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate these numbers for Rhode Island?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rates come from each police department's reports to the FBI Crime Data Explorer, calculated per 100,000 residents over the latest 12 months with complete data. The safety score runs from 0 to 100, with 50 equal to the U.S. average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Rhode Island get hurricanes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rhode Island is exposed to hurricanes and nor'easters, and storm surge in Narragansett Bay can flood coastal and tidal areas. Check the flood tool for a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Rhode Island — ZIP Code Safety Scores</h1>
-      <p class="sub">Rhode Island is the smallest U.S. state with a rich colonial history. Look up safety scores and crime statistics for ZIP codes across Rhode Island.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Providence</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02901'">
-          <div class="zip-num">02901</div>
-          <div class="zip-hood">Downtown Providence</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02903'">
-          <div class="zip-num">02903</div>
-          <div class="zip-hood">College Hill</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02904'">
-          <div class="zip-num">02904</div>
-          <div class="zip-hood">North Providence</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02905'">
-          <div class="zip-num">02905</div>
-          <div class="zip-hood">South Providence</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=02906'">
-          <div class="zip-num">02906</div>
-          <div class="zip-hood">East Side</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Warwick</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02886'">
-          <div class="zip-num">02886</div>
-          <div class="zip-hood">Downtown Warwick</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=02887'">
-          <div class="zip-num">02887</div>
-          <div class="zip-hood">Apponaug</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02888'">
-          <div class="zip-num">02888</div>
-          <div class="zip-hood">Norwood</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02889'">
-          <div class="zip-num">02889</div>
-          <div class="zip-hood">East Greenwich</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=02893'">
-          <div class="zip-num">02893</div>
-          <div class="zip-hood">West Warwick</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Rhode Island</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Rhode Island, the smallest U.S. state by area, has a safety landscape concentrated heavily around Providence, its capital and largest city. Providence's compact urban core and historic colonial-era neighborhoods create a distinct character compared to suburban communities like Warwick closer to the coast.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Rhode Island's small size means its overall safety statistics are heavily influenced by patterns in just a handful of population centers, making ZIP-code-level data especially valuable for understanding the real variation that exists within such a small geographic footprint.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Rhode Island — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Providence and other Rhode Island cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~1.1 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Providence</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Providence</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Yes, progressive</div></div>
+        <div class="qf-item"><div class="qf-label">Hurricane Season</div><div class="qf-value">Jun – Nov</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Flooding</div><div class="qf-value">Narragansett Bay</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Rhode Island: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Rhode Island at 140.7 violent crimes per 100,000 residents (about 56% below the national rate of 316.6) and 834.7 property crimes per 100,000 (about 43% below the national 1,452.6).</p>
+      <p class="body">Statewide figures blend cities with large rural areas, so they say little about any one town. The table below shows the 15 largest Rhode Island police agencies with complete, reliable FBI data.</p>
+      <h2 class="section-h2">Rhode Island's Largest Police Agencies</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>Agency</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Providence</td><td>195,376</td><td>304.0</td><td>1,521.2</td><td class="up">+8.8%</td><td>51</td></tr>
+<tr><td>Cranston</td><td>84,734</td><td>94.4</td><td>751.8</td><td class="down">-2.4%</td><td>73</td></tr>
+<tr><td>Warwick</td><td>83,590</td><td>82.5</td><td>808.7</td><td class="up">+0.0%</td><td>74</td></tr>
+<tr><td>Pawtucket</td><td>77,252</td><td>222.6</td><td>1,210.3</td><td class="down">-10.9%</td><td>57</td></tr>
+<tr><td>East Providence</td><td>48,113</td><td>79.0</td><td>667.2</td><td class="up">+18.8%</td><td>77</td></tr>
+<tr><td>Woonsocket</td><td>44,779</td><td>297.0</td><td>1,373.4</td><td class="down">-21.3%</td><td>52</td></tr>
+<tr><td>Coventry</td><td>36,111</td><td>88.6</td><td>819.7</td><td class="up">+18.5%</td><td>73</td></tr>
+<tr><td>North Providence</td><td>34,901</td><td>83.1</td><td>641.8</td><td class="down">-25.6%</td><td>76</td></tr>
+<tr><td>West Warwick</td><td>31,358</td><td>124.4</td><td>500.7</td><td class="down">-44.3%</td><td>73</td></tr>
+<tr><td>Johnston</td><td>30,522</td><td>114.7</td><td>773.2</td><td class="down">-2.8%</td><td>71</td></tr>
+<tr><td>North Kingstown</td><td>27,950</td><td>53.7</td><td>458.0</td><td class="down">-25.0%</td><td>82</td></tr>
+<tr><td>Newport</td><td>24,287</td><td>152.3</td><td>1,268.2</td><td class="down">-17.8%</td><td>63</td></tr>
+<tr><td>Lincoln</td><td>23,727</td><td>92.7</td><td>1,032.6</td><td class="down">-4.3%</td><td>71</td></tr>
+<tr><td>Central Falls</td><td>23,119</td><td>298.5</td><td>583.9</td><td class="down">-6.8%</td><td>56</td></tr>
+<tr><td>Smithfield</td><td>22,605</td><td>70.8</td><td>699.0</td><td class="up">+45.5%</td><td>77</td></tr>
+<tr class="ref"><td>Rhode Island (statewide)</td><td>—</td><td>140.7</td><td>834.7</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Providence (through July 2026), East Providence (through February 2026), Newport (through May 2026) runs slightly earlier than the rest.</p>
+      <h2 class="section-h2">Rhode Island's Agencies Compared</h2>
+      <p class="body">Providence is the largest city in the table (195,376 residents). It reports 304 violent and 1,521 property crimes per 100,000 residents, a safety score of 51, and violent crime up about 9% in the latest year. It also has the highest violent crime rate in the table, and North Kingstown has the lowest (54 per 100,000, score 82). All 15 agencies shown are below the national violent crime rate of 316.6 per 100,000.</p>
+      <p class="body">Very large year-over-year swings in small and mid-sized cities, such as West Warwick's drop of 44%, Smithfield's rise of 46%, more often reflect changes in how a department reports than real changes in crime, so we don't read them as trends.</p>
+      <p class="body">Our Rhode Island dataset has 19 agencies with complete, reliable data; the table shows the 15 largest. Agencies with missing months, late reporting or very small populations are left out, because rates from them swing widely on a handful of incidents. Treat the table as a selection of reporting agencies, not a ranking of every community in the state.</p>
+      <h2 class="section-h2">About Safety Research in Rhode Island</h2>
+      <p class="body">Rhode Island is the smallest state by area, and nearly all of it is within about an hour of Providence. Each city and town has its own police department, which makes the state a patchwork of small agencies.</p>
+      <p class="body">The main hazards are hurricanes and nor'easters, coastal and tidal flooding around Narragansett Bay (the 1938 hurricane remains the benchmark), and winter storms. Rhode Island has a progressive state income tax.</p>
+      <h2 class="section-h2">Check Hazard Data for Rhode Island</h2>
+      <div class="tool-links">
+        <a href="/flood.html?zip=02903" class="tool-link">🌊 Providence Flood Risk</a>
+        <a href="/weather.html?zip=02903" class="tool-link">🌦️ Providence Weather &amp; Alerts</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Rhode Island</h2>
+      <details class="faq-item">
+        <summary>Is Rhode Island safe to live in?</summary>
+        <p>Statewide, Rhode Island&#x27;s violent crime rate is 140.7 per 100,000 residents versus 316.6 nationally, and its property crime rate is 835 versus 1,453, for the 12 months through August 2026. In our data the violent rate ranges from 54 in North Kingstown to 304 in Providence.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Providence safe?</summary>
+        <p>Providence scores 51 out of 100, with 304 violent crimes per 100,000 residents (1.0 times the national rate) and 1,521 property crimes (1.0 times).</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Rhode Island places have the lowest crime?</summary>
+        <p>In our data, North Kingstown has the lowest violent crime rate (54 per 100,000) and Providence the highest (304). Only agencies with complete data are included, so many smaller towns are not shown.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do you calculate these numbers for Rhode Island?</summary>
+        <p>Rates come from each police department&#x27;s reports to the FBI Crime Data Explorer, calculated per 100,000 residents over the latest 12 months with complete data. The safety score runs from 0 to 100, with 50 equal to the U.S. average.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Rhode Island get hurricanes?</summary>
+        <p>Rhode Island is exposed to hurricanes and nor&#x27;easters, and storm surge in Narragansett Bay can flood coastal and tidal areas. Check the flood tool for a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

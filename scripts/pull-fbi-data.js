@@ -108,18 +108,34 @@ function loadTierB() {
   }
 }
 
+// Small-state agencies: curated by scripts/build-small-state-list.js from small-state-candidates.json.
+// These use a lower population floor (SMALL_MIN_POPULATION) because the states are thin.
+function loadSmall() {
+  try {
+    const rows = JSON.parse(fs.readFileSync(nodePath.join(__dirname, "small-state-agencies.json"), "utf8"));
+    return rows.map((r) => ({ city: r.city, state: r.state, ori: r.ori, tier: "B", small: true }));
+  } catch (e) {
+    return [];
+  }
+}
+
 const args = process.argv.slice(2);
+const SMALL_ONLY = args.includes("--small");   // pull only the small-state agencies (fast; merges into the existing file)
 const MARQUEE_ONLY = args.includes("--marquee");
 const limitIdx = args.indexOf("--limit");
 const LIMIT = limitIdx >= 0 ? parseInt(args[limitIdx + 1], 10) : null;
 
 let AGENCIES = MARQUEE.map((a) => ({ ...a, tier: "A" }));
-if (!MARQUEE_ONLY) {
+if (SMALL_ONLY) {
+  AGENCIES = loadSmall();
+} else if (!MARQUEE_ONLY) {
   let b = loadTierB();
+  const seen = new Set(AGENCIES.map((a) => a.ori).concat(b.map((a) => a.ori)));
+  b = b.concat(loadSmall().filter((a) => !seen.has(a.ori)));
   if (LIMIT != null) b = b.slice(0, LIMIT);
   AGENCIES = AGENCIES.concat(b);
 }
-const PARTIAL_RUN = MARQUEE_ONLY || LIMIT != null; // a partial run merges into the old file, never replaces it
+const PARTIAL_RUN = MARQUEE_ONLY || SMALL_ONLY || LIMIT != null; // a partial run merges into the old file, never replaces it
 
 const TIER_B_OFFENSES = ["V", "P"];
 const offensesFor = (agency) => (agency.tier === "B" ? TIER_B_OFFENSES : OFFENSES);
@@ -127,7 +143,8 @@ const offensesFor = (agency) => (agency.tier === "B" ? TIER_B_OFFENSES : OFFENSE
 // Tier B quality filters: a city only goes on the site if its numbers are trustworthy.
 const MIN_COVERAGE_PCT = 95;      // share of the population actually reporting
 const MIN_POPULATION = 40000;
-const MAX_MONTHS_BEHIND = 2;      // data_through may be at most this far behind the settled cutoff
+const SMALL_MIN_POPULATION = 5000;  // floor for the small-state agencies
+const MAX_MONTHS_BEHIND = 6;      // data_through may be at most this far behind the settled cutoff (late reporters are shown with their own end month and catch up on later runs)
 const MAX_TIER_B_FAIL_SHARE = 0.3;
 
 // ---------- helpers ----------
@@ -341,6 +358,11 @@ async function pullAgency(agency, range) {
         out.data_through = through;
         Object.assign(out, extractPopulation(json, labels, through));
         log(`  Latest month with real data: ${through}`);
+        // Small-state agencies: skip the second call when the agency is below the population floor.
+        if (agency.small && out.population != null && out.population < SMALL_MIN_POPULATION) {
+          out.skipped_small = true;
+          break;
+        }
       }
 
       const s = summarize(json, labels, through);
@@ -392,6 +414,12 @@ async function main() {
     if (agency.tier === "B") {
       doneB++;
       if (doneB % 25 === 0) console.log(`  ...${doneB} other cities done`);
+      if (agency.small && (rec.skipped_small || !rec.data_through || !rec.population)) {
+        // Too small, or reports nothing usable: leave out (not a failure).
+        excludedB.push(`${agency.city}, ${agency.state}: ${rec.skipped_small ? `population ${rec.population}` : "no usable data"}`);
+        delete output[agency.ori];
+        continue;
+      }
       if (broken) {
         problemsB.push(`${agency.city}, ${agency.state}: ${reason}`);
         if (previous[agency.ori]) output[agency.ori] = { ...previous[agency.ori], stale: true };
@@ -401,7 +429,7 @@ async function main() {
       const v = rec.offenses.violent_crime, p = rec.offenses.property_crime;
       const why =
         rec.coverage_pct == null || rec.coverage_pct < MIN_COVERAGE_PCT ? `coverage ${rec.coverage_pct}%` :
-        rec.population < MIN_POPULATION ? `population ${rec.population}` :
+        rec.population < (agency.small ? SMALL_MIN_POPULATION : MIN_POPULATION) ? `population ${rec.population}` :
         monthsBehind(rec.data_through) > MAX_MONTHS_BEHIND ? `data only through ${rec.data_through}` :
         (v.months_missing_in_ttm || p.months_missing_in_ttm) ? "months missing in the 12-month window" :
         null;
