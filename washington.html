@@ -1,138 +1,229 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Washington ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="Washington is a Pacific Northwest state known for technology and natural beauty. Look up safety scores and crime statistics for ZIP codes across Washington."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/washington"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Washington Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="Washington crime rates from FBI data for Seattle, Spokane and other cities, with comparison to the state and the U.S. and notes on earthquake and wildfire hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/washington" />
+  <meta property="og:title" content="Washington Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="Washington crime rates from FBI data for Seattle, Spokane and other cities, with comparison to the state and the U.S. and notes on earthquake and wildfire hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Washington safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, Washington is below the national average for violent crime (283.3 vs. 316.6 per 100,000 residents) but above it for property crime (1,853 vs. 1,453), for the 12 months through August 2026. The biggest difference between places is property crime, which is highest in Seattle and Spokane."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Seattle safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seattle scores 29 out of 100 on our scale. Its violent crime rate (701 per 100,000) is about 2.2 times the national rate and its property crime rate (4,470) is about 3.1 times the national rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Washington cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Redmond (58 violent per 100,000), Kirkland (76), Bellevue (88) and Shoreline (126) have the lowest violent crime rates, all in the Seattle area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Washington have earthquakes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Puget Sound region has frequent small earthquakes and a long-term risk of a major quake from the Cascadia subduction zone and local faults. Check the earthquake and tsunami tools for a specific ZIP code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Washington have a state income tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Washington has no state income tax on wages, but it has a sales tax and local property taxes, and it taxes some high capital gains. Check the income calculator for what you would need to earn in a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>Washington — ZIP Code Safety Scores</h1>
-      <p class="sub">Washington is a Pacific Northwest state known for technology and natural beauty. Look up safety scores and crime statistics for ZIP codes across Washington.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Seattle</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98101'">
-          <div class="zip-num">98101</div>
-          <div class="zip-hood">Downtown Seattle</div>
-          <div class="zip-score" style="color:#d97706;">55 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98102'">
-          <div class="zip-num">98102</div>
-          <div class="zip-hood">Capitol Hill</div>
-          <div class="zip-score" style="color:#d97706;">60 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98103'">
-          <div class="zip-num">98103</div>
-          <div class="zip-hood">Fremont</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98104'">
-          <div class="zip-num">98104</div>
-          <div class="zip-hood">Pioneer Square</div>
-          <div class="zip-score" style="color:#d97706;">53 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98105'">
-          <div class="zip-num">98105</div>
-          <div class="zip-hood">University District</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Spokane</div><div class="zip-row low" onclick="window.location='/crime.html?zip=99201'">
-          <div class="zip-num">99201</div>
-          <div class="zip-hood">Downtown Spokane</div>
-          <div class="zip-score" style="color:#16a34a;">72 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=99202'">
-          <div class="zip-num">99202</div>
-          <div class="zip-hood">East Central</div>
-          <div class="zip-score" style="color:#16a34a;">77 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=99203'">
-          <div class="zip-num">99203</div>
-          <div class="zip-hood">South Hill</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=99204'">
-          <div class="zip-num">99204</div>
-          <div class="zip-hood">West Central</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=99205'">
-          <div class="zip-num">99205</div>
-          <div class="zip-hood">Northwest Spokane</div>
-          <div class="zip-score" style="color:#16a34a;">75 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Tacoma</div><div class="zip-row low" onclick="window.location='/crime.html?zip=98401'">
-          <div class="zip-num">98401</div>
-          <div class="zip-hood">Downtown Tacoma</div>
-          <div class="zip-score" style="color:#16a34a;">76 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98402'">
-          <div class="zip-num">98402</div>
-          <div class="zip-hood">Stadium District</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98403'">
-          <div class="zip-num">98403</div>
-          <div class="zip-hood">North Tacoma</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=98404'">
-          <div class="zip-num">98404</div>
-          <div class="zip-hood">East Tacoma</div>
-          <div class="zip-score" style="color:#16a34a;">74 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=98405'">
-          <div class="zip-num">98405</div>
-          <div class="zip-hood">Central Tacoma</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in Washington</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Washington's safety statistics are dominated by the Seattle metro area, which has seen significant growth and gentrification tied to the technology industry over the past two decades. This growth has reshaped many central Seattle neighborhoods, while Spokane, on the state's eastern side, shows a notably different economic profile and safety pattern.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Tacoma, part of the broader Puget Sound region, represents yet another distinct community within Washington's safety landscape. The state's geographic divide between the wetter, more urbanized west and drier eastern regions contributes to meaningfully different safety trends across Washington.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>Washington — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Seattle, Spokane, Eastside suburbs and other Washington cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~7.9 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Olympia</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Seattle</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">None on wages</div></div>
+        <div class="qf-item"><div class="qf-label">Earthquake Risk</div><div class="qf-value">High (Puget Sound, coast)</div></div>
+        <div class="qf-item"><div class="qf-label">Wildfire Season</div><div class="qf-value">Jul – Oct (east side)</div></div>
+      </div>
+      <h2 class="section-h2">Crime in Washington: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put Washington at 283.3 violent crimes per 100,000 residents (about 11% below the national rate of 316.6) and 1,853.3 property crimes per 100,000 (about 28% above the national 1,452.6).</p>
+      <p class="body">Washington has a split profile: violent crime about 11% below the national rate (283.3 vs. 316.6 per 100,000), but property crime about 28% above it (1,853 vs. 1,453). The property crime numbers are the story. Seattle (4,470 per 100,000) and Spokane (4,292) have property crime rates about three times the national rate, and most of the state's large cities are above the national figure.</p>
+      <h2 class="section-h2">Washington's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Seattle</td><td>791,503</td><td>700.8</td><td>4,470.4</td><td class="down">-2.5%</td><td>29</td></tr>
+<tr><td>Spokane</td><td>230,962</td><td>585.4</td><td>4,292.0</td><td class="down">-5.7%</td><td>31</td></tr>
+<tr><td>Vancouver</td><td>200,968</td><td>512.0</td><td>2,590.5</td><td class="down">-12.0%</td><td>37</td></tr>
+<tr><td>Bellevue</td><td>155,043</td><td>88.4</td><td>1,847.2</td><td class="down">-34.8%</td><td>63</td></tr>
+<tr><td>Kent</td><td>136,591</td><td>268.0</td><td>1,932.8</td><td class="down">-20.4%</td><td>50</td></tr>
+<tr><td>Everett</td><td>113,547</td><td>223.7</td><td>1,988.6</td><td class="down">-11.8%</td><td>52</td></tr>
+<tr><td>Spokane Valley</td><td>109,455</td><td>257.6</td><td>2,961.0</td><td class="up">+12.4%</td><td>46</td></tr>
+<tr><td>Federal Way</td><td>100,076</td><td>365.7</td><td>2,214.3</td><td class="down">-14.7%</td><td>44</td></tr>
+<tr><td>Yakima</td><td>97,467</td><td>417.6</td><td>1,762.6</td><td class="down">-27.7%</td><td>44</td></tr>
+<tr><td>Bellingham</td><td>96,902</td><td>245.6</td><td>2,532.5</td><td class="down">-17.4%</td><td>48</td></tr>
+<tr><td>Kirkland</td><td>96,218</td><td>75.9</td><td>1,126.6</td><td class="up">+37.7%</td><td>71</td></tr>
+<tr><td>Kennewick</td><td>87,424</td><td>320.3</td><td>2,300.3</td><td class="down">-3.1%</td><td>46</td></tr>
+<tr><td>Auburn</td><td>85,137</td><td>319.5</td><td>2,231.7</td><td class="down">-16.3%</td><td>46</td></tr>
+<tr><td>Redmond</td><td>84,564</td><td>57.9</td><td>1,519.6</td><td class="down">-55.0%</td><td>69</td></tr>
+<tr><td>Pasco</td><td>82,766</td><td>367.3</td><td>1,539.3</td><td class="up">+16.5%</td><td>47</td></tr>
+<tr><td>Marysville</td><td>77,579</td><td>180.5</td><td>1,368.9</td><td class="down">-0.7%</td><td>60</td></tr>
+<tr><td>Shoreline</td><td>68,263</td><td>126.0</td><td>1,694.9</td><td class="down">-27.7%</td><td>61</td></tr>
+<tr><td>Richland</td><td>65,273</td><td>196.1</td><td>1,751.1</td><td class="down">-30.8%</td><td>56</td></tr>
+<tr><td>Lakewood</td><td>62,485</td><td>433.7</td><td>2,408.6</td><td class="down">-28.9%</td><td>41</td></tr>
+<tr><td>Olympia</td><td>56,438</td><td>458.9</td><td>2,700.3</td><td class="down">-15.6%</td><td>39</td></tr>
+<tr><td>Burien</td><td>52,062</td><td>322.7</td><td>2,285.7</td><td class="down">-8.7%</td><td>46</td></tr>
+<tr class="ref"><td>Washington (statewide)</td><td>—</td><td>283.3</td><td>1,853.3</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown. Latest data for Marysville (through July 2026), Olympia (through June 2026) runs slightly earlier than the rest.</p>
+      <h2 class="section-h2">Seattle, Spokane and the Suburbs</h2>
+      <p class="body">Seattle scores 29 out of 100 on our scale, with a violent rate of 701 per 100,000 (about 2.2 times the national rate) and the highest property crime rate of any large city in the table. Spokane (31) is similar, with a violent rate of 585. Vancouver (512), Olympia (459) and Lakewood (434) are also above the national violent rate.</p>
+      <p class="body">The Eastside suburbs of Seattle are at the other end: Redmond (58 violent per 100,000, score 69), Kirkland (76), Bellevue (88) and Shoreline (126) all run well below the national violent rate, though their property crime rates are not especially low. Redmond's and Kirkland's year-over-year changes (-55.0% and +37.7%) come from small counts and should not be read as trends.</p>
+      <p class="body">Sammamish is left out of the table because its data fails our consistency checks. Our Washington dataset has 22 agencies, so it covers the larger cities rather than the whole state.</p>
+      <h2 class="section-h2">About Safety Research in Washington</h2>
+      <p class="body">Washington's population is concentrated along Puget Sound, with a second hub in Spokane and the eastern part of the state. Property crime is the main way the state stands out, and it shows up across both the big cities and many smaller ones. When comparing places, remember that property crime includes things like car break-ins and package theft, which matter differently from violent crime.</p>
+      <p class="body">Natural hazards are significant. Washington sits on the Cascadia subduction zone and has a serious earthquake and tsunami risk on the coast and in Puget Sound, active volcanoes including Mount Rainier, wildfire and smoke on the east side of the Cascades in summer and fall, and flooding from atmospheric-river storms in winter. Washington has no income tax on wages; sales and property taxes make up much of the difference.</p>
+      <h2 class="section-h2">Check Hazard Data for Washington</h2>
+      <div class="tool-links">
+        <a href="/earthquake.html" class="tool-link">🌋 Earthquake Hazard</a>
+        <a href="/tsunami.html" class="tool-link">🌊 Tsunami Zones</a>
+        <a href="/wildfire.html" class="tool-link">🔥 Wildfire Risk Map</a>
+        <a href="/flood.html?zip=98101" class="tool-link">💧 Seattle Flood Risk</a>
+        <a href="/weather.html?zip=98101" class="tool-link">🌦️ Seattle Weather</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in Washington</h2>
+      <details class="faq-item">
+        <summary>Is Washington safe to live in?</summary>
+        <p>Statewide, Washington is below the national average for violent crime (283.3 vs. 316.6 per 100,000 residents) but above it for property crime (1,853 vs. 1,453), for the 12 months through August 2026. The biggest difference between places is property crime, which is highest in Seattle and Spokane.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Seattle safe?</summary>
+        <p>Seattle scores 29 out of 100 on our scale. Its violent crime rate (701 per 100,000) is about 2.2 times the national rate and its property crime rate (4,470) is about 3.1 times the national rate.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Washington cities have the lowest crime?</summary>
+        <p>In our data, Redmond (58 violent per 100,000), Kirkland (76), Bellevue (88) and Shoreline (126) have the lowest violent crime rates, all in the Seattle area.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Washington have earthquakes?</summary>
+        <p>Yes. The Puget Sound region has frequent small earthquakes and a long-term risk of a major quake from the Cascadia subduction zone and local faults. Check the earthquake and tsunami tools for a specific ZIP code.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Washington have a state income tax?</summary>
+        <p>Washington has no state income tax on wages, but it has a sales tax and local property taxes, and it taxes some high capital gains. Check the income calculator for what you would need to earn in a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>

@@ -1,138 +1,225 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>New Jersey ZIP Code Safety Scores — Safety &amp; Crime</title>
-  <meta name="description" content="New Jersey is a densely populated Mid-Atlantic state. Look up safety scores and crime statistics for ZIP codes across New Jersey."/>
-  <meta name="robots" content="index,follow"/>
-  <link rel="canonical" href="https://safetyandcrime.com/new-jersey"/>
-  <link rel="stylesheet" href="/styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Jersey Crime and Safety by City — Safety & Crime</title>
+  <meta name="description" content="New Jersey crime rates from FBI data for Newark, Jersey City and other cities, with comparison to the state and the U.S. and notes on flooding and storm risk." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/new-jersey" />
+  <meta property="og:title" content="New Jersey Crime and Safety by City — Safety & Crime" />
+  <meta property="og:description" content="New Jersey crime rates from FBI data for Newark, Jersey City and other cities, with comparison to the state and the U.S. and notes on flooding and storm risk." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is New Jersey safe to live in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Statewide, New Jersey is well below the national average for both violent crime (183.1 vs. 316.6 per 100,000 residents) and property crime (1,186 vs. 1,453), for the 12 months through August 2026. The larger northern cities run above the state average; most suburbs run well below it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Newark safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Newark scores 43 out of 100 on our scale, with 464 violent crimes per 100,000 residents, about 1.5 times the national rate, and violent crime fell about 12% in the latest year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which New Jersey cities have the lowest crime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our data, Cherry Hill (105 violent per 100,000), Lakewood (110), Wayne (106), Clifton (111) and Brick (147) have the lowest violent crime rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Jersey City safer than Newark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The two are very similar on the FBI data: 470 violent and 1,688 property crimes per 100,000 in Jersey City versus 464 and 1,562 in Newark. Jersey City scores 42, Newark 43."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does New Jersey flood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Coastal flooding and storm surge threaten the Shore and the bayfront, and heavy rain has flooded river valleys across northern and central New Jersey. Check the flood tool for FEMA flood zone data on a specific ZIP code."
+      }
+    }
+  ]
+}
+</script>
   <style>
-    .pw{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
-    .pw h1{font-size:26px;color:var(--green);margin-bottom:6px;}
-    .pw .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
     .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
-    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
     .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
-    .zip-row.low{border-left:3px solid #16a34a;}.zip-row.medium{border-left:3px solid #d97706;}.zip-row.high{border-left:3px solid #dc2626;}
-    .zip-num{font-size:16px;font-weight:700;}.zip-hood{font-size:13px;color:#555;}.zip-score{font-size:16px;font-weight:700;}.zip-grade{font-size:13px;font-weight:600;}
-    .zip-risk{font-size:12px;font-weight:600;text-align:right;}.low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
-    .back:hover{text-decoration:underline;}
-    .cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
-    .cta p{font-size:14px;color:#15803d;margin-bottom:12px;}.cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
-    .nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;}
-    .nl{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;color:var(--text);text-decoration:none;}
-    .nl:hover{background:#e5e7eb;}
-    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
-    <div class="pw">
-      <a href="/crime.html" class="back">← Search any ZIP code</a>
-      <h1>New Jersey — ZIP Code Safety Scores</h1>
-      <p class="sub">New Jersey is a densely populated Mid-Atlantic state. Look up safety scores and crime statistics for ZIP codes across New Jersey.</p>
-      <div class="zip-table"><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Newark</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07101'">
-          <div class="zip-num">07101</div>
-          <div class="zip-hood">Downtown Newark</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row low" onclick="window.location='/crime.html?zip=07102'">
-          <div class="zip-num">07102</div>
-          <div class="zip-hood">Central Ward</div>
-          <div class="zip-score" style="color:#16a34a;">70 <span class="zip-grade">B+</span></div>
-          <div class="zip-risk low-text">Low Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07103'">
-          <div class="zip-num">07103</div>
-          <div class="zip-hood">West Ward</div>
-          <div class="zip-score" style="color:#d97706;">58 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07104'">
-          <div class="zip-num">07104</div>
-          <div class="zip-hood">North Ward</div>
-          <div class="zip-score" style="color:#d97706;">63 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07105'">
-          <div class="zip-num">07105</div>
-          <div class="zip-hood">East Ward</div>
-          <div class="zip-score" style="color:#d97706;">68 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Jersey City</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07302'">
-          <div class="zip-num">07302</div>
-          <div class="zip-hood">Downtown JC</div>
-          <div class="zip-score" style="color:#d97706;">59 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07303'">
-          <div class="zip-num">07303</div>
-          <div class="zip-hood">Journal Square</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07304'">
-          <div class="zip-num">07304</div>
-          <div class="zip-hood">Bergen-Lafayette</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07305'">
-          <div class="zip-num">07305</div>
-          <div class="zip-hood">Greenville</div>
-          <div class="zip-score" style="color:#d97706;">57 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=07306'">
-          <div class="zip-num">07306</div>
-          <div class="zip-hood">Journal Square North</div>
-          <div class="zip-score" style="color:#d97706;">62 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div style="font-size:13px;font-weight:600;color:#374151;margin:16px 0 6px;padding-left:4px;">Trenton</div><div class="zip-row medium" onclick="window.location='/crime.html?zip=08601'">
-          <div class="zip-num">08601</div>
-          <div class="zip-hood">Downtown Trenton</div>
-          <div class="zip-score" style="color:#d97706;">65 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=08608'">
-          <div class="zip-num">08608</div>
-          <div class="zip-hood">East Trenton</div>
-          <div class="zip-score" style="color:#d97706;">66 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=08609'">
-          <div class="zip-num">08609</div>
-          <div class="zip-hood">South Trenton</div>
-          <div class="zip-score" style="color:#d97706;">54 <span class="zip-grade">C+</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=08610'">
-          <div class="zip-num">08610</div>
-          <div class="zip-hood">Hamilton</div>
-          <div class="zip-score" style="color:#d97706;">64 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div><div class="zip-row medium" onclick="window.location='/crime.html?zip=08611'">
-          <div class="zip-num">08611</div>
-          <div class="zip-hood">West Trenton</div>
-          <div class="zip-score" style="color:#d97706;">69 <span class="zip-grade">B</span></div>
-          <div class="zip-risk medium-text">Medium Risk</div>
-        </div></div>
-      
-      <h2 style="font-size:19px;color:var(--green);margin:28px 0 12px;">About Safety Research in New Jersey</h2>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">New Jersey's safety landscape is heavily shaped by its proximity to both New York City and Philadelphia, with significant population density concentrated in northern cities like Newark and Jersey City. These urban centers show typical big-city crime patterns, while many of the state's suburban communities benefit from proximity to major metro job markets.</p>
-      <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;">Trenton, the state capital, shows a distinct safety profile shaped by government employment and historic industrial decline. New Jersey's extremely high population density relative to its small size means safety can vary significantly within short distances.</p>
-      <div class="cta"><p>Search any ZIP code for a full safety report.</p><a href="/crime.html">Search any ZIP code →</a></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px;">More states:</div>
-      <div class="nav">
-        <a href="/texas" class="nl">Texas</a><a href="/california" class="nl">California</a>
-        <a href="/florida" class="nl">Florida</a><a href="/illinois" class="nl">Illinois</a>
-        <a href="/georgia" class="nl">Georgia</a><a href="/ohio" class="nl">Ohio</a>
-        <a href="/michigan" class="nl">Michigan</a><a href="/north-carolina" class="nl">North Carolina</a>
-        <a href="/pennsylvania" class="nl">Pennsylvania</a><a href="/new-york-state" class="nl">New York</a>
-        <a href="/virginia" class="nl">Virginia</a><a href="/washington" class="nl">Washington</a>
-        <a href="/arizona" class="nl">Arizona</a><a href="/colorado" class="nl">Colorado</a>
-        <a href="/tennessee" class="nl">Tennessee</a><a href="/indiana" class="nl">Indiana</a>
-        <a href="/massachusetts" class="nl">Massachusetts</a><a href="/minnesota" class="nl">Minnesota</a>
-        <a href="/wisconsin" class="nl">Wisconsin</a><a href="/missouri" class="nl">Missouri</a>
-        <a href="/safest-cities" class="nl">🏆 Safest Cities</a>
+    <div class="page-wrap">
+      <a href="/crime.html" class="back-link">← Search any ZIP code</a>
+      <h1>New Jersey — Crime and Safety by City</h1>
+      <p class="sub">Real FBI crime data for Newark, Jersey City and other New Jersey cities, compared with the state and the U.S. Data covers the 12 months through August 2026.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
       </div>
-      <footer style="margin-top:24px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>Regional Crime Index</b> · FBI UCR historical averages · For informational purposes only.<br>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~9.3 million</div></div>
+        <div class="qf-item"><div class="qf-label">Capital</div><div class="qf-value">Trenton</div></div>
+        <div class="qf-item"><div class="qf-label">Largest City</div><div class="qf-value">Newark</div></div>
+        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Progressive</div></div>
+        <div class="qf-item"><div class="qf-label">Coastal Hazards</div><div class="qf-value">Storm surge, nor'easters</div></div>
+        <div class="qf-item"><div class="qf-label">Property Taxes</div><div class="qf-value">Among highest in U.S.</div></div>
+      </div>
+      <h2 class="section-h2">Crime in New Jersey: What the FBI Data Shows</h2>
+      <p class="body">Across the 12 months ending August 2026, the FBI's state-level figures put New Jersey at 183.1 violent crimes per 100,000 residents (about 42% below the national rate of 316.6) and 1,186.4 property crimes per 100,000 (about 18% below the national 1,452.6).</p>
+      <p class="body">New Jersey is well below the national average on both measures: violent crime about 42% below (183.1 vs. 316.6 per 100,000) and property crime about 18% below (1,186 vs. 1,453). Even the state's most troubled cities are lower than the equivalent cities in many other states: Paterson (777 violent per 100,000) is the highest in the table, and Newark and Jersey City sit at about 1.5 times the national violent rate.</p>
+      <h2 class="section-h2">New Jersey's Largest Cities</h2>
+<div class="tbl-wrap"><table class="data">
+<thead><tr><th>City</th><th>Population</th><th>Violent per 100,000</th><th>Property per 100,000</th><th>Violent, vs. prior year</th><th>Safety Score</th></tr></thead>
+<tbody>
+<tr><td>Newark</td><td>318,638</td><td>464.2</td><td>1,562.0</td><td class="down">-12.0%</td><td>43</td></tr>
+<tr><td>Jersey City</td><td>305,249</td><td>470.4</td><td>1,688.1</td><td class="down">-7.7%</td><td>42</td></tr>
+<tr><td>Paterson</td><td>160,567</td><td>777.2</td><td>2,030.3</td><td class="down">-16.1%</td><td>32</td></tr>
+<tr><td>Lakewood</td><td>143,902</td><td>110.5</td><td>481.6</td><td class="down">-18.9%</td><td>74</td></tr>
+<tr><td>Elizabeth</td><td>141,194</td><td>301.0</td><td>2,044.7</td><td class="down">-17.6%</td><td>48</td></tr>
+<tr><td>Clifton</td><td>90,406</td><td>110.6</td><td>1,603.9</td><td class="down">-40.1%</td><td>63</td></tr>
+<tr><td>Cherry Hill</td><td>80,020</td><td>105.0</td><td>2,640.6</td><td class="down">-40.4%</td><td>56</td></tr>
+<tr><td>Brick</td><td>77,471</td><td>147.2</td><td>1,033.9</td><td class="down">-14.3%</td><td>65</td></tr>
+<tr><td>East Orange</td><td>72,390</td><td>424.1</td><td>1,772.3</td><td class="down">-2.8%</td><td>43</td></tr>
+<tr><td>Passaic</td><td>70,744</td><td>499.0</td><td>1,711.8</td><td class="down">-26.6%</td><td>41</td></tr>
+<tr><td>Union City</td><td>66,539</td><td>255.5</td><td>1,214.3</td><td class="up">+3.7%</td><td>55</td></tr>
+<tr><td>Vineland</td><td>62,434</td><td>411.6</td><td>2,617.2</td><td class="up">+16.3%</td><td>41</td></tr>
+<tr><td>Irvington</td><td>62,004</td><td>351.6</td><td>1,916.0</td><td class="down">-12.8%</td><td>46</td></tr>
+<tr><td>North Bergen</td><td>61,290</td><td>148.5</td><td>675.5</td><td class="down">-4.2%</td><td>68</td></tr>
+<tr><td>Hoboken</td><td>58,889</td><td>219.1</td><td>1,134.3</td><td class="up">+25.2%</td><td>58</td></tr>
+<tr><td>New Brunswick</td><td>57,980</td><td>465.7</td><td>1,783.4</td><td class="down">-22.6%</td><td>42</td></tr>
+<tr><td>Perth Amboy</td><td>57,269</td><td>258.4</td><td>843.4</td><td class="down">-2.6%</td><td>57</td></tr>
+<tr><td>Wayne</td><td>53,903</td><td>105.7</td><td>1,560.2</td><td class="up">+11.8%</td><td>64</td></tr>
+<tr><td>West New York</td><td>53,036</td><td>211.2</td><td>1,099.3</td><td class="down">-16.4%</td><td>59</td></tr>
+<tr class="ref"><td>New Jersey (statewide)</td><td>—</td><td>183.1</td><td>1,186.4</td><td>—</td><td>—</td></tr>
+<tr class="ref"><td>United States</td><td>—</td><td>316.6</td><td>1,452.6</td><td>—</td><td>50</td></tr>
+</tbody></table></div>
+      <p class="note">Rates are reported offenses per 100,000 residents over the 12 months through August 2026, from each city's police department as reported to the FBI Crime Data Explorer. The safety score runs 0–100 with 50 equal to the U.S. average. The score reflects city-wide crime, not any single ZIP code or neighborhood. Cities whose submitted data fails our consistency checks are left out rather than shown.</p>
+      <h2 class="section-h2">Cities and Suburbs</h2>
+      <p class="body">Newark (464 violent, 1,562 property crimes per 100,000, score 43) and Jersey City (470, score 42) are the state's two largest cities and have very similar numbers. Paterson (32), Passaic (499), New Brunswick (466), East Orange (424) and Vineland (412) are the next highest. Violent crime fell in most of these cities in the latest data.</p>
+      <p class="body">Suburbs and smaller cities run low: Lakewood (110 violent per 100,000, score 74), Cherry Hill (105), Wayne (106), Clifton (111) and North Bergen (148). Cherry Hill has a property crime rate (2,641) well above its violent crime rate, so its numbers are mostly a property crime story.</p>
+      <p class="body">Union, Piscataway and Jackson are left out of the table because their data fails our consistency checks. Our New Jersey dataset has 22 agencies, which cover the larger cities and some suburbs but not the whole state.</p>
+      <h2 class="section-h2">About Safety Research in New Jersey</h2>
+      <p class="body">New Jersey is the most densely populated state, and its cities and suburbs run together across the New York and Philadelphia metro areas. Municipal borders are small and close together, so a short drive can cross several police jurisdictions. The older cities in the north (Newark, Paterson, Passaic, Elizabeth, East Orange) have higher recorded crime than the surrounding suburbs and shore towns.</p>
+      <p class="body">Natural hazards include coastal flooding and storm surge along the Shore, as seen in Superstorm Sandy in 2012, river flooding in the north after heavy rain, as in the remnants of Hurricane Ida in 2021, nor'easters, and summer heat. New Jersey has a progressive state income tax and some of the highest property taxes in the country, which is a major factor in the cost of living.</p>
+      <h2 class="section-h2">Check Hazard Data for New Jersey</h2>
+      <div class="tool-links">
+        <a href="/weather.html?zip=07102" class="tool-link">🌦️ Newark Weather</a>
+        <a href="/flood.html?zip=07102" class="tool-link">🌊 Newark Flood Risk</a>
+        <a href="/flood.html?zip=08401" class="tool-link">💧 Jersey Shore Flood Risk</a>
+        <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
+      </div>
+
+      <h2 class="section-h2">Common Questions About Safety in New Jersey</h2>
+      <details class="faq-item">
+        <summary>Is New Jersey safe to live in?</summary>
+        <p>Statewide, New Jersey is well below the national average for both violent crime (183.1 vs. 316.6 per 100,000 residents) and property crime (1,186 vs. 1,453), for the 12 months through August 2026. The larger northern cities run above the state average; most suburbs run well below it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Newark safe?</summary>
+        <p>Newark scores 43 out of 100 on our scale, with 464 violent crimes per 100,000 residents, about 1.5 times the national rate, and violent crime fell about 12% in the latest year.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which New Jersey cities have the lowest crime?</summary>
+        <p>In our data, Cherry Hill (105 violent per 100,000), Lakewood (110), Wayne (106), Clifton (111) and Brick (147) have the lowest violent crime rates.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Jersey City safer than Newark?</summary>
+        <p>The two are very similar on the FBI data: 470 violent and 1,688 property crimes per 100,000 in Jersey City versus 464 and 1,562 in Newark. Jersey City scores 42, Newark 43.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does New Jersey flood?</summary>
+        <p>Yes. Coastal flooding and storm surge threaten the Shore and the bayfront, and heavy rain has flooded river valleys across northern and central New Jersey. Check the flood tool for FEMA flood zone data on a specific ZIP code.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through August 2026 · Refreshed monthly · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
