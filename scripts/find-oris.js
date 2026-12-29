@@ -6,21 +6,16 @@
  * HOW TO RUN (from the repo root):
  *   node scripts/find-oris.js
  *
- * The key is read from scripts/fbi-key.txt (same as pull-fbi-data.js). It is not stored in this file.
+ * The key is read from FBI_API_KEY or scripts/fbi-key.txt, same as pull-fbi-data.js.
+ * NEVER commit this file with your real key pasted in.
  */
 
 const fs = require("fs");
 const path = require("path");
-
-// Key lookup: FBI_API_KEY env var, or the local file scripts/fbi-key.txt (gitignored, never committed)
+// Key lookup: FBI_API_KEY environment variable, else scripts/fbi-key.txt (gitignored). Never paste a key into this file.
 function loadKey() {
   if (process.env.FBI_API_KEY) return process.env.FBI_API_KEY.trim();
-  for (const p of [path.join(__dirname, "fbi-key.txt"), path.join(process.cwd(), "scripts", "fbi-key.txt")]) {
-    try {
-      const k = fs.readFileSync(p, "utf8").trim();
-      if (k) return k;
-    } catch (e) { /* try next */ }
-  }
+  try { const k = fs.readFileSync(path.join(__dirname, "fbi-key.txt"), "utf8").trim(); if (k) return k; } catch (e) {}
   return "PASTE_YOUR_REAL_KEY_HERE";
 }
 const API_KEY = loadKey();
@@ -50,7 +45,7 @@ function collectAgencies(node, out = []) {
 
 async function main() {
   if (API_KEY === "PASTE_YOUR_REAL_KEY_HERE") {
-    console.error("\nNo API key found. Create scripts/fbi-key.txt containing just your key.\n");
+    console.error("\nPaste your real API key (or set FBI_API_KEY) first.\n");
     process.exit(1);
   }
 
