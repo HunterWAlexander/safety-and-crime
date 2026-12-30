@@ -125,11 +125,16 @@ const args = process.argv.slice(2);
 const SMALL_ONLY = args.includes("--small");   // pull only the small-state agencies (fast; merges into the existing file)
 const MARQUEE_ONLY = args.includes("--marquee");
 const BIG_ONLY = args.includes("--big");       // 10 big cities + the other big-city list, NOT the small-state agencies (merges into the existing file)
+const onlyIdx = args.indexOf("--only");       // --only ORI1,ORI2,...: check just these agencies and print why any are left out (merges into the existing file)
+const ONLY = onlyIdx >= 0 ? new Set((args[onlyIdx + 1] || "").split(",").map((x) => x.trim()).filter(Boolean)) : null;
 const limitIdx = args.indexOf("--limit");
 const LIMIT = limitIdx >= 0 ? parseInt(args[limitIdx + 1], 10) : null;
 
 let AGENCIES = MARQUEE.map((a) => ({ ...a, tier: "A" }));
-if (SMALL_ONLY) {
+if (ONLY) {
+  const seenOnly = new Set();
+  AGENCIES = loadTierB().concat(loadSmall()).filter((a) => ONLY.has(a.ori) && !seenOnly.has(a.ori) && seenOnly.add(a.ori));
+} else if (SMALL_ONLY) {
   AGENCIES = loadSmall();
 } else if (BIG_ONLY) {
   AGENCIES = AGENCIES.concat(loadTierB());
@@ -140,7 +145,7 @@ if (SMALL_ONLY) {
   if (LIMIT != null) b = b.slice(0, LIMIT);
   AGENCIES = AGENCIES.concat(b);
 }
-const PARTIAL_RUN = MARQUEE_ONLY || SMALL_ONLY || BIG_ONLY || LIMIT != null; // a partial run merges into the old file, never replaces it
+const PARTIAL_RUN = MARQUEE_ONLY || SMALL_ONLY || BIG_ONLY || ONLY != null || LIMIT != null; // a partial run merges into the old file, never replaces it
 
 const TIER_B_OFFENSES = ["V", "P"];
 const offensesFor = (agency) => (agency.tier === "B" ? TIER_B_OFFENSES : OFFENSES);
@@ -470,6 +475,6 @@ async function main() {
 }
 
 // Lets us test the parsing on a saved response without calling the API
-module.exports = { findLabels, findDataThrough, settledCutoff, summarize, extractPopulation };
+module.exports = { findLabels, findDataThrough, settledCutoff, summarize, extractPopulation, AGENCIES };
 
 if (require.main === module) main();

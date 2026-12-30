@@ -149,11 +149,11 @@ function getRegionalBase(zip) {
 }
 
 function getNeighborhoodType(pop) {
-  if (pop >= 35000) return "Urban Core";
-  if (pop >= 22000) return "City";
-  if (pop >= 14000) return "Suburb";
-  if (pop >= 8000)  return "Small Town";
-  return "Rural";
+  if (pop >= 35000) return "Very large ZIP";
+  if (pop >= 22000) return "Large ZIP";
+  if (pop >= 14000) return "Mid-size ZIP";
+  if (pop >= 8000)  return "Small ZIP";
+  return "Very small ZIP";
 }
 
 function getDensity(pop) {
@@ -330,6 +330,25 @@ function applyFbi(scores, location) {
 }
 
 
+
+// ── LINKS TO OUR CITY AND STATE REPORTS ────────────────────────────────
+const CITY_PAGES = {"Houston|TX":"houston","Dallas|TX":"dallas","San Antonio|TX":"san-antonio","Phoenix|AZ":"phoenix","Philadelphia|PA":"philadelphia","San Diego|CA":"san-diego","Los Angeles|CA":"los-angeles","San Jose|CA":"san-jose","New York|NY":"new-york","Chicago|IL":"chicago"};
+const STATE_PAGES = {AL:["Alabama","alabama"],AK:["Alaska","alaska"],AZ:["Arizona","arizona"],AR:["Arkansas","arkansas"],CA:["California","california"],CO:["Colorado","colorado"],CT:["Connecticut","connecticut"],DE:["Delaware","delaware"],DC:["Washington, D.C.","washington-dc"],FL:["Florida","florida"],GA:["Georgia","georgia"],HI:["Hawaii","hawaii"],ID:["Idaho","idaho"],IL:["Illinois","illinois"],IN:["Indiana","indiana"],IA:["Iowa","iowa"],KS:["Kansas","kansas"],KY:["Kentucky","kentucky"],LA:["Louisiana","louisiana"],ME:["Maine","maine"],MD:["Maryland","maryland"],MA:["Massachusetts","massachusetts"],MI:["Michigan","michigan"],MN:["Minnesota","minnesota"],MS:["Mississippi","mississippi"],MO:["Missouri","missouri"],MT:["Montana","montana"],NE:["Nebraska","nebraska"],NV:["Nevada","nevada"],NH:["New Hampshire","new-hampshire"],NJ:["New Jersey","new-jersey"],NM:["New Mexico","new-mexico"],NY:["New York","new-york-state"],NC:["North Carolina","north-carolina"],ND:["North Dakota","north-dakota"],OH:["Ohio","ohio"],OK:["Oklahoma","oklahoma"],OR:["Oregon","oregon"],PA:["Pennsylvania","pennsylvania"],RI:["Rhode Island","rhode-island"],SC:["South Carolina","south-carolina"],SD:["South Dakota","south-dakota"],TN:["Tennessee","tennessee"],TX:["Texas","texas"],UT:["Utah","utah"],VT:["Vermont","vermont"],VA:["Virginia","virginia"],WA:["Washington","washington"],WV:["West Virginia","west-virginia"],WI:["Wisconsin","wisconsin"],WY:["Wyoming","wyoming"]};
+let lastLoc = null; // { city, state } of the ZIP being shown
+
+// "Explore" line under the data notice: the city report (if we have one), the state report, and the city comparison tool.
+function exploreLinks(city, state) {
+  const a = 'style="color:inherit;font-weight:600;"';
+  const out = [];
+  const cp = CITY_PAGES[`${city}|${String(state || "").toUpperCase()}`];
+  if (cp) out.push(`<a href="/${cp}" ${a}>${city} city report</a>`);
+  const sp = STATE_PAGES[String(state || "").toUpperCase()];
+  if (sp) out.push(`<a href="/${sp[1]}" ${a}>${sp[0]} state report</a>`);
+  out.push(`<a href="/compare" ${a}>Compare two cities</a>`);
+  return `<br><span style="display:inline-block;margin-top:4px;">Explore: ${out.join(" · ")}</span>`;
+}
+const isEstimate = (s) => s?.crimeSource !== "fbi";
+
 // ── SAFETY GRADE ───────────────────────────────────────────────────────
 function getGrade(score) {
   if (score >= 90) return { letter: "A", label: "Excellent" };
@@ -377,13 +396,14 @@ async function renderNearbyZips(zip) {
   list.innerHTML = nearby.map((base, i) => {
     const loc = locations[i];
     const n = applyFbi(base, loc);
-    const cls = n.riskLevel === "Low Risk" ? "low" : n.riskLevel === "Medium Risk" ? "medium" : "high";
+    const nEst = isEstimate(n);
+    const cls = nEst ? "" : n.riskLevel === "Low Risk" ? "low" : n.riskLevel === "Medium Risk" ? "medium" : "high";
     const grade = getGrade(n.safetyScore);
     return `<div class="nearby-card ${cls}" onclick="searchZip('${n.zip}')" style="cursor:pointer;">
       <div class="nearby-zip">${n.zip}</div>
       <div class="nearby-city">${loc.city}, ${loc.state}</div>
-      <div class="nearby-score">Score ${n.safetyScore} · <span class="nearby-grade">${grade.letter}</span></div>
-      <div class="nearby-risk">${n.riskLevel} · ${n.crimeSource === "fbi" ? "FBI city data" : "Estimate"}</div>
+      <div class="nearby-score">${nEst ? "Not rated" : `Score ${n.safetyScore} · <span class="nearby-grade">${grade.letter}</span>`}</div>
+      <div class="nearby-risk">${nEst ? "No city data yet" : `${n.riskLevel} · FBI city data`}</div>
     </div>`;
   }).join("");
 }
@@ -456,7 +476,7 @@ async function reverseGeocodeZip(lat, lng) {
 function placeMarker(lat, lng, label, riskLevel) {
   if (!map) return;
   if (currentMarker) map.removeLayer(currentMarker);
-  const color = riskLevel==="Low Risk" ? "#16a34a" : riskLevel==="Medium Risk" ? "#d97706" : "#dc2626";
+  const color = riskLevel==="Low Risk" ? "#16a34a" : riskLevel==="Medium Risk" ? "#d97706" : riskLevel==="Not rated" ? "#6b7280" : "#dc2626";
   const icon = L.divIcon({
     className: "",
     html: `<div style="background:${color};width:16px;height:16px;border-radius:50%;border:2px solid white;box-shadow:0 0 6px rgba(0,0,0,.4)"></div>`,
@@ -485,15 +505,15 @@ function renderRecent() {
   if (recentZips.length === 0) { recentSection.style.display="none"; return; }
   recentSection.style.display = "block";
   recentCards.innerHTML = recentZips.map(z => {
-    const cls = z.riskLevel==="Low Risk" ? "low" : z.riskLevel==="Medium Risk" ? "medium" : "high";
+    const cls = z.crimeSource !== "fbi" ? "" : z.riskLevel==="Low Risk" ? "low" : z.riskLevel==="Medium Risk" ? "medium" : "high";
     return `<div class="recent-card ${cls}" style="cursor:pointer;position:relative;">
       <button onclick="event.stopPropagation(); removeRecent('${z.zip}')" title="Remove ${z.zip}"
         style="position:absolute;top:4px;right:4px;background:none;border:none;cursor:pointer;font-size:14px;color:#dc2626;line-height:1;padding:2px;font-weight:700;">×</button>
       <div onclick="searchZip('${z.zip}')">
         <div class="recent-zip">${z.zip}</div>
         <div class="recent-city">${z.city}, ${z.state}</div>
-        <div class="recent-score">Score ${z.safetyScore ?? "N/A"}${z.crimeSource === "fbi" ? "" : " (est.)"}</div>
-        <div class="recent-risk">${z.riskLevel}</div>
+        <div class="recent-score">${z.crimeSource === "fbi" ? "Score " + (z.safetyScore ?? "N/A") : "No score (est.)"}</div>
+        <div class="recent-risk">${z.crimeSource === "fbi" ? z.riskLevel : "Not rated"}</div>
       </div>
     </div>`;
   }).join("");
@@ -536,13 +556,13 @@ function updateExpandDetails(safetyScore, riskLevel, scores) {
   const bar  = document.getElementById("ex-safetyBar");
   const note = document.getElementById("ex-safetyNote");
   const fbi  = scores?.crimeSource === "fbi" ? scores.fbi : null;
-  if (pct)  pct.textContent  = fbi ? `${fbi.index.toFixed(2)}× the U.S. average` : "Estimate only";
-  if (risk) risk.textContent = riskLevel;
+  if (pct)  pct.textContent  = fbi ? `${fbi.index.toFixed(2)}× the U.S. average` : "No city data yet";
+  if (risk) risk.textContent = fbi ? riskLevel : "Not rated";
   if (note) note.textContent = fbi
     ? `Score = 100 ÷ (1 + crime index). The index is 70% violent crime and 30% property crime, each compared with the U.S. rate for the same 12 months. A city at the U.S. average has an index of 1.0 and a score of 50. It describes the whole city, not this ZIP.`
-    : `Rough regional estimate, not a measurement for this ZIP. A score of 50 is about the U.S. average.`;
+    : `We only give a safety score where we have FBI data for the city. This ZIP's crime figures are a rough regional estimate, so it is not rated.`;
   if (bar) {
-    bar.style.width = safetyScore + "%";
+    bar.style.width = fbi ? safetyScore + "%" : "0%";
     bar.style.background = riskLevel==="Low Risk" ? "#16a34a" : riskLevel==="Medium Risk" ? "#d97706" : "#dc2626";
   }
 }
@@ -560,10 +580,10 @@ function renderCrimeDetails(scores) {
     notice.style.display = "block";
     if (fbi) {
       notice.style.background = "#f0fdf4"; notice.style.borderColor = "#bbf7d0"; notice.style.color = "#14532d";
-      notice.innerHTML = `<b>City-wide FBI data.</b> The FBI doesn't publish crime by ZIP code, so these figures cover the whole ${fbi.agencyName} jurisdiction (12 months through ${fbi.monthLabel}). Every ZIP in ${fbi.city} shows the same crime numbers. <a href="/methodology.html" style="color:inherit;font-weight:600;">How we calculate this</a>`;
+      notice.innerHTML = `<b>City-wide FBI data.</b> The FBI doesn't publish crime by ZIP code, so these figures cover the whole ${fbi.agencyName} jurisdiction (12 months through ${fbi.monthLabel}). Every ZIP in ${fbi.city} shows the same crime numbers. <a href="/methodology" style="color:inherit;font-weight:600;">How we calculate this</a>${exploreLinks(fbi.rec.city, fbi.rec.state)}`;
     } else {
       notice.style.background = "#fffbeb"; notice.style.borderColor = "#fde68a"; notice.style.color = "#78350f";
-      notice.innerHTML = `<b>Estimated crime figures.</b> We don't have FBI city data for this area yet, so the crime numbers below are rough regional estimates, not measurements for this ZIP. Population, home value and income are real Census data. <a href="/blog/why-zip-crime-data-is-estimated.html" style="color:inherit;font-weight:600;">Why ZIP-level crime data is estimated</a>`;
+      notice.innerHTML = `<b>Estimated crime figures.</b> We don't have FBI city data for this area yet, so the crime numbers below are rough regional estimates, not measurements for this ZIP. Population, home value and income are real Census data. No safety score is given for this ZIP. <a href="/blog/why-zip-crime-data-is-estimated" style="color:inherit;font-weight:600;">Why ZIP-level crime data is estimated</a>${exploreLinks(lastLoc?.city, lastLoc?.state)}`;
     }
   }
 
@@ -627,21 +647,22 @@ function renderResults(zip, location, scores) {
   // Main stats
   // Safety score + grade
   const grade = getGrade(safetyScore);
-  if (elSafety)    elSafety.textContent    = safetyScore;
-  if (elSafetySub) elSafetySub.textContent = scores.crimeSource === "fbi"
-    ? "City-wide · 50 = U.S. average"
-    : "Estimate · 50 = U.S. average";
+  const est = isEstimate(scores);
+  if (elSafety)    { elSafety.textContent = est ? "—" : safetyScore; elSafety.style.color = est ? "#6b7280" : ""; }
+  if (elSafetySub) elSafetySub.textContent = est
+    ? "Not rated · no city data yet"
+    : "City-wide · 50 = U.S. average";
   const gradeEl = document.getElementById("statGrade");
   const gradeLabelEl = document.getElementById("statGradeLabel");
-  if (gradeEl) gradeEl.textContent = grade.letter;
-  if (gradeLabelEl) gradeLabelEl.textContent = grade.label;
+  if (gradeEl) gradeEl.textContent = est ? "—" : grade.letter;
+  if (gradeLabelEl) gradeLabelEl.textContent = est ? "Not rated" : grade.label;
   if (gradeEl) {
-    gradeEl.style.color = safetyScore >= 70 ? "#16a34a" : safetyScore >= 40 ? "#d97706" : "#dc2626";
+    gradeEl.style.color = est ? "#6b7280" : safetyScore >= 70 ? "#16a34a" : safetyScore >= 40 ? "#d97706" : "#dc2626";
   }
   if (elViolent)   elViolent.textContent   = violentCrime.toLocaleString();
   if (elProperty)  elProperty.textContent  = propertyCrime.toLocaleString();
   if (elYear)      elYear.textContent      = dataYear;
-  if (elRisk)      elRisk.textContent      = riskLevel;
+  if (elRisk)      elRisk.textContent      = est ? "Not rated" : riskLevel;
   if (resultsCount) resultsCount.textContent = "1";
 
   // Crime trend
@@ -755,14 +776,16 @@ function renderResults(zip, location, scores) {
     : `Data: <b>Regional estimate</b> (crime) &amp; <b>U.S. Census</b> (population, home value, income) · For informational purposes only.`;
 
   // Notice banner, sub labels and real FBI breakdown rows
+  lastLoc = { city, state };
   renderCrimeDetails(scores);
 
   // Update expand details
   updateExpandDetails(safetyScore, riskLevel, scores);
 
   // Map
-  if (lat && lng) placeMarker(lat, lng, `${zip} — ${riskLevel} (${city}, ${state})`, riskLevel);
-  saveRecent({ zip, city, state, safetyScore, riskLevel, crimeSource: scores.crimeSource });
+  const shownRisk = est ? "Not rated" : riskLevel;
+  if (lat && lng) placeMarker(lat, lng, `${zip} — ${shownRisk} (${city}, ${state})`, shownRisk);
+  saveRecent({ zip, city, state, safetyScore: est ? null : safetyScore, riskLevel: shownRisk, crimeSource: scores.crimeSource });
   showMapButton(zip, city, state);
   renderNearbyZips(zip);
   renderTrendChart(zip, scores);
@@ -1224,8 +1247,8 @@ function renderCompareTable() {
   comparePanel.style.display = "block";
 
   const rows = [
-    ["Safety Score",    z => `${z.safetyScore} ${getGrade(z.safetyScore).letter}`],
-    ["Risk Level",      z => z.riskLevel],
+    ["Safety Score",    z => z.crimeSource === "fbi" ? `${z.safetyScore} ${getGrade(z.safetyScore).letter}` : "Not rated"],
+    ["Risk Level",      z => z.crimeSource === "fbi" ? z.riskLevel : "Not rated"],
     ["Violent Crime",   z => z.violentCrime?.toLocaleString() + " /100k"],
     ["Property Crime",  z => z.propertyCrime?.toLocaleString() + " /100k"],
     ["Crime Trend",     z => z.trend],
