@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chicago Crime and Safety — Safety & Crime</title>
-  <meta name="description" content="Chicago crime and safety: why we don&#x27;t yet publish a Chicago safety score, where to find official data, and local weather and flood hazards." />
-  <meta name="robots" content="noindex, follow" />
+  <title>Chicago Crime Rate and Safety (City Police Data) — Safety & Crime</title>
+  <meta name="description" content="Chicago crime rates from the Chicago Police Department&#x27;s own reports for December 2025 to November 2026, with year-over-year change, a comparison with the U.S., and local hazards." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/chicago" />
-  <meta property="og:title" content="Chicago Crime and Safety — Safety & Crime" />
-  <meta property="og:description" content="Chicago crime and safety: why we don&#x27;t yet publish a Chicago safety score, where to find official data, and local weather and flood hazards." />
+  <meta property="og:title" content="Chicago Crime Rate and Safety (City Police Data) — Safety & Crime" />
+  <meta property="og:description" content="Chicago crime rates from the Chicago Police Department&#x27;s own reports for December 2025 to November 2026, with year-over-year change, a comparison with the U.S., and local hazards." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="/styles.css" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
@@ -22,23 +22,31 @@
       "name": "Is Chicago safe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We don't publish a Chicago crime rate or safety score yet, because the FBI figure available to us hasn't been verified against the city's own data. Crime in Chicago varies a great deal between neighborhoods, so check the specific area you're considering."
+        "text": "Crime is higher in Chicago than the national average. The Chicago Police Department recorded about 800 violent crimes per 100,000 residents in the 12 months through November 2026, versus 316.6 nationally, and violent crime was down about 7% from the prior year. It varies a great deal between neighborhoods, so check the specific area you're considering."
       }
     },
     {
       "@type": "Question",
-      "name": "Why is there no Chicago safety score?",
+      "name": "Why doesn't Chicago have a safety score?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The FBI data we have for the Chicago Police Department ends in April 2026 and hasn't been cross-checked against the city's open data. We leave out numbers we can't stand behind."
+        "text": "Our safety score is built from FBI data compared with national FBI rates. The FBI's Chicago figures are incomplete, and the city's own counts use slightly different offense definitions, so we show rates but no score and leave Chicago out of the city rankings."
       }
     },
     {
       "@type": "Question",
-      "name": "Where can I find official Chicago crime data?",
+      "name": "Where do these Chicago numbers come from?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The City of Chicago's Data Portal publishes crime reports, and the Chicago Police Department publishes its own statistics."
+        "text": "From the Chicago Police Department's incident reports published on the City of Chicago Data Portal, for December 2025 through November 2026, grouped to match the FBI's offense categories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in Chicago going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Violent crime fell about 7.5% compared with the prior 12 months, including fewer robberies and homicides, and property crime was roughly flat (-0.2%)."
       }
     },
     {
@@ -114,14 +122,21 @@
     td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
     .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
   </style>
+  <style>
+    .byline{font-size:12px;color:#6b7280;margin:0 0 18px;}
+    .qf-sub{font-size:12px;color:#6b7280;margin-top:2px;}
+    .qf-value.green{color:#16a34a;} .qf-value.red{color:#dc2626;}
+    table.data tr.tot td{font-weight:700;background:#fafafa;color:#111827;}
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body style="background:#f3f4f6;">
   <div id="hub-header"></div>
   <div style="padding-top:var(--topbar-h);">
     <div class="page-wrap">
       <a href="/crime.html" class="back-link">← Search any ZIP code</a>
-      <h1>Chicago — Crime and Safety</h1>
-      <p class="sub">Chicago crime data coverage, official sources, and local hazards.</p>
+      <h1>Chicago, IL — Crime Rate and Safety</h1>
+      <p class="sub">Crime numbers from the Chicago Police Department's own published reports: how Chicago compares with the U.S. and whether crime is going up or down.</p>
+      <p class="byline">Data: Chicago Police Department incident reports (City of Chicago Data Portal), December 2025 to November 2026 · Page reviewed December 2026</p>
 
       <div style="margin-bottom:8px;">
         <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
@@ -132,18 +147,39 @@
         <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
       </div>
       <div class="quick-facts">
-        <div class="qf-item"><div class="qf-label">Population</div><div class="qf-value">~2.7 million</div></div>
-        <div class="qf-item"><div class="qf-label">Location</div><div class="qf-value">Lake Michigan</div></div>
-        <div class="qf-item"><div class="qf-label">State Income Tax</div><div class="qf-value">Flat rate (IL)</div></div>
-        <div class="qf-item"><div class="qf-label">Severe Weather</div><div class="qf-value">Spring – summer</div></div>
-        <div class="qf-item"><div class="qf-label">Winters</div><div class="qf-value">Harsh, lakefront wind</div></div>
-        <div class="qf-item"><div class="qf-label">Extreme Heat</div><div class="qf-value">Jul – Aug</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value ">800</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value ">3,053</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value down">-7.5%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value ">419</div><div class="qf-sub">-8.1% vs. prior 12 months</div></div>
       </div>
-      <h2 class="section-h2">Crime Data for Chicago</h2>
-      <p class="body">We don't publish crime rates or a safety score for Chicago right now. The FBI figure currently available for the Chicago Police Department stops in April 2026 and hasn't yet been checked against the city's own published data, and we don't publish numbers we haven't verified.</p>
-      <p class="body">We are comparing it with the City of Chicago's official open data portal, and we'll publish a full Chicago page, with the same city-wide rates and score as our other city pages, once the two agree. Until then, a ZIP search in Chicago shows regional estimates that are labeled as estimates, not measurements.</p>
-      <h2 class="section-h2">Where to Look in the Meantime</h2>
-      <p class="body">The City of Chicago publishes incident-level crime reports through its <a href="https://data.cityofchicago.org" style="color:var(--green);">Data Portal</a>, and the Chicago Police Department publishes its own statistics. Our <a href="/illinois" style="color:var(--green);">Illinois page</a> shows FBI data for other cities in the state, such as Aurora, Naperville and Rockford, and notes why Chicago is handled separately.</p>
+      <div class="search-cta" style="text-align:left;background:#fffbeb;border-color:#fde68a;">
+        <p style="color:#92400e;margin-bottom:0;font-size:13px;line-height:1.7;"><b>About these numbers:</b> unlike our other city pages, this page uses the Chicago Police Department's own incident reports from the <a href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2" style="color:#92400e;text-decoration:underline;background:none;padding:0;">City of Chicago Data Portal</a>, not the FBI Crime Data Explorer. We grouped the city's offense types to match the FBI's categories, but definitions differ slightly, so compare Chicago with other cities loosely. We don't show a safety score for Chicago, and it isn't in our city rankings.</p>
+      </div>
+      <h2 class="section-h2">Chicago's crime rate in plain terms</h2>
+      <p class="body">In the 12 months from December 2025 through November 2026, the Chicago Police Department recorded about 21,723 violent crimes and 82,898 property crimes. That is roughly 60 violent and 227 property offenses a day in a city of about 2.7 million people.</p>
+      <p class="body">Per resident, Chicago's violent crime rate (about 800 per 100,000) is roughly 2.5 times the national FBI rate of 316.6, and its property crime rate (about 3,053) is roughly 2.1 times the national rate of 1,453. Violent crime fell 7.5% from the prior 12 months, driven mostly by robbery (-22.5%), and homicides fell from 456 to 419.</p>
+      <p class="body">One figure needs caution: reported burglaries rose 44% while thefts fell 9%. Swings like that can reflect changes in how incidents are recorded or classified, not only changes in crime, so don't read the burglary number on its own.</p>
+      <h2 class="section-h2">Every offense, compared with the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate (FBI)</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime</td><td>21,723</td><td>800.0</td><td>316.6</td><td class="down">-7.5%</td></tr>
+<tr class=""><td>Homicide</td><td>419</td><td>15.4</td><td>3.9</td><td class="down">-8.1%</td></tr>
+<tr class=""><td>Criminal sexual assault (broader than the FBI's "rape")</td><td>1,850</td><td>68.1</td><td>—</td><td class="up">+1.5%</td></tr>
+<tr class=""><td>Robbery</td><td>4,742</td><td>174.6</td><td>44.4</td><td class="down">-22.5%</td></tr>
+<tr class=""><td>Aggravated assault and aggravated battery</td><td>14,712</td><td>541.8</td><td>232.8</td><td class="down">-2.5%</td></tr>
+<tr class="tot"><td>All property crime</td><td>82,898</td><td>3,052.8</td><td>1,453</td><td class="down">-0.2%</td></tr>
+<tr class=""><td>Burglary</td><td>13,888</td><td>511.4</td><td>176.2</td><td class="up">+43.8%</td></tr>
+<tr class=""><td>Theft</td><td>50,608</td><td>1,863.7</td><td>1,096.7</td><td class="down">-9.2%</td></tr>
+<tr class=""><td>Motor vehicle theft</td><td>18,033</td><td>664.1</td><td>171.0</td><td class="up">+4.2%</td></tr>
+<tr class=""><td>Arson</td><td>369</td><td>13.6</td><td>8.8</td><td class="down">-1.6%</td></tr>
+</tbody></table></div>
+      <p class="note">Counts are incidents the Chicago Police Department recorded between December 1, 2025 and November 30, 2026, versus December 2024 through November 2025. Rates use a population of about 2,715,000 (the figure reported to the FBI). U.S. rates are the FBI national rates for the 12 months through August 2026. Criminal sexual assault is not shown against a U.S. rate because Illinois's definition is broader than the FBI's.</p>
+      <h2 class="section-h2">Why this page doesn't use FBI data</h2>
+      <p class="body">Chicago's figures in the FBI's Crime Data Explorer are incomplete. We compared them with the city's own data for the same 12 months and the FBI's violent crime total was less than half of what the Chicago Police Department's reports show, so we don't use it. The FBI's property crime total was close to the city's. Because we can't verify the FBI's violent crime numbers for Chicago, this page relies on the city's own published counts instead.</p>
+      <p class="body">The city's portal updates daily, but our Chicago figures come from a one-time check and don't refresh with the monthly FBI update, so the date range on this page is fixed until we update it. Counts for the most recent weeks in the portal are often revised, which is why we stop at the end of November.</p>
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">For incident-level detail, the <a href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2" style="color:var(--green);">City of Chicago Data Portal</a> publishes crime reports with block-level locations, and the Chicago Police Department publishes its own statistics. Our <a href="/illinois" style="color:var(--green);">Illinois page</a> shows FBI data for other cities in the state, such as Aurora, Naperville and Rockford.</p>
       <h2 class="section-h2">About Safety Research in Chicago</h2>
       <p class="body">Chicago is the third-largest city in the United States, and conditions vary a great deal from one neighborhood to the next, so a single citywide figure says little about any one block. Anyone researching a move should look at the specific neighborhood, visit at different times of day, and compare more than one source.</p>
       <p class="body">Weather hazards include harsh winters with strong wind off the lake, severe thunderstorms in spring and summer, heavy rain that floods streets and basements, and dangerous summer heat, as in the July 1995 heat wave. Illinois has a flat state income tax.</p>
@@ -153,19 +189,24 @@
         <a href="/weather.html?zip=60601" class="tool-link">🌦️ Chicago Weather &amp; Alerts</a>
         <a href="/calculator.html" class="tool-link">💵 Income Calculator</a>
         <a href="/crime.html?zip=60601" class="tool-link">🔍 Chicago ZIP Search</a>
+        <a href="/safest-cities" class="tool-link">🏆 Safest and Least Safe Large Cities</a>
       </div>
       <h2 class="section-h2">Common Questions About Safety in Chicago</h2>
       <details class="faq-item">
         <summary>Is Chicago safe?</summary>
-        <p>We don&#x27;t publish a Chicago crime rate or safety score yet, because the FBI figure available to us hasn&#x27;t been verified against the city&#x27;s own data. Crime in Chicago varies a great deal between neighborhoods, so check the specific area you&#x27;re considering.</p>
+        <p>Crime is higher in Chicago than the national average. The Chicago Police Department recorded about 800 violent crimes per 100,000 residents in the 12 months through November 2026, versus 316.6 nationally, and violent crime was down about 7% from the prior year. It varies a great deal between neighborhoods, so check the specific area you&#x27;re considering.</p>
       </details>
       <details class="faq-item">
-        <summary>Why is there no Chicago safety score?</summary>
-        <p>The FBI data we have for the Chicago Police Department ends in April 2026 and hasn&#x27;t been cross-checked against the city&#x27;s open data. We leave out numbers we can&#x27;t stand behind.</p>
+        <summary>Why doesn&#x27;t Chicago have a safety score?</summary>
+        <p>Our safety score is built from FBI data compared with national FBI rates. The FBI&#x27;s Chicago figures are incomplete, and the city&#x27;s own counts use slightly different offense definitions, so we show rates but no score and leave Chicago out of the city rankings.</p>
       </details>
       <details class="faq-item">
-        <summary>Where can I find official Chicago crime data?</summary>
-        <p>The City of Chicago&#x27;s Data Portal publishes crime reports, and the Chicago Police Department publishes its own statistics.</p>
+        <summary>Where do these Chicago numbers come from?</summary>
+        <p>From the Chicago Police Department&#x27;s incident reports published on the City of Chicago Data Portal, for December 2025 through November 2026, grouped to match the FBI&#x27;s offense categories.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in Chicago going down?</summary>
+        <p>Violent crime fell about 7.5% compared with the prior 12 months, including fewer robberies and homicides, and property crime was roughly flat (-0.2%).</p>
       </details>
       <details class="faq-item">
         <summary>Does Chicago flood?</summary>
@@ -177,7 +218,7 @@
         <a href="/crime.html">Search any ZIP code →</a>
       </div>
       <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
-        Data: <b>FBI Crime Data Explorer</b>, city police department reports, 12 months through the latest settled 12 months, where available · Refreshed monthly · For informational purposes only.<br>
+        Data: <b>Chicago Police Department incident reports (City of Chicago Data Portal)</b>, December 2025 to November 2026 · For informational purposes only.<br>
         <a href="/about.html" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology.html" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
         <a href="/privacy.html" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
         <a href="/terms.html" style="color:var(--green);">Terms of Service</a>
