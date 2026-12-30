@@ -1,28 +1,53 @@
 name: Refresh FBI crime data
 
+# The full pull is now too big for one job (over 5 hours), so it runs as two jobs
+# one after the other: "big" (10 big cities + ~770 other cities) then "small"
+# (small-state agencies). Each one merges its results into fbi-crime-data.json and commits.
+
 on:
   schedule:
     - cron: "0 12 15 * *"   # 15th of every month, 12:00 UTC
   workflow_dispatch:        # lets you run it by hand from the Actions tab
+    inputs:
+      mode:
+        description: "What to refresh"
+        type: choice
+        default: all
+        options:
+          - all      # big cities, then small-state agencies (about 4-5 hours total)
+          - big      # big cities only (about 2 hours)
+          - small    # small-state agencies only (about 2-3 hours)
+          - test     # just the 10 big cities (a couple of minutes, checks the API key)
 
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-fbi-data
+  cancel-in-progress: false
+
 jobs:
-  refresh:
+  big:
+    if: ${{ github.event_name == 'schedule' || inputs.mode == 'all' || inputs.mode == 'big' || inputs.mode == 'test' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300     # the full pull is paced to stay under the API limit, about 2 hours
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Pull FBI data
+      - name: Pull FBI data (big cities)
         env:
           FBI_API_KEY: ${{ secrets.FBI_API_KEY }}
-        run: node scripts/pull-fbi-data.js
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$MODE" = "test" ]; then
+            node scripts/pull-fbi-data.js --marquee
+          else
+            node scripts/pull-fbi-data.js --big
+          fi
 
       - name: Commit if changed
         run: |
@@ -32,6 +57,37 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Refresh FBI crime data"
+            git commit -m "Refresh FBI crime data (big cities)"
+            git pull --rebase
+            git push
+          fi
+
+  small:
+    needs: big
+    if: ${{ !cancelled() && needs.big.result != 'failure' && (github.event_name == 'schedule' || inputs.mode == 'all' || inputs.mode == 'small') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pull FBI data (small-state agencies)
+        env:
+          FBI_API_KEY: ${{ secrets.FBI_API_KEY }}
+        run: node scripts/pull-fbi-data.js --small
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fbi-crime-data.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Refresh FBI crime data (small-state agencies)"
+            git pull --rebase
             git push
           fi

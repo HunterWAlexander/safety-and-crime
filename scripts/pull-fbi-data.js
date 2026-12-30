@@ -9,8 +9,10 @@
  * REQUIREMENTS: Node.js 18+ (built-in fetch, no npm install).
  *
  * HOW TO RUN (from the repo root):
- *   node scripts/pull-fbi-data.js                 full run (all cities, takes ~1.5-2 hours)
+ *   node scripts/pull-fbi-data.js                 full run (everything in one go; now over 5 hours, so GitHub uses --big and --small as two jobs)
  *   node scripts/pull-fbi-data.js --marquee       just the 10 big cities (about 2 minutes)
+ *   node scripts/pull-fbi-data.js --big           the 10 big cities + the ~770 other big cities (about 2.5 hours; merges)
+ *   node scripts/pull-fbi-data.js --small         just the small-state agencies (about 2-3 hours; merges)
  *   node scripts/pull-fbi-data.js --limit 5       the 10 big cities + the first 5 other cities (test run)
  *
  * Two tiers of cities:
@@ -122,12 +124,15 @@ function loadSmall() {
 const args = process.argv.slice(2);
 const SMALL_ONLY = args.includes("--small");   // pull only the small-state agencies (fast; merges into the existing file)
 const MARQUEE_ONLY = args.includes("--marquee");
+const BIG_ONLY = args.includes("--big");       // 10 big cities + the other big-city list, NOT the small-state agencies (merges into the existing file)
 const limitIdx = args.indexOf("--limit");
 const LIMIT = limitIdx >= 0 ? parseInt(args[limitIdx + 1], 10) : null;
 
 let AGENCIES = MARQUEE.map((a) => ({ ...a, tier: "A" }));
 if (SMALL_ONLY) {
   AGENCIES = loadSmall();
+} else if (BIG_ONLY) {
+  AGENCIES = AGENCIES.concat(loadTierB());
 } else if (!MARQUEE_ONLY) {
   let b = loadTierB();
   const seen = new Set(AGENCIES.map((a) => a.ori).concat(b.map((a) => a.ori)));
@@ -135,7 +140,7 @@ if (SMALL_ONLY) {
   if (LIMIT != null) b = b.slice(0, LIMIT);
   AGENCIES = AGENCIES.concat(b);
 }
-const PARTIAL_RUN = MARQUEE_ONLY || SMALL_ONLY || LIMIT != null; // a partial run merges into the old file, never replaces it
+const PARTIAL_RUN = MARQUEE_ONLY || SMALL_ONLY || BIG_ONLY || LIMIT != null; // a partial run merges into the old file, never replaces it
 
 const TIER_B_OFFENSES = ["V", "P"];
 const offensesFor = (agency) => (agency.tier === "B" ? TIER_B_OFFENSES : OFFENSES);
