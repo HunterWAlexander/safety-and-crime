@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compare Crime Rates Between Two Cities (FBI Data) | Safety &amp; Crime</title>
+  <meta name="description" content="Compare reported violent and property crime in any two U.S. cities side by side, using real FBI data for the same 12 months and a 0 to 100 safety score." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/compare" />
+  <meta property="og:title" content="Compare Crime Rates Between Two Cities (FBI Data) | Safety &amp; Crime" />
+  <meta property="og:description" content="Compare reported violent and property crime in any two U.S. cities side by side, using real FBI data for the same 12 months and a 0 to 100 safety score." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://safetyandcrime.com/compare" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is safer, City A or City B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool shows each city's reported violent and property crime rates per 100,000 residents and a 0 to 100 safety score, where 50 is the U.S. average and higher is safer. The city with the higher score has lower combined crime relative to the U.S. rates. Treat gaps of a few points as a tie, and remember that a city-wide figure does not describe every neighborhood."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can't I find my city?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool covers cities with at least 40,000 residents whose police departments reported complete data to the FBI for the latest 12 months and whose figures pass our consistency checks. Some large departments, such as Chicago's, have incomplete FBI data. Chicago has its own page built from the city's data. See the Data & Methodology page for how cities are chosen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time period does the comparison cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every city is compared over the same 12 months, shown in the data period box at the top of the tool. The data refreshes monthly from the FBI Crime Data Explorer, and the tool reads the new figures automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the tool leave out rape and arson?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Departments define and report rape differently, and some changed definitions in recent years, so city-to-city comparisons mislead. Arson is reported inconsistently. Homicide, robbery, aggravated assault, burglary, larceny and vehicle theft are shown for the largest cities, where we pull the full offense breakdown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a city's crime rate tell me about a specific neighborhood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A city rate averages every neighborhood inside the police department's jurisdiction, and crime in most cities is concentrated in a small number of places. Use the figures to compare cities as a whole, and look at local police maps and community reports for a particular area."
+      }
+    }
+  ]
+}
+</script>
+  <style>
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
+    .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
+  <style>
+    .cmp-form{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin:18px 0 8px;}
+    .cmp-field label{display:block;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+    .cmp-field input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:#fff;color:var(--text);box-sizing:border-box;}
+    .cmp-field input:focus{outline:2px solid var(--green);outline-offset:1px;}
+    .cmp-swap{background:#fff;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;cursor:pointer;color:var(--text);}
+    .cmp-swap:hover{background:#f3f4f6;}
+    .cmp-hint{font-size:12px;color:#6b7280;margin:4px 2px 0;}
+    .cmp-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px;}
+    .cmp-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+    .cmp-name{font-size:16px;font-weight:700;}
+    .cmp-name a{color:var(--green);text-decoration:none;}
+    .cmp-pop{font-size:12px;color:#6b7280;margin:2px 0 8px;}
+    .cmp-score{font-size:40px;font-weight:800;line-height:1;}
+    .cmp-score.good{color:#16a34a;}.cmp-score.mid{color:#d97706;}.cmp-score.bad{color:#dc2626;}
+    .cmp-grade{font-size:12px;color:#6b7280;margin-top:6px;}
+    .bar-block{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0;}
+    .bar-title{font-size:13px;font-weight:700;margin-bottom:8px;}
+    .bar-row{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:12px;margin:5px 0;}
+    .bar-lbl{color:#4b5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .bar-track{background:#f1f5f9;border-radius:6px;height:14px;overflow:hidden;}
+    .bar-fill{display:block;height:100%;border-radius:6px;}
+    .bar-fill.a{background:#16a34a;}.bar-fill.b{background:#2563eb;}.bar-fill.us{background:#9ca3af;}
+    .bar-n{text-align:right;font-weight:600;color:#374151;}
+    table.cmp-table td.win{color:#15803d;font-weight:700;}
+    table.cmp-table tr.tot td{font-weight:600;}
+    table.cmp-table{min-width:480px;}
+    .cmp-notes{font-size:12px;color:#6b7280;line-height:1.7;margin:0 0 14px 18px;}
+    .cmp-sum{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;}
+    @media(max-width:640px){.cmp-form{grid-template-columns:1fr;}.cmp-swap{justify-self:start;}.cmp-cards{grid-template-columns:1fr;}.bar-row{grid-template-columns:110px 1fr 52px;}}
+  </style>
+<link rel="stylesheet" href="/hub-nav.css" /></head>
+<body style="background:#f3f4f6;">
+  <div id="hub-header"></div>
+  <div style="padding-top:var(--topbar-h);">
+    <div class="page-wrap">
+      <a href="/safest-cities" class="back-link">← Safest and least safe large cities</a>
+      <h1>Compare Crime Rates Between Two Cities</h1>
+      <p class="sub">Side-by-side FBI crime data for 655 U.S. cities</p>
+      <div class="quick-facts" id="cmp-facts"><div class="qf-item"><div class="qf-label">Cities you can compare</div><div class="qf-value">655</div></div><div class="qf-item"><div class="qf-label">Data period</div><div class="qf-value">12 mo. to Aug 2026</div></div><div class="qf-item"><div class="qf-label">U.S. violent rate</div><div class="qf-value">316.6</div></div><div class="qf-item"><div class="qf-label">U.S. property rate</div><div class="qf-value">1,452.6</div></div></div>
+      <p class="body">Pick any two cities to see their reported crime side by side. The figures come from the FBI's Crime Data Explorer and cover the same 12 months for every city, so the comparison is fair. Start typing a city name, or choose one of the popular matchups below.</p>
+      <div class="cmp-form">
+        <div class="cmp-field"><label for="cmp-a">First city</label><input id="cmp-a" list="cmp-list" autocomplete="off" placeholder="e.g. Houston, TX" value="Houston, TX" /></div>
+        <button type="button" class="cmp-swap" id="cmp-swap" aria-label="Swap the two cities">⇄ Swap</button>
+        <div class="cmp-field"><label for="cmp-b">Second city</label><input id="cmp-b" list="cmp-list" autocomplete="off" placeholder="e.g. Dallas, TX" value="Dallas, TX" /></div>
+      </div>
+      <datalist id="cmp-list"></datalist>
+      <p class="cmp-hint">655 cities with 40,000+ residents. Each box suggests matches as you type.</p>
+      <div id="cmp-result"><div class="cmp-cards"><div class="cmp-card"><div class="cmp-name"><a href="/houston">Houston, TX</a></div><div class="cmp-pop">2,413,559 residents</div><div class="cmp-score bad">29</div><div class="cmp-grade">Safety score · F (Very Poor)</div></div><div class="cmp-card"><div class="cmp-name"><a href="/dallas">Dallas, TX</a></div><div class="cmp-pop">1,331,217 residents</div><div class="cmp-score bad">35</div><div class="cmp-grade">Safety score · D (Poor)</div></div></div><p class="body cmp-sum">Houston, TX had a violent crime rate of 785 per 100,000 residents in the 12 months through August 2026. That is 42% higher than Dallas, TX (551). Its property crime rate of 3,623 is 21% higher than Dallas, TX (2,998). Dallas, TX has the higher safety score (35 versus 29), which on our measure means lower combined crime relative to the U.S. rates.</p><div class="bar-block"><div class="bar-title">Violent crime per 100,000 residents</div><div class="bar-row"><span class="bar-lbl">Houston, TX</span><span class="bar-track"><span class="bar-fill a" style="width:95.2%"></span></span><span class="bar-n">785</span></div><div class="bar-row"><span class="bar-lbl">Dallas, TX</span><span class="bar-track"><span class="bar-fill b" style="width:66.9%"></span></span><span class="bar-n">551</span></div><div class="bar-row"><span class="bar-lbl">U.S. average</span><span class="bar-track"><span class="bar-fill us" style="width:38.4%"></span></span><span class="bar-n">317</span></div></div><div class="bar-block"><div class="bar-title">Property crime per 100,000 residents</div><div class="bar-row"><span class="bar-lbl">Houston, TX</span><span class="bar-track"><span class="bar-fill a" style="width:95.2%"></span></span><span class="bar-n">3,623</span></div><div class="bar-row"><span class="bar-lbl">Dallas, TX</span><span class="bar-track"><span class="bar-fill b" style="width:78.8%"></span></span><span class="bar-n">2,998</span></div><div class="bar-row"><span class="bar-lbl">U.S. average</span><span class="bar-track"><span class="bar-fill us" style="width:38.2%"></span></span><span class="bar-n">1,453</span></div></div><div class="tbl-wrap"><table class="data cmp-table"><thead><tr><th>Measure</th><th>Houston, TX</th><th>Dallas, TX</th></tr></thead><tbody><tr><td>Population</td><td class="">2,413,559</td><td class="">1,331,217</td></tr><tr class="tot"><td>Violent crime per 100,000</td><td class="">785.1</td><td class="win">551.4</td></tr><tr class="tot"><td>Property crime per 100,000</td><td class="">3,622.9</td><td class="win">2,998.4</td></tr><tr><td>Violent rate vs. U.S.</td><td class="">2.5×</td><td class="">1.7×</td></tr><tr><td>Property rate vs. U.S.</td><td class="">2.5×</td><td class="">2.1×</td></tr><tr><td>Violent crimes reported</td><td class="">18,948</td><td class="">7,340</td></tr><tr><td>Property crimes reported</td><td class="">87,441</td><td class="">39,915</td></tr><tr><td>Violent crime vs. prior 12 months</td><td class="">−19.9%</td><td class="">−7.8%</td></tr><tr><td>Property crime vs. prior 12 months</td><td class="">−8.7%</td><td class="">−4.0%</td></tr><tr class="tot"><td>Safety score (0–100, 50 = U.S. average)</td><td class="">29</td><td class="win">35</td></tr><tr><td>Homicide per 100,000</td><td class="win">8.5</td><td class="">10.8</td></tr><tr><td>Robbery per 100,000</td><td class="">161.3</td><td class="win">136.0</td></tr><tr><td>Aggravated assault per 100,000</td><td class="">563.2</td><td class="win">376.6</td></tr><tr><td>Burglary per 100,000</td><td class="">447.5</td><td class="win">410.5</td></tr><tr><td>Larceny / theft per 100,000</td><td class="">2,708.5</td><td class="win">1,878.0</td></tr><tr><td>Vehicle theft per 100,000</td><td class="win">461.1</td><td class="">698.5</td></tr></tbody></table></div><p class="note">Rates are reported crimes per 100,000 residents for the 12 months through August 2026. Green marks the lower crime rate or higher score. Offense-level rows appear when both cities are among the largest, where we pull the full breakdown. Rape is left out of city comparisons because definitions and reporting differ too much between departments.</p></div>
+      <h2 class="section-h2">Popular City Comparisons</h2>
+      <div class="tool-links">
+        <a href="/compare?a=houston-tx&amp;b=dallas-tx" class="tool-link">Houston, TX vs. Dallas, TX</a>
+        <a href="/compare?a=houston-tx&amp;b=san-antonio-tx" class="tool-link">Houston, TX vs. San Antonio, TX</a>
+        <a href="/compare?a=dallas-tx&amp;b=austin-tx" class="tool-link">Dallas, TX vs. Austin, TX</a>
+        <a href="/compare?a=los-angeles-ca&amp;b=san-diego-ca" class="tool-link">Los Angeles, CA vs. San Diego, CA</a>
+        <a href="/compare?a=new-york-ny&amp;b=philadelphia-pa" class="tool-link">New York, NY vs. Philadelphia, PA</a>
+        <a href="/compare?a=new-york-ny&amp;b=los-angeles-ca" class="tool-link">New York, NY vs. Los Angeles, CA</a>
+        <a href="/compare?a=nashville-tn&amp;b=memphis-tn" class="tool-link">Nashville, TN vs. Memphis, TN</a>
+        <a href="/compare?a=seattle-wa&amp;b=portland-or" class="tool-link">Seattle, WA vs. Portland, OR</a>
+        <a href="/compare?a=denver-co&amp;b=phoenix-az" class="tool-link">Denver, CO vs. Phoenix, AZ</a>
+        <a href="/compare?a=miami-fl&amp;b=tampa-fl" class="tool-link">Miami, FL vs. Tampa, FL</a>
+        <a href="/compare?a=detroit-mi&amp;b=columbus-oh" class="tool-link">Detroit, MI vs. Columbus, OH</a>
+        <a href="/compare?a=boston-ma&amp;b=philadelphia-pa" class="tool-link">Boston, MA vs. Philadelphia, PA</a>
+        <a href="/compare?a=st-louis-mo&amp;b=kansas-city-mo" class="tool-link">St. Louis, MO vs. Kansas City, MO</a>
+        <a href="/compare?a=las-vegas-nv&amp;b=phoenix-az" class="tool-link">Las Vegas, NV vs. Phoenix, AZ</a>
+        <a href="/compare?a=minneapolis-mn&amp;b=milwaukee-wi" class="tool-link">Minneapolis, MN vs. Milwaukee, WI</a>
+        <a href="/compare?a=charlotte-nc&amp;b=raleigh-nc" class="tool-link">Charlotte, NC vs. Raleigh, NC</a>
+      </div>
+      <h2 class="section-h2">How This Comparison Works</h2>
+      <p class="body"><b>Real FBI data, the same period for every city.</b> Each city is the jurisdiction of one police department. We use the most recent 12 months for which the listed cities have complete data, shown at the top of the tool, and compare crimes per 100,000 residents so a city of 2 million and a city of 80,000 can sit side by side. Departments that did not report all 12 months, or whose figures swing implausibly from the year before, are left out rather than shown with numbers we do not trust.</p>
+      <p class="body"><b>The safety score.</b> It combines violent crime (70% of the score) and property crime (30%), each measured against the U.S. rate, into one number where 50 is the national average and higher is safer. Violent crime counts for more because it carries more cost to victims. A difference of a few points, such as 62 versus 64, is not meaningful. The <a href="/methodology">Data &amp; Methodology</a> page gives the formula.</p>
+      <h2 class="section-h2">What a City Comparison Can and Can't Tell You</h2>
+      <p class="body"><b>City limits are arbitrary.</b> A city with a large suburban area inside its limits will look different from a dense city of the same size, and neither number describes the metro area around it. When one of the two cities is much larger, the tool says so.</p>
+      <p class="body"><b>Rates use residents, not visitors.</b> A city with heavy tourism or a large daytime workforce has more people on its streets than the population figure counts, which can push its rate up. A bedroom suburb can show the opposite.</p>
+      <p class="body"><b>Small cities swing more.</b> In a city of 50,000, a few dozen incidents can move the rate by double digits. Treat year-over-year changes for smaller cities as less certain than the same change in a large city.</p>
+      <p class="body"><b>Reporting changes can mimic real change.</b> When a department switches records systems or changes how it classifies offenses, its numbers can jump or drop without any change in crime. Where we know about a problem, the tool hides the affected change and says why, as with Los Angeles property crime and New York City violent crime.</p>
+      <p class="body"><b>Homicide is the sturdiest comparison.</b> Almost every homicide is reported and classified the same way everywhere, so it is the most dependable way to compare cities with different reporting habits. Offenses such as larceny depend more on whether victims bother to report, so differences there say more about reporting than about crime.</p>
+      <h2 class="section-h2">Cities That Are Not in the Tool</h2>
+      <p class="body">Chicago is not here because its FBI figures are incomplete; the <a href="/chicago">Chicago page</a> uses the Chicago Police Department's own data instead. A number of other large cities, including San Francisco, Oakland, Indianapolis, New Orleans and Tulsa, are not available right now. We only include departments with complete FBI data for the latest 12 months and figures that pass our consistency checks. Cities under 40,000 residents are not included. For ranked lists, see <a href="/safest-cities">the safest and least safe large cities</a> and <a href="/crime-by-state">crime by state</a>.</p>
+      <div class="tool-links">
+        <a href="/safest-cities" class="tool-link">🏙️ Safest &amp; Least Safe Large Cities</a>
+        <a href="/crime-by-state" class="tool-link">🗺️ Crime by State</a>
+        <a href="/crime.html" class="tool-link">🔎 ZIP Code Search</a>
+        <a href="/methodology" class="tool-link">📖 Data &amp; Methodology</a>
+      </div>
+      <h2 class="section-h2">Common Questions</h2>
+      <details class="faq-item">
+        <summary>Which is safer, City A or City B?</summary>
+        <p>The tool shows each city&#x27;s reported violent and property crime rates per 100,000 residents and a 0 to 100 safety score, where 50 is the U.S. average and higher is safer. The city with the higher score has lower combined crime relative to the U.S. rates. Treat gaps of a few points as a tie, and remember that a city-wide figure does not describe every neighborhood.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why can&#x27;t I find my city?</summary>
+        <p>The tool covers cities with at least 40,000 residents whose police departments reported complete data to the FBI for the latest 12 months and whose figures pass our consistency checks. Some large departments, such as Chicago&#x27;s, have incomplete FBI data. Chicago has its own page built from the city&#x27;s data. See the Data &amp; Methodology page for how cities are chosen.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What time period does the comparison cover?</summary>
+        <p>Every city is compared over the same 12 months, shown in the data period box at the top of the tool. The data refreshes monthly from the FBI Crime Data Explorer, and the tool reads the new figures automatically.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why does the tool leave out rape and arson?</summary>
+        <p>Departments define and report rape differently, and some changed definitions in recent years, so city-to-city comparisons mislead. Arson is reported inconsistently. Homicide, robbery, aggravated assault, burglary, larceny and vehicle theft are shown for the largest cities, where we pull the full offense breakdown.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does a city&#x27;s crime rate tell me about a specific neighborhood?</summary>
+        <p>No. A city rate averages every neighborhood inside the police department&#x27;s jurisdiction, and crime in most cities is concentrated in a small number of places. Use the figures to compare cities as a whole, and look at local police maps and community reports for a particular area.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime.html">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>FBI Crime Data Explorer</b>, police department reports · Refreshed monthly · For informational purposes only.<br>
+        <a href="/about" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
+        <a href="/privacy" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
+        <a href="/terms" style="color:var(--green);">Terms of Service</a>
+      </footer>
+    </div>
+  </div>
+<script>
+/* Compare two cities using fbi-crime-data.json. Used in the browser and (for the static fallback) in Node. */
+(function (root) {
+  var MONTHS = {"01":"January","02":"February","03":"March","04":"April","05":"May","06":"June","07":"July","08":"August","09":"September","10":"October","11":"November","12":"December"};
+  var PAGES = {"Houston|TX":"houston","Dallas|TX":"dallas","San Antonio|TX":"san-antonio","Phoenix|AZ":"phoenix","Philadelphia|PA":"philadelphia","San Diego|CA":"san-diego","Los Angeles|CA":"los-angeles","San Jose|CA":"san-jose","New York|NY":"new-york"};
+  // Series we do not show a change for, because the FBI counts for that city are unreliable year to year.
+  var HIDE = {"CA0194200":["property_crime","larceny_theft","motor_vehicle_theft"],"NY0303000":["violent_crime"]};
+  var NOTES = {
+    "CA0194200":"Los Angeles: no property-crime change is shown, because the FBI's property counts for 2024 are incomplete after the police department changed records systems.",
+    "NY0303000":"New York City: no violent-crime change is shown, and its violent rate should be read with care, because the FBI's reported rape counts for the city are inconsistent from year to year."
+  };
+  var DETAIL = [["homicide","Homicide"],["robbery","Robbery"],["aggravated_assault","Aggravated assault"],["burglary","Burglary"],["larceny_theft","Larceny / theft"],["motor_vehicle_theft","Vehicle theft"]];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function f0(n){ return Math.round(n).toLocaleString("en-US"); }
+  function f1(n){ return n.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}); }
+  function pct(n){ return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(n).toFixed(1) + "%"; }
+  function mult(n){ return n.toFixed(1) + "\u00d7"; }
+  function slug(s){ return s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+
+  function grade(s){
+    var t = [[90,"A","Excellent"],[80,"A-","Very Good"],[70,"B+","Good"],[60,"B","Above Average"],[50,"C+","Average"],[40,"C","Below Average"],[30,"D","Poor"]];
+    for (var i = 0; i < t.length; i++) if (s >= t[i][0]) return {letter:t[i][1], name:t[i][2]};
+    return {letter:"F", name:"Very Poor"};
+  }
+
+  function prepare(data){
+    var recs = Object.keys(data).map(function(k){ return data[k]; });
+    var counts = {};
+    recs.forEach(function(r){ if (r.data_through) counts[r.data_through] = (counts[r.data_through] || 0) + 1; });
+    var through = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; })[0];
+    var list = [];
+    recs.forEach(function(r){
+      var o = r.offenses || {}, V = o.violent_crime, P = o.property_crime;
+      if (!V || !P || r.data_through !== through || r.ori === "ILCPD0000") return;
+      if (!r.population || r.population < 40000) return;
+      if (/County|Parish|Borough/.test(r.city)) return;
+      if (V.yoy_change_pct == null || P.yoy_change_pct == null) return;
+      if (V.ttm_rate_per_100k < 30 || P.ttm_rate_per_100k < 400 || Math.abs(P.yoy_change_pct) > 50 || Math.abs(V.yoy_change_pct) > 100) return;
+      list.push(r);
+    });
+    var usV = list[0].offenses.violent_crime.us_ttm_rate_per_100k, usP = list[0].offenses.property_crime.us_ttm_rate_per_100k;
+    var labelCount = {};
+    list.forEach(function(r){ var l = r.city + ", " + r.state; labelCount[l] = (labelCount[l] || 0) + 1; });
+    var idUsed = {};
+    list.forEach(function(r){
+      var l = r.city + ", " + r.state;
+      r.label = labelCount[l] > 1 ? l + " (" + r.agency_name + ")" : l;
+      var id = slug(r.city) + "-" + r.state.toLowerCase();
+      if (idUsed[id]) id += "-" + r.ori.toLowerCase();
+      idUsed[id] = 1; r.id = id;
+      var i = 0.7 * r.offenses.violent_crime.ttm_rate_per_100k / usV + 0.3 * r.offenses.property_crime.ttm_rate_per_100k / usP;
+      r.score = Math.max(5, Math.min(98, Math.round(100 / (1 + i))));
+    });
+    list.sort(function(a,b){ return a.label < b.label ? -1 : 1; });
+    var byId = {}, byLabel = {};
+    list.forEach(function(r){ byId[r.id] = r; byLabel[r.label.toLowerCase()] = r; });
+    var m = through.split("-");
+    return {cities:list, byId:byId, byLabel:byLabel, usV:usV, usP:usP, through:through, throughLabel:MONTHS[m[0]] + " " + m[1], us:list[0].offenses};
+  }
+
+  function find(ctx, text){
+    var t = (text || "").trim().toLowerCase();
+    if (!t) return null;
+    if (ctx.byLabel[t]) return ctx.byLabel[t];
+    var hits = ctx.cities.filter(function(r){ return r.label.toLowerCase().indexOf(t) === 0; });
+    return hits.length === 1 ? hits[0] : null;
+  }
+
+  function nameOf(r){ return r.city + ", " + r.state; }
+  function phrase(a, b){
+    var d = (a - b) / b * 100;
+    if (Math.abs(d) < 5) return "about the same as";
+    return Math.round(Math.abs(d)) + "% " + (d > 0 ? "higher than" : "lower than");
+  }
+  function scoreCls(s){ return s >= 60 ? "good" : s >= 40 ? "mid" : "bad"; }
+
+  function facts(ctx){
+    return '<div class="qf-item"><div class="qf-label">Cities you can compare</div><div class="qf-value">' + ctx.cities.length + '</div></div>' +
+      '<div class="qf-item"><div class="qf-label">Data period</div><div class="qf-value">12 mo. to ' + esc(ctx.throughLabel.split(" ")[0].slice(0,3)) + ' ' + esc(ctx.throughLabel.split(" ")[1]) + '</div></div>' +
+      '<div class="qf-item"><div class="qf-label">U.S. violent rate</div><div class="qf-value">' + f1(ctx.usV) + '</div></div>' +
+      '<div class="qf-item"><div class="qf-label">U.S. property rate</div><div class="qf-value">' + f1(ctx.usP) + '</div></div>';
+  }
+
+  function card(r){
+    var o = r.offenses, g = grade(r.score), pg = PAGES[r.city + "|" + r.state];
+    var name = pg ? '<a href="/' + pg + '">' + esc(nameOf(r)) + '</a>' : esc(nameOf(r));
+    return '<div class="cmp-card"><div class="cmp-name">' + name + '</div><div class="cmp-pop">' + f0(r.population) + ' residents</div>' +
+      '<div class="cmp-score ' + scoreCls(r.score) + '">' + r.score + '</div><div class="cmp-grade">Safety score \u00b7 ' + g.letter + ' (' + g.name + ')</div></div>';
+  }
+
+  function bars(title, k, A, B, ctx){
+    var a = A.offenses[k].ttm_rate_per_100k, b = B.offenses[k].ttm_rate_per_100k, u = k === "violent_crime" ? ctx.usV : ctx.usP;
+    var max = Math.max(a, b, u) * 1.05;
+    function line(lbl, v, cls){ return '<div class="bar-row"><span class="bar-lbl">' + esc(lbl) + '</span><span class="bar-track"><span class="bar-fill ' + cls + '" style="width:' + (v / max * 100).toFixed(1) + '%"></span></span><span class="bar-n">' + f0(v) + '</span></div>'; }
+    return '<div class="bar-block"><div class="bar-title">' + title + '</div>' + line(nameOf(A), a, "a") + line(nameOf(B), b, "b") + line("U.S. average", u, "us") + '</div>';
+  }
+
+  function row(label, av, bv, opts){
+    opts = opts || {};
+    var ac = "", bc = "";
+    if (opts.lowWins && opts.an != null && opts.bn != null && Math.abs(opts.an - opts.bn) > 0.0001) { if (opts.an < opts.bn) ac = " win"; else bc = " win"; }
+    if (opts.highWins && opts.an != null && opts.bn != null && opts.an !== opts.bn) { if (opts.an > opts.bn) ac = " win"; else bc = " win"; }
+    return '<tr' + (opts.cls ? ' class="' + opts.cls + '"' : "") + '><td>' + label + '</td><td class="' + ac.trim() + '">' + av + '</td><td class="' + bc.trim() + '">' + bv + '</td></tr>';
+  }
+
+  function yoy(r, k){
+    var hide = HIDE[r.ori] || [];
+    if (hide.indexOf(k) >= 0) return "n/a*";
+    var v = r.offenses[k] && r.offenses[k].yoy_change_pct;
+    return v == null ? "n/a" : pct(v);
+  }
+
+  function render(A, B, ctx){
+    if (!A || !B) return '<p class="note">Pick two cities to compare.</p>';
+    if (A.id === B.id) return '<p class="note">Pick two different cities.</p>';
+    var oa = A.offenses, ob = B.offenses, va = oa.violent_crime, vb = ob.violent_crime, pa = oa.property_crime, pb = ob.property_crime;
+    var s = '<div class="cmp-cards">' + card(A) + card(B) + '</div>';
+    // plain-language summary
+    var sum = esc(nameOf(A)) + ' had a violent crime rate of ' + f0(va.ttm_rate_per_100k) + ' per 100,000 residents in the 12 months through ' + esc(ctx.throughLabel) + '. That is ' +
+      phrase(va.ttm_rate_per_100k, vb.ttm_rate_per_100k) + ' ' + esc(nameOf(B)) + ' (' + f0(vb.ttm_rate_per_100k) + '). Its property crime rate of ' + f0(pa.ttm_rate_per_100k) + ' is ' +
+      phrase(pa.ttm_rate_per_100k, pb.ttm_rate_per_100k) + ' ' + esc(nameOf(B)) + ' (' + f0(pb.ttm_rate_per_100k) + '). ';
+    if (Math.abs(A.score - B.score) <= 3) sum += 'The two cities have nearly the same safety score (' + A.score + ' and ' + B.score + ').';
+    else { var hi = A.score > B.score ? A : B, lo = hi === A ? B : A; sum += esc(nameOf(hi)) + ' has the higher safety score (' + hi.score + ' versus ' + lo.score + '), which on our measure means lower combined crime relative to the U.S. rates.'; }
+    s += '<p class="body cmp-sum">' + sum + '</p>';
+    s += bars("Violent crime per 100,000 residents", "violent_crime", A, B, ctx) + bars("Property crime per 100,000 residents", "property_crime", A, B, ctx);
+    // table
+    var t = '<div class="tbl-wrap"><table class="data cmp-table"><thead><tr><th>Measure</th><th>' + esc(nameOf(A)) + '</th><th>' + esc(nameOf(B)) + '</th></tr></thead><tbody>';
+    t += row("Population", f0(A.population), f0(B.population));
+    t += row("Violent crime per 100,000", f1(va.ttm_rate_per_100k), f1(vb.ttm_rate_per_100k), {lowWins:1, an:va.ttm_rate_per_100k, bn:vb.ttm_rate_per_100k, cls:"tot"});
+    t += row("Property crime per 100,000", f1(pa.ttm_rate_per_100k), f1(pb.ttm_rate_per_100k), {lowWins:1, an:pa.ttm_rate_per_100k, bn:pb.ttm_rate_per_100k, cls:"tot"});
+    t += row("Violent rate vs. U.S.", mult(va.ttm_rate_per_100k / ctx.usV), mult(vb.ttm_rate_per_100k / ctx.usV));
+    t += row("Property rate vs. U.S.", mult(pa.ttm_rate_per_100k / ctx.usP), mult(pb.ttm_rate_per_100k / ctx.usP));
+    t += row("Violent crimes reported", f0(va.ttm_count), f0(vb.ttm_count));
+    t += row("Property crimes reported", f0(pa.ttm_count), f0(pb.ttm_count));
+    t += row("Violent crime vs. prior 12 months", yoy(A, "violent_crime"), yoy(B, "violent_crime"));
+    t += row("Property crime vs. prior 12 months", yoy(A, "property_crime"), yoy(B, "property_crime"));
+    t += row("Safety score (0\u2013100, 50 = U.S. average)", A.score, B.score, {highWins:1, an:A.score, bn:B.score, cls:"tot"});
+    var both = DETAIL.every(function(d){ return oa[d[0]] && ob[d[0]]; });
+    if (both) {
+      DETAIL.forEach(function(d){
+        var x = oa[d[0]], y = ob[d[0]];
+        t += row(d[1] + " per 100,000", f1(x.ttm_rate_per_100k), f1(y.ttm_rate_per_100k), {lowWins:1, an:x.ttm_rate_per_100k, bn:y.ttm_rate_per_100k});
+      });
+    }
+    t += '</tbody></table></div>';
+    s += t;
+    s += '<p class="note">Rates are reported crimes per 100,000 residents for the 12 months through ' + esc(ctx.throughLabel) + '. Green marks the lower crime rate or higher score. ' +
+      (both ? 'Offense-level rows appear when both cities are among the largest, where we pull the full breakdown. Rape is left out of city comparisons because definitions and reporting differ too much between departments.' : 'Offense-by-offense rows (homicide, robbery and others) appear only when both cities are among the largest, where we pull the full breakdown.') + '</p>';
+    var notes = [];
+    [A, B].forEach(function(r){ if (NOTES[r.ori]) notes.push(NOTES[r.ori]); });
+    if (yoy(A,"violent_crime") === "n/a*" || yoy(B,"violent_crime") === "n/a*" || yoy(A,"property_crime") === "n/a*" || yoy(B,"property_crime") === "n/a*") notes.push("* Not shown, for the reason given above.");
+    if (A.population < 100000 || B.population < 100000) notes.push("Rates for smaller cities can swing more from year to year, because a handful of incidents moves the rate more.");
+    if (Math.max(A.population, B.population) / Math.min(A.population, B.population) > 5) notes.push("These two cities differ a lot in size, so differences in how the city limits are drawn can matter more than usual.");
+    if (notes.length) s += '<ul class="cmp-notes">' + notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>';
+    return s;
+  }
+
+  var api = {prepare:prepare, find:find, render:render, facts:facts, esc:esc, nameOf:nameOf};
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.CmpCore = api;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+
+(function(){
+  var core = window.CmpCore, ctx = null;
+  var elA = document.getElementById('cmp-a'), elB = document.getElementById('cmp-b');
+  var res = document.getElementById('cmp-result'), facts = document.getElementById('cmp-facts'), list = document.getElementById('cmp-list');
+  function update(sync){
+    if (!ctx) return;
+    var A = core.find(ctx, elA.value), B = core.find(ctx, elB.value);
+    if (!A || !B) { res.innerHTML = '<p class="note">Choose a city from the suggestions in each box.</p>'; return; }
+    res.innerHTML = core.render(A, B, ctx);
+    if (sync && A.id !== B.id && window.history && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + '?a=' + A.id + '&b=' + B.id); } catch (e) {}
+    }
+  }
+  function onType(el){ return function(){ if (ctx && ctx.byLabel[el.value.trim().toLowerCase()]) update(true); }; }
+  elA.addEventListener('input', onType(elA)); elB.addEventListener('input', onType(elB));
+  elA.addEventListener('change', function(){ update(true); }); elB.addEventListener('change', function(){ update(true); });
+  document.getElementById('cmp-swap').addEventListener('click', function(){ var t = elA.value; elA.value = elB.value; elB.value = t; update(true); });
+  [elA, elB].forEach(function(el){ el.addEventListener('focus', function(){ el.select(); }); });
+  fetch('/fbi-crime-data.json').then(function(r){ if (!r.ok) throw new Error('load'); return r.json(); }).then(function(data){
+    ctx = core.prepare(data);
+    var frag = document.createDocumentFragment();
+    ctx.cities.forEach(function(r){ var o = document.createElement('option'); o.value = r.label; frag.appendChild(o); });
+    list.appendChild(frag);
+    facts.innerHTML = core.facts(ctx);
+    var q = new URLSearchParams(location.search);
+    var A = ctx.byId[q.get('a')] || ctx.byId['houston-tx'] || ctx.cities[0];
+    var B = ctx.byId[q.get('b')] || ctx.byId['dallas-tx'] || ctx.cities[1];
+    elA.value = A.label; elB.value = B.label;
+    update(false);
+  }).catch(function(){
+    elA.disabled = true; elB.disabled = true;
+    res.insertAdjacentHTML('afterbegin', '<p class="note">The live comparison could not load. Reload the page to try again. The example below uses the most recent saved figures.</p>');
+  });
+})();
+
+</script>
+<script src="/hub-nav.js"></script>
+</body>
+</html>
