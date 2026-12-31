@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ZIP Code Crime &amp; Safety Lookup | Safety &amp; Crime</title>
-  <meta name="description" content="Look up FBI-reported crime rates and a safety score for major U.S. cities by ZIP code, plus Census population, home value and income. Areas without FBI city data are clearly labeled as estimates." />
+  <meta name="description" content="Look up FBI-reported crime rates and a safety score for major U.S. cities by ZIP code, plus Census population, home value and income. Areas without FBI city data show no crime figures." />
   <meta name="keywords" content="zip code safety, crime by zip code, neighborhood safety score, is my neighborhood safe, crime statistics by zip code" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/crime" />
@@ -140,11 +140,8 @@
               </div>
               <div class="expand-body" id="expand-violent">
                 <div class="expand-inner">
-                  <div class="expand-row"><span>Aggravated assault</span><span>~45%</span></div>
-                  <div class="expand-row"><span>Robbery</span><span>~28%</span></div>
-                  <div class="expand-row"><span>Rape / sexual assault</span><span>~16%</span></div>
-                  <div class="expand-row"><span>Murder / manslaughter</span><span>~11%</span></div>
-                  <div class="expand-note">Breakdown based on national FBI UCR averages.</div>
+                  <div class="expand-note">Search a ZIP code in a city with FBI data to see the breakdown by offense.</div>
+                </div>
                 </div>
               </div>
             </div>
@@ -162,11 +159,8 @@
               </div>
               <div class="expand-body" id="expand-property">
                 <div class="expand-inner">
-                  <div class="expand-row"><span>Larceny / theft</span><span>~60%</span></div>
-                  <div class="expand-row"><span>Burglary</span><span>~22%</span></div>
-                  <div class="expand-row"><span>Vehicle theft</span><span>~14%</span></div>
-                  <div class="expand-row"><span>Arson</span><span>~4%</span></div>
-                  <div class="expand-note">Breakdown based on national FBI UCR averages.</div>
+                  <div class="expand-note">Search a ZIP code in a city with FBI data to see the breakdown by offense.</div>
+                </div>
                 </div>
               </div>
             </div>
@@ -374,7 +368,7 @@
 
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">How is the Safety Score calculated? <span class="faq-arrow">›</span></button>
-            <div class="faq-a">For cities where we have FBI data, the Safety Score (0–100) is built from the city police department's reported violent and property crime rates over the last 12 months, compared with the U.S. rate for the same months. Violent crime counts for 70% and property crime for 30%. A city at the U.S. average scores about 50, and higher is safer. For areas without FBI city data, the score is a rough regional estimate and is labeled that way.</div>
+            <div class="faq-a">For cities where we have FBI data, the Safety Score (0–100) is built from the city police department's reported violent and property crime rates over the last 12 months, compared with the U.S. rate for the same months. Violent crime counts for 70% and property crime for 30%. A city at the U.S. average scores about 50, and higher is safer. For areas without FBI city data, we show no score.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">How current is the data? <span class="faq-arrow">›</span></button>
@@ -390,7 +384,7 @@
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">Which cities have real FBI data? <span class="faq-arrow">›</span></button>
-            <div class="faq-a">Cities with 40,000 or more residents whose police department reports complete data to the FBI. The 9 largest cities we cover in detail (Houston, New York City, Los Angeles, Phoenix, Philadelphia, San Antonio, San Diego, Dallas and San Jose) also get a breakdown by offense type. Smaller towns, unincorporated areas and departments with incomplete reporting show a clearly labeled regional estimate instead. We add cities over time.</div>
+            <div class="faq-a">Cities with 40,000 or more residents whose police department reports complete data to the FBI. The 9 largest cities we cover in detail (Houston, New York City, Los Angeles, Phoenix, Philadelphia, San Antonio, San Diego, Dallas and San Jose) also get a breakdown by offense type. Smaller towns, unincorporated areas and departments with incomplete reporting show no crime figures, score or trend, though the Census figures still appear. San Francisco, Oakland, Indianapolis and Chicago have their own city reports built from each police department's published data. We add cities over time.</div>
           </div>
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">Can I compare multiple ZIP codes? <span class="faq-arrow">›</span></button>
@@ -482,7 +476,7 @@
           <span>Search any U.S. ZIP code for safety scores, crime rates, home values, and more. Tap › on any card for details.</span>
         </div>
         <footer class="footer card" style="margin-top:8px;">
-          <div>Data: <b>FBI Crime Data Explorer</b> (city police departments) &amp; <b>U.S. Census</b> · Areas without FBI data show labeled estimates · For informational purposes only.</div>
+          <div>Data: <b>FBI Crime Data Explorer</b> (city police departments) &amp; <b>U.S. Census</b> · Areas without FBI data show no crime figures · For informational purposes only.</div>
           <div style="margin-top:8px;">
             <a href="/about.html" style="color:var(--green);font-size:12px;text-decoration:none;margin-right:12px;">About</a>
             <a href="/privacy.html" style="color:var(--green);font-size:12px;text-decoration:none;margin-right:12px;">Privacy Policy</a>
@@ -501,8 +495,8 @@
       Choosing where to live, work, or invest involves weighing many factors, and safety is consistently one of the most important
       considerations for individuals and families alike. SafetyAndCrime.com was built to make neighborhood safety research simple,
       fast, and accessible to everyone — no subscriptions, no paywalls, no complicated reports. Enter any U.S. ZIP code and get
-      a snapshot of the safety landscape in that area, with real FBI crime figures wherever we have them and a clearly labeled
-      estimate where we don't.
+      a snapshot of the safety landscape in that area, with real FBI crime figures wherever we have them and no invented numbers
+      where we don't.
     </p>
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
       Our crime figures come from the FBI's Crime Data Explorer, which collects offenses reported by thousands of law enforcement
@@ -523,7 +517,7 @@
     <p style="font-size:14px;line-height:1.8;color:#444;margin-bottom:16px;">
       Large cities usually score below 50 because dense urban areas report more crime per resident than the national average, which
       includes many small towns and suburbs. Because the score describes a whole city, ZIP codes in the same city share it. Where we
-      don't have FBI data for a city yet, the page shows a rough regional estimate and says so. See our
+      don't have FBI data for a city yet, the page shows no crime figures and says so. See our
       <a href="/methodology.html" style="color:var(--green);">methodology page</a> for the full details.
     </p>
 

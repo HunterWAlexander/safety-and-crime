@@ -349,6 +349,21 @@ function exploreLinks(city, state) {
 }
 const isEstimate = (s) => s?.crimeSource !== "fbi";
 
+// Cities where we publish the police department's own figures instead of an FBI-based score.
+const OWN_DATA_CITIES = new Set(["Chicago|IL","San Francisco|CA","Oakland|CA","Indianapolis|IN"]);
+
+// Real statewide FBI rates for the same window, taken from any loaded agency in that state.
+function stateRates(state) {
+  const st = String(state || "").toUpperCase();
+  for (const rec of Object.values(FBI_INDEX)) {
+    if (rec.state !== st) continue;
+    const v = rec.offenses?.violent_crime, p = rec.offenses?.property_crime;
+    if (v?.state_ttm_rate_per_100k && p?.state_ttm_rate_per_100k)
+      return { v: v.state_ttm_rate_per_100k, p: p.state_ttm_rate_per_100k, month: fbiMonthLabel(rec.data_through) };
+  }
+  return null;
+}
+
 // ── SAFETY GRADE ───────────────────────────────────────────────────────
 function getGrade(score) {
   if (score >= 90) return { letter: "A", label: "Excellent" };
@@ -512,7 +527,7 @@ function renderRecent() {
       <div onclick="searchZip('${z.zip}')">
         <div class="recent-zip">${z.zip}</div>
         <div class="recent-city">${z.city}, ${z.state}</div>
-        <div class="recent-score">${z.crimeSource === "fbi" ? "Score " + (z.safetyScore ?? "N/A") : "No score (est.)"}</div>
+        <div class="recent-score">${z.crimeSource === "fbi" ? "Score " + (z.safetyScore ?? "N/A") : "No FBI data"}</div>
         <div class="recent-risk">${z.crimeSource === "fbi" ? z.riskLevel : "Not rated"}</div>
       </div>
     </div>`;
@@ -560,7 +575,7 @@ function updateExpandDetails(safetyScore, riskLevel, scores) {
   if (risk) risk.textContent = fbi ? riskLevel : "Not rated";
   if (note) note.textContent = fbi
     ? `Score = 100 ÷ (1 + crime index). The index is 70% violent crime and 30% property crime, each compared with the U.S. rate for the same 12 months. A city at the U.S. average has an index of 1.0 and a score of 50. It describes the whole city, not this ZIP.`
-    : `We only give a safety score where we have FBI data for the city. This ZIP's crime figures are a rough regional estimate, so it is not rated.`;
+    : `We only give a safety score where we have FBI data for the city. There is none for this area, so it is not rated.`;
   if (bar) {
     bar.style.width = fbi ? safetyScore + "%" : "0%";
     bar.style.background = riskLevel==="Low Risk" ? "#16a34a" : riskLevel==="Medium Risk" ? "#d97706" : "#dc2626";
@@ -583,13 +598,19 @@ function renderCrimeDetails(scores) {
       notice.innerHTML = `<b>City-wide FBI data.</b> The FBI doesn't publish crime by ZIP code, so these figures cover the whole ${fbi.agencyName} jurisdiction (12 months through ${fbi.monthLabel}). Every ZIP in ${fbi.city} shows the same crime numbers. <a href="/methodology" style="color:inherit;font-weight:600;">How we calculate this</a>${exploreLinks(fbi.rec.city, fbi.rec.state)}`;
     } else {
       notice.style.background = "#fffbeb"; notice.style.borderColor = "#fde68a"; notice.style.color = "#78350f";
-      notice.innerHTML = `<b>Estimated crime figures.</b> We don't have FBI city data for this area yet, so the crime numbers below are rough regional estimates, not measurements for this ZIP. Population, home value and income are real Census data. No safety score is given for this ZIP. <a href="/blog/why-zip-crime-data-is-estimated" style="color:inherit;font-weight:600;">Why ZIP-level crime data is estimated</a>${exploreLinks(lastLoc?.city, lastLoc?.state)}`;
+      const own = OWN_DATA_CITIES.has(`${lastLoc?.city}|${String(lastLoc?.state || "").toUpperCase()}`);
+      const sr = stateRates(lastLoc?.state);
+      const sp = STATE_PAGES[String(lastLoc?.state || "").toUpperCase()];
+      const place = lastLoc?.city ? lastLoc.city : "this area";
+      const ownTxt = own ? ` For ${place} we publish the police department's own figures instead, with no FBI-based score (see the city report below).` : "";
+      const stateTxt = (sr && sp) ? ` For context, ${sp[0]}'s statewide FBI rate is ${sr.v.toLocaleString(undefined,{maximumFractionDigits:1})} violent and ${sr.p.toLocaleString(undefined,{maximumFractionDigits:1})} property crimes per 100,000 residents (12 months through ${sr.month}).` : "";
+      notice.innerHTML = `<b>No FBI crime data for this area.</b> We don't have FBI city data for ${place} yet, so we don't show crime figures, a safety score or a trend for this ZIP. Population, home value and income are real Census data.${ownTxt}${stateTxt} <a href="/blog/why-zip-crime-data-is-estimated" style="color:inherit;font-weight:600;">Why ZIP-level crime data is estimated</a>${exploreLinks(lastLoc?.city, lastLoc?.state)}`;
     }
   }
 
   // Sub labels
-  setText("statViolentSub",  fbi ? `per 100,000 people · U.S. ${fbi.usV}` : "per 100,000 people · estimated");
-  setText("statPropertySub", fbi ? `per 100,000 people · U.S. ${fbi.usP}` : "per 100,000 people · estimated");
+  setText("statViolentSub",  fbi ? `per 100,000 people · U.S. ${fbi.usV}` : "No FBI data for this area");
+  setText("statPropertySub", fbi ? `per 100,000 people · U.S. ${fbi.usP}` : "No FBI data for this area");
   setText("statYearSub",     fbi ? "Latest settled FBI month" : "No FBI data for this area");
 
   // Violent / property breakdown rows
@@ -610,12 +631,12 @@ function renderCrimeDetails(scores) {
     ? (hasBreakdown
         ? rows([["aggravated_assault","Aggravated assault"],["robbery","Robbery"],["rape","Rape"],["homicide","Homicide"]]) + note
         : totalOnly("violent_crime", "All violent crime", "Violent crime means homicide, rape, robbery and aggravated assault."))
-    : vInner.dataset.orig;
+    : `<div class="expand-note">We don't estimate crime for areas without FBI city data. Search a ZIP code in a covered city to see its breakdown by offense.</div>`;
   if (pInner) pInner.innerHTML = fbi
     ? (hasBreakdown
         ? rows([["larceny_theft","Larceny / theft"],["burglary","Burglary"],["motor_vehicle_theft","Vehicle theft"],["arson","Arson"]]) + note
         : totalOnly("property_crime", "All property crime", "Property crime means burglary, larceny-theft, vehicle theft and arson."))
-    : pInner.dataset.orig;
+    : `<div class="expand-note">We don't estimate crime for areas without FBI city data. Search a ZIP code in a covered city to see its breakdown by offense.</div>`;
 
   // Trend card details
   setText("ex-trendBasis", fbi ? (fbi.hideTrend ? "Under review" : "Violent + property offenses reported to the FBI") : "No data");
@@ -626,12 +647,12 @@ function renderCrimeDetails(scores) {
     : "We only show a crime trend where we have FBI city data.");
 
   // Data year card details
-  setText("ex-yearSource",   fbi ? "FBI Crime Data Explorer" : "Regional estimate");
+  setText("ex-yearSource",   fbi ? "FBI Crime Data Explorer" : "None for crime");
   setText("ex-yearCoverage", fbi ? fbi.agencyName : "No FBI city data yet");
-  setText("ex-yearMethod",   fbi ? "City rates vs. U.S. rates" : "Regional average");
+  setText("ex-yearMethod",   fbi ? "City rates vs. U.S. rates" : "Not applicable");
   setText("ex-yearNote", fbi
     ? "FBI data usually lags several months, so we stop four months before today to avoid partly-reported months."
-    : "These figures are estimates for the wider region. We're adding FBI city data for more cities over time.");
+    : "We show no crime figures where there is no FBI city data. We're adding FBI city data for more cities over time.");
 }
 
 // ── RENDER ─────────────────────────────────────────────────────────────
@@ -659,9 +680,10 @@ function renderResults(zip, location, scores) {
   if (gradeEl) {
     gradeEl.style.color = est ? "#6b7280" : safetyScore >= 70 ? "#16a34a" : safetyScore >= 40 ? "#d97706" : "#dc2626";
   }
-  if (elViolent)   elViolent.textContent   = violentCrime.toLocaleString();
-  if (elProperty)  elProperty.textContent  = propertyCrime.toLocaleString();
-  if (elYear)      elYear.textContent      = dataYear;
+  // No FBI city data: show no crime figures at all (we never invent them).
+  if (elViolent)   { elViolent.textContent  = est ? "—" : violentCrime.toLocaleString();  elViolent.style.color  = est ? "#6b7280" : ""; }
+  if (elProperty)  { elProperty.textContent = est ? "—" : propertyCrime.toLocaleString(); elProperty.style.color = est ? "#6b7280" : ""; }
+  if (elYear)      elYear.textContent      = est ? "—" : dataYear;
   if (elRisk)      elRisk.textContent      = est ? "Not rated" : riskLevel;
   if (resultsCount) resultsCount.textContent = "1";
 
@@ -773,7 +795,7 @@ function renderResults(zip, location, scores) {
   const footer = document.querySelector(".footer div");
   if (footer) footer.innerHTML = scores.crimeSource === "fbi"
     ? `Data: <b>FBI Crime Data Explorer</b> (${scores.fbi.agencyName}, through ${scores.fbi.monthLabel}) &amp; <b>U.S. Census</b> · City-wide figures, not ZIP-level · For informational purposes only.`
-    : `Data: <b>Regional estimate</b> (crime) &amp; <b>U.S. Census</b> (population, home value, income) · For informational purposes only.`;
+    : `Data: <b>No FBI crime data for this area</b> · <b>U.S. Census</b> (population, home value, income) · For informational purposes only.`;
 
   // Notice banner, sub labels and real FBI breakdown rows
   lastLoc = { city, state };
@@ -1249,13 +1271,13 @@ function renderCompareTable() {
   const rows = [
     ["Safety Score",    z => z.crimeSource === "fbi" ? `${z.safetyScore} ${getGrade(z.safetyScore).letter}` : "Not rated"],
     ["Risk Level",      z => z.crimeSource === "fbi" ? z.riskLevel : "Not rated"],
-    ["Violent Crime",   z => z.violentCrime?.toLocaleString() + " /100k"],
-    ["Property Crime",  z => z.propertyCrime?.toLocaleString() + " /100k"],
+    ["Violent Crime",   z => z.crimeSource === "fbi" ? z.violentCrime?.toLocaleString() + " /100k" : "—"],
+    ["Property Crime",  z => z.crimeSource === "fbi" ? z.propertyCrime?.toLocaleString() + " /100k" : "—"],
     ["Crime Trend",     z => z.trend],
     ["Population",      z => (z.population >= 1000 ? (z.population/1000).toFixed(1)+"K" : z.population)],
     ["Home Value",      z => formatHome(z.homeValue)],
-    ["Crime Data",      z => z.crimeSource === "fbi" ? "FBI (city-wide)" : "Estimate"],
-    ["Data Through",    z => z.dataYear],
+    ["Crime Data",      z => z.crimeSource === "fbi" ? "FBI (city-wide)" : "No FBI data"],
+    ["Data Through",    z => z.crimeSource === "fbi" ? z.dataYear : "—"],
   ];
 
   const headers = compareZips.map(z =>
