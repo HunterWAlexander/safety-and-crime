@@ -3,11 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About — Safety & Crime</title>
-  <meta name="description" content="About SafetyAndCrime.com — a free tool to look up safety scores and crime statistics for any U.S. ZIP code." />
+  <title>About Safety &amp; Crime — Who Runs This Site and Where the Data Comes From</title>
+  <meta name="description" content="Safety & Crime is an independent, free U.S. crime data site run by Hunter. Why it exists, where the numbers come from, what it can't tell you, and how to report an error." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/about" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Safety & Crime",
+    "url": "https://safetyandcrime.com/about",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Safety & Crime",
+      "url": "https://safetyandcrime.com",
+      "email": "contact@safetyandcrime.com",
+      "founder": { "@type": "Person", "name": "Hunter", "url": "https://safetyandcrime.com/about" }
+    }
+  }
+  </script>
+
   
   <style>
     .about-wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
@@ -36,65 +52,68 @@
     <div class="about-wrap">
       <a href="/crime.html" class="back-link">← Back to Safety &amp; Crime Lookup</a>
       <h1>About Safety &amp; Crime</h1>
-      <p class="tagline">Instant safety insights for any U.S. ZIP code — free, fast, and easy to understand.</p>
+      <p class="tagline">Free, plain-English crime data for U.S. cities and states, built from the FBI's own numbers.</p>
 
-      <h2>What We Do</h2>
-      <p>SafetyAndCrime.com is a free tool that lets anyone instantly look up safety scores, crime statistics, home values, population data, and more for any U.S. ZIP code. Whether you're thinking about moving to a new neighborhood, researching a city, or just curious about your area — we make it easy to get a quick safety overview in seconds.</p>
+      <p>Hi, I'm Hunter. I'm an independent U.S. builder and I run Safety &amp; Crime on my own. There's no company, newsroom or agency behind it.</p>
+
+      <h2>Why I Built This</h2>
+      <p>I started this project because I wanted one site that would show me relevant information when I was searching for a new place to move. The goal is to help other people doing the same thing, and anyone who is simply curious about the numbers for a city, a state, or the place they already live.</p>
+
+      <h2>My Background</h2>
+      <p>I'm not a statistician or a software developer by training. I'm a Marine Corps veteran, and I work in industrial inspection, where the job is to measure something against a standard and write down exactly what you found. I've tried to bring that habit to this site. I taught myself to build it, and I would rather show my work than ask you to trust me.</p>
 
       <div class="stat-highlight">
         <div class="stat-box">
-          <div class="num">40,000+</div>
-          <div class="lbl">U.S. ZIP codes covered</div>
+          <div class="num">1,243</div>
+          <div class="lbl">Police agencies in our FBI data</div>
         </div>
         <div class="stat-box">
-          <div class="num">8</div>
-          <div class="lbl">Data points per search</div>
+          <div class="num">51</div>
+          <div class="lbl">States and D.C. with a report</div>
         </div>
         <div class="stat-box">
           <div class="num">Free</div>
-          <div class="lbl">Always free to use</div>
+          <div class="lbl">No account, no paywall</div>
         </div>
       </div>
 
-      <h2>What You Get With Every Search</h2>
+      <h2>Where the Numbers Come From</h2>
+      <div class="data-source">
+        <strong>FBI Crime Data Explorer</strong> — City and state crime figures come from the FBI's Crime Data Explorer, using each police department's reports for the most recent 12 months with complete data. As of this writing that is the 12 months through August 2026. Rates are reported crimes per 100,000 residents, compared with the U.S. rate for the same period. The <a href="/methodology">methodology page</a> explains how the Safety Score is calculated and which cities are left out, and why.
+      </div>
+      <div class="data-source">
+        <strong>Police department data for four large cities</strong> — The FBI's file is incomplete or unusable for Chicago, San Francisco, Oakland and Indianapolis, so those pages use each department's own published data and say so. Those pages carry no Safety Score and no ranking, because the departments' definitions differ from the FBI's and the numbers wouldn't be a fair comparison.
+      </div>
+      <div class="data-source">
+        <strong>Census and location data</strong> — Population and home value come from the U.S. Census Bureau's American Community Survey (5-year estimates). City names and map coordinates come from Zippopotam.us, a free ZIP code lookup service.
+      </div>
+
+      <h2>What This Site Is Not</h2>
       <ul>
-        <li><strong>Safety Score</strong> — A 0–100 score for the city or police department covering the ZIP code, where 50 is the U.S. average and higher is safer</li>
-        <li><strong>Violent Crime Rate</strong> — Reported violent crimes per 100,000 residents, from FBI data for covered cities, with a breakdown by type for the largest</li>
-        <li><strong>Property Crime Rate</strong> — Reported property crimes per 100,000 residents, from FBI data for covered cities, with a breakdown by type for the largest</li>
-        <li><strong>Crime Trend</strong> — Whether reported crime rose or fell compared with the prior 12 months, for covered cities</li>
-        <li><strong>Population</strong> — Census population for the ZIP code and its area type</li>
-        <li><strong>Median Home Value</strong> — Census median home value and market classification</li>
-        <li><strong>Risk Level</strong> — Low, Medium, or High risk classification</li>
-        <li><strong>Interactive Map</strong> — Visual map showing the exact location with a color-coded risk marker</li>
+        <li><strong>It is not neighborhood-level data.</strong> The FBI doesn't publish crime by ZIP code. A ZIP search shows the figures for the city's police department as a whole, and where I have no data for an area, the tool shows no crime figures instead of an estimate.</li>
+        <li><strong>It is not a prediction or advice about where to live.</strong> Reported crime is one input among many, and only crimes reported to police are counted.</li>
+        <li><strong>It is not affiliated with the FBI or any police department.</strong></li>
       </ul>
+      <p>All data is provided for informational purposes only. See the <a href="/terms.html">Terms of Service</a> for details.</p>
 
-      <h2>Our Data</h2>
-      <div class="data-source">
-        <strong>FBI Crime Data Explorer</strong> — For ZIP codes in the cities we cover, crime figures come from the FBI's Crime Data Explorer, using each police department's reports for the latest 12 months with complete data, refreshed monthly. There is no official crime data by ZIP code, so every ZIP in a covered city shows the same city-wide figures, and the page says so. For ZIP codes outside covered cities we show no crime figures or score, only the Census data and the statewide FBI rate for context. See our <a href="/methodology.html">Data &amp; Methodology</a> page for how scores are calculated and which cities are covered.
-      </div>
-      <div class="data-source">
-        <strong>Location Data</strong> — City names, state information, and map coordinates are provided by Zippopotam.us, a free ZIP code lookup service.
-      </div>
-      <div class="data-source">
-        <strong>Home Value & Population</strong> — From the U.S. Census Bureau's American Community Survey (5-Year estimates) for each ZIP code. Where the Census has no record for a ZIP code, we show a regional estimate, labeled "Est."
-      </div>
-
-      <p>All data is provided for informational purposes only. See our <a href="/terms.html">Terms of Service</a> for full details.</p>
-
-      <h2>Rankings and Guides</h2>
-      <p>Beyond ZIP code lookups, we publish city and state pages built from the same FBI data, including <a href="/safest-cities">safest and least safe large cities</a> and <a href="/crime-by-state">crime rates by state</a>.</p>
+      <h2>What's Here</h2>
+      <ul>
+        <li><a href="/crime.html">ZIP code and city search</a> with a Safety Score, violent and property crime rates, and the 12-month trend where the data supports it</li>
+        <li><a href="/compare">City comparison tool</a> for side-by-side FBI data</li>
+        <li><a href="/safest-cities">Safest and least safe large cities</a> and <a href="/crime-by-state">crime rates by state</a></li>
+        <li>City and state reports, <a href="/blog/">guides and data reports</a>, and separate tools for weather, earthquakes, floods, wildfires, tsunamis, vehicle recalls and more</li>
+      </ul>
 
       <h2>Who It's For</h2>
       <ul>
-        <li>People thinking about moving to a new city or neighborhood</li>
+        <li>People thinking about moving to a new city</li>
         <li>Renters and homebuyers researching areas</li>
         <li>Real estate investors evaluating markets</li>
-        <li>Parents researching school districts and neighborhoods</li>
-        <li>Anyone curious about safety in a specific area</li>
+        <li>Anyone curious about safety in a specific city or state</li>
       </ul>
 
-      <h2>Contact Us</h2>
-      <p>Have a question, suggestion, or feedback? We'd love to hear from you.</p>
+      <h2>Corrections and Contact</h2>
+      <p>Crime data is messy and I will get things wrong. If you spot an error, or you work for a police department and something doesn't match your records, email me. I'll check it, fix it, and note the change on the page.</p>
       <p>📧 <a href="mailto:contact@safetyandcrime.com">contact@safetyandcrime.com</a></p>
 
       <h2>Legal</h2>
@@ -102,6 +121,7 @@
         <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
         <a href="/terms.html">Terms of Service</a>
       </p>
+      <p style="font-size:12px;color:var(--muted);">Last updated December 2026.</p>
     </div>
   </div>
 
