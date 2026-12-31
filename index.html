@@ -3,30 +3,46 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Safety & Crime — Free ZIP Code Tools: Crime, Demographics, Weather & More</title>
-  <meta name="description" content="Free ZIP code tools for researching any U.S. area: crime and safety scores, demographics, weather risk, earthquake risk, and more. No signup required." />
-  <meta name="keywords" content="zip code lookup, zip code tools, crime by zip code, demographics by zip code, neighborhood research tools" />
+  <title>Safety & Crime — U.S. Crime Rates by City and State, From FBI Data</title>
+  <meta name="description" content="Free crime data for U.S. cities and states, built from FBI reports. Look up a city, compare two cities, and see which states and large cities rank safest. No signup." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://safetyandcrime.com/" />
-  <meta property="og:title" content="Safety & Crime — Free ZIP Code Research Tools" />
-  <meta property="og:description" content="Crime, demographics, weather, and more — all by ZIP code, all free." />
+  <meta property="og:title" content="Safety & Crime — U.S. Crime Rates by City and State" />
+  <meta property="og:description" content="Free crime data for U.S. cities and states, built from FBI reports." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://safetyandcrime.com/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Safety & Crime — Free ZIP Code Research Tools" />
-  <meta name="twitter:description" content="Crime, demographics, weather, and more — all by ZIP code, all free." />
+  <meta name="twitter:title" content="Safety & Crime — U.S. Crime Rates by City and State" />
+  <meta name="twitter:description" content="Free crime data for U.S. cities and states, built from FBI reports." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Safety & Crime",
-    "description": "Free ZIP code research tools: crime and safety scores, demographics, weather risk, earthquake risk, and more.",
+    "description": "Free crime data for U.S. cities and states from FBI reports, plus city comparison, rankings and public-safety tools.",
     "url": "https://safetyandcrime.com/"
   }
   </script>
   <link rel="stylesheet" href="styles.css" />
   
   <link rel="stylesheet" href="/hub-grid.css" />
+  <style>
+    .hub-lead { display:block; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:20px 22px; margin:0 0 22px; text-decoration:none; color:inherit; }
+    .hub-lead:hover { box-shadow:0 6px 18px rgba(0,0,0,.08); }
+    .hub-lead-tag { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#15803d; margin-bottom:6px; }
+    .hub-lead-title { font-size:19px; font-weight:700; color:#111; line-height:1.35; margin-bottom:8px; }
+    .hub-lead-desc { font-size:14px; line-height:1.7; color:#374151; margin-bottom:8px; }
+    .hub-lead-cta { font-size:13px; font-weight:600; color:#16a34a; }
+    .hub-start { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 26px; }
+    .hub-start a { background:#fff; border:1px solid var(--border, rgba(0,0,0,.08)); border-radius:14px; padding:16px 18px; text-decoration:none; color:inherit; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+    .hub-start a:hover { box-shadow:0 6px 18px rgba(0,0,0,.1); }
+    .hub-start strong { display:block; font-size:15px; color:#16a34a; margin-bottom:4px; }
+    .hub-start span { font-size:13px; line-height:1.6; color:#4b5563; }
+    .hub-intro a { color:#16a34a; }
+    .hub-sec-title { font-size:16px; font-weight:700; margin:6px 0 12px; color:#111; }
+    .hub-explore h3 + .hub-explore-links { margin-bottom:18px; }
+    @media(max-width:700px){ .hub-start { grid-template-columns:1fr; } }
+  </style>
 <link rel="stylesheet" href="/hub-nav.css" /></head>
 <body>
 
@@ -35,27 +51,40 @@
   <main class="hub-main">
 
     <section class="hub-intro">
-      <h1>Free ZIP code research tools</h1>
+      <h1>U.S. crime data by city and state, from the FBI</h1>
       <p>
-        Safety &amp; Crime started as a single tool for checking crime statistics by ZIP code. It's grown into
-        a small platform of free, ZIP-based research tools — because the data that actually helps you understand
-        an area rarely comes from just one source. Crime trends mean more alongside population and home value
-        context. Weather risk and earthquake exposure matter just as much as crime when you're deciding where
-        to live, work, or invest.
+        Safety &amp; Crime turns the FBI's crime reports into plain-English pages for U.S. cities and states. Look up a
+        city, compare two cities side by side, or see how the largest cities and every state rank. Where the FBI has
+        no usable data for a place, we show no crime figures instead of an estimate, and we explain why on the
+        <a href="/methodology">methodology page</a>.
       </p>
       <p>
-        Pick a tool below, or use the search bar above to jump straight to crime and safety data for any
-        five-digit U.S. ZIP code. Every tool here is free, with no account required — and we're actively
-        building out more, so this list keeps growing.
+        I'm Hunter, an independent builder, and everything here is free with no account required. You can read
+        <a href="/about">more about who runs the site</a> and where the numbers come from.
       </p>
     </section>
+
+    <a href="/blog/what-the-fbi-data-shows-about-big-city-crime" class="hub-lead">
+      <div class="hub-lead-tag">Latest data report · FBI data through August 2026</div>
+      <div class="hub-lead-title">Violent crime fell in 218 of 297 large U.S. cities, and property crime fell in 270</div>
+      <div class="hub-lead-desc">The typical large city saw violent crime drop 6.5% and property crime drop 11.6% over the last 12 months, but about one city in four went the other way. What the numbers show, and what they can't tell you.</div>
+      <div class="hub-lead-cta">Read the report →</div>
+    </a>
+
+    <div class="hub-start">
+      <a href="/crime.html"><strong>Search a ZIP code or city</strong><span>FBI crime figures for the city that covers it, with Census data and a map.</span></a>
+      <a href="/compare"><strong>Compare two cities</strong><span>Violent and property crime, five-year trends and the U.S. rate, side by side.</span></a>
+      <a href="/safest-cities"><strong>See the rankings</strong><span>The safest and least safe large cities, with state rankings one click away.</span></a>
+    </div>
+
+    <h2 class="hub-sec-title">All tools</h2>
 
     <section class="hub-grid" id="hubGrid">
 
       <a href="/crime.html" class="hub-card">
         <div class="hub-card-icon">🚨</div>
         <div class="hub-card-title">ZIP Code Search</div>
-        <div class="hub-card-desc">Crime rates, safety scores, risk level, real Census demographics, and an interactive map for any U.S. ZIP code.</div>
+        <div class="hub-card-desc">Look up any ZIP code or city: FBI crime figures where we have them, Census population and home values, and an interactive map.</div>
       </a>
 
       <a href="/weather.html" class="hub-card">
@@ -109,7 +138,7 @@
       <a href="/compare" class="hub-card">
         <div class="hub-card-icon">⚖️</div>
         <div class="hub-card-title">Compare Cities</div>
-        <div class="hub-card-desc">Put two cities side by side: crime rates, five-year trends and how each compares with the U.S., from FBI data.</div>
+        <div class="hub-card-desc">Put two cities side by side: crime rates, five-year trends and how each compares with the U.S., from FBI data for 661 cities.</div>
       </a>
 
       <a href="/blog/" class="hub-card">
@@ -121,33 +150,86 @@
     </section>
 
     <section class="hub-explore">
-      <h3>Explore by city or state</h3>
+      <h3>City reports</h3>
       <div class="hub-explore-links">
         <a href="/houston">Houston</a>
         <a href="/new-york">New York</a>
         <a href="/los-angeles">Los Angeles</a>
         <a href="/chicago">Chicago</a>
+        <a href="/philadelphia">Philadelphia</a>
+        <a href="/phoenix">Phoenix</a>
+        <a href="/san-antonio">San Antonio</a>
+        <a href="/san-diego">San Diego</a>
+        <a href="/dallas">Dallas</a>
+        <a href="/san-jose">San Jose</a>
         <a href="/san-francisco">San Francisco</a>
         <a href="/oakland">Oakland</a>
         <a href="/indianapolis">Indianapolis</a>
-        <a href="/dallas">Dallas</a>
-        <a href="/phoenix">Phoenix</a>
-        <a href="/san-diego">San Diego</a>
-        <a href="/san-antonio">San Antonio</a>
-        <a href="/texas">Texas</a>
-        <a href="/california">California</a>
-        <a href="/florida">Florida</a>
-        <a href="/illinois">Illinois</a>
       </div>
-      <a href="/compare" class="hub-explore-cta">⚖️ Compare Two Cities Side by Side →</a>
-      <a href="/safest-cities" class="hub-explore-cta">🏆 Safest and Least Safe Large Cities →</a>
+      <p style="font-size:12.5px;color:#6b7280;line-height:1.6;margin:-4px 0 18px;">Chicago, San Francisco, Oakland and Indianapolis use each police department's own data, with no score or ranking. <a href="/methodology" style="color:#16a34a;">Why</a></p>
+      <h3>State reports</h3>
+      <div class="hub-explore-links">
+        <a href="/alabama">Alabama</a>
+        <a href="/alaska">Alaska</a>
+        <a href="/arizona">Arizona</a>
+        <a href="/arkansas">Arkansas</a>
+        <a href="/california">California</a>
+        <a href="/colorado">Colorado</a>
+        <a href="/connecticut">Connecticut</a>
+        <a href="/delaware">Delaware</a>
+        <a href="/washington-dc">District of Columbia</a>
+        <a href="/florida">Florida</a>
+        <a href="/georgia">Georgia</a>
+        <a href="/hawaii">Hawaii</a>
+        <a href="/idaho">Idaho</a>
+        <a href="/illinois">Illinois</a>
+        <a href="/indiana">Indiana</a>
+        <a href="/iowa">Iowa</a>
+        <a href="/kansas">Kansas</a>
+        <a href="/kentucky">Kentucky</a>
+        <a href="/louisiana">Louisiana</a>
+        <a href="/maine">Maine</a>
+        <a href="/maryland">Maryland</a>
+        <a href="/massachusetts">Massachusetts</a>
+        <a href="/michigan">Michigan</a>
+        <a href="/minnesota">Minnesota</a>
+        <a href="/mississippi">Mississippi</a>
+        <a href="/missouri">Missouri</a>
+        <a href="/montana">Montana</a>
+        <a href="/nebraska">Nebraska</a>
+        <a href="/nevada">Nevada</a>
+        <a href="/new-hampshire">New Hampshire</a>
+        <a href="/new-jersey">New Jersey</a>
+        <a href="/new-mexico">New Mexico</a>
+        <a href="/new-york-state">New York</a>
+        <a href="/north-carolina">North Carolina</a>
+        <a href="/north-dakota">North Dakota</a>
+        <a href="/ohio">Ohio</a>
+        <a href="/oklahoma">Oklahoma</a>
+        <a href="/oregon">Oregon</a>
+        <a href="/pennsylvania">Pennsylvania</a>
+        <a href="/rhode-island">Rhode Island</a>
+        <a href="/south-carolina">South Carolina</a>
+        <a href="/south-dakota">South Dakota</a>
+        <a href="/tennessee">Tennessee</a>
+        <a href="/texas">Texas</a>
+        <a href="/utah">Utah</a>
+        <a href="/vermont">Vermont</a>
+        <a href="/virginia">Virginia</a>
+        <a href="/washington">Washington</a>
+        <a href="/west-virginia">West Virginia</a>
+        <a href="/wisconsin">Wisconsin</a>
+        <a href="/wyoming">Wyoming</a>
+      </div>
+      <a href="/compare" class="hub-explore-cta">⚖️ Compare Two Cities Side by Side →</a><br>
+      <a href="/safest-cities" class="hub-explore-cta">🏆 Safest and Least Safe Large Cities →</a><br>
       <a href="/crime-by-state" class="hub-explore-cta">🗺️ Crime Rates by State, Ranked →</a>
     </section>
 
   </main>
 
   <footer class="hub-footer">
-    <div>Free ZIP code research tools. For informational purposes only.</div>
+    <div>Free U.S. crime data and public-safety tools. For informational purposes only.</div>
     <div style="margin-top:8px;">
       <a href="/about.html">About</a>
       <a href="/methodology.html">Data &amp; Methodology</a>
