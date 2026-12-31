@@ -72,7 +72,7 @@
         (summarized UCR/NIBRS data) and refresh them monthly. We use the most recent 12 months that have settled. Police
         departments report with a delay and the newest months are often partly filled in, so we stop four months before the
         current date and measure every city over the same window. Rates are per 100,000 residents, using the department's own
-        reported population, and each is compared with the U.S. rate for the same 12 months. Covered cities today: several hundred U.S. cities with 40,000 or more residents whose police departments report complete data (a city is left out if less than 95% of its population is covered by reporting or any month in the window is missing). The 9 largest cities in that list also show a breakdown by offense type. We also leave out any city whose numbers look implausible, such as a very low crime rate or a swing of more than 50% in a year, which usually means the department is partly reporting or switching reporting systems. Chicago's FBI figures are incomplete, so its <a href="/chicago">page</a> uses the Chicago Police Department's own published counts instead, with no safety score. The <a href="/safest-cities">city ranking</a> and <a href="/crime-by-state">state ranking</a> pages use the same data and score; the city ranking includes only cities of 100,000 or more with data through the same month, and the state ranking leaves out states whose totals are likely understated.
+        reported population, and each is compared with the U.S. rate for the same 12 months. Covered cities today: several hundred U.S. cities with 40,000 or more residents whose police departments report complete data (a city is left out if less than 95% of its population is covered by reporting or any month in the window is missing). The 9 largest cities in that list also show a breakdown by offense type. We also leave out any city whose numbers look implausible, such as a very low crime rate or a swing of more than 50% in a year, which usually means the department is partly reporting or switching reporting systems. Chicago's FBI figures are incomplete, so its <a href="/chicago">page</a> uses the Chicago Police Department's own published counts instead, with no safety score. You can look up any covered city in the <a href="/compare">comparison tool</a>. The <a href="/safest-cities">city ranking</a> and <a href="/crime-by-state">state ranking</a> pages use the same data and score; the city ranking includes only cities of 100,000 or more with data through the same month, and the state ranking leaves out states whose totals are likely understated.
       </p>
       <h3>Cities not yet listed</h3>
       <p>
@@ -97,6 +97,20 @@
         average, which includes many small towns and suburbs, most big cities score below 50. The year-over-year trend compares
         total reported violent and property offenses in the latest 12 months with the 12 months before.
       </p>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 4px;">
+        <thead><tr style="text-align:left;color:#6b7280;"><th style="padding:6px 8px;border-bottom:1px solid #e5e7eb;">Score</th><th style="padding:6px 8px;border-bottom:1px solid #e5e7eb;">Grade</th><th style="padding:6px 8px;border-bottom:1px solid #e5e7eb;">Label</th><th style="padding:6px 8px;border-bottom:1px solid #e5e7eb;">Risk level</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:5px 8px;">90–98</td><td>A</td><td>Excellent</td><td rowspan="3" style="vertical-align:top;">Low Risk (70 and above)</td></tr>
+          <tr><td style="padding:5px 8px;">80–89</td><td>A-</td><td>Very Good</td></tr>
+          <tr><td style="padding:5px 8px;">70–79</td><td>B+</td><td>Good</td></tr>
+          <tr><td style="padding:5px 8px;">60–69</td><td>B</td><td>Above Average</td><td rowspan="3" style="vertical-align:top;">Medium Risk (40–69)</td></tr>
+          <tr><td style="padding:5px 8px;">50–59</td><td>C+</td><td>Average</td></tr>
+          <tr><td style="padding:5px 8px;">40–49</td><td>C</td><td>Below Average</td></tr>
+          <tr><td style="padding:5px 8px;">30–39</td><td>D</td><td>Poor</td><td rowspan="2" style="vertical-align:top;">High Risk (below 40)</td></tr>
+          <tr><td style="padding:5px 8px;">Below 30</td><td>F</td><td>Very Poor</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:#6b7280;">Scores are rounded and kept between 5 and 98. A score describes reported crime in a whole city compared with the national rate. It is not a measure of any one neighborhood.</p>
       <h3>Everywhere else: no crime figures</h3>
       <p>
         For ZIP codes outside our covered cities we don't show crime rates, a safety score, a grade or a trend, because there is no
@@ -216,9 +230,11 @@
       <h2>Corrections &amp; Updates</h2>
       <p>
         Live data (weather, earthquakes, flood alerts, river gauges) refreshes on every search. Census figures update when
-        the Census Bureau publishes new ACS releases, typically annually. The FBI data file behind our tools is refreshed monthly. City and state pages are rebuilt from it
-        periodically and show the month their data runs through, and the regional fallback estimates are reviewed periodically. If you believe any figure on this site is wrong or misleading, we genuinely want to know —
-        reach out via the contact information on our <a href="/about">About page</a> and we'll investigate.
+        the Census Bureau publishes new ACS releases, typically annually. The FBI data file behind our tools is refreshed by an automated monthly job. City and state pages are rebuilt from it periodically and show the month their data runs through, and the regional fallback estimates are reviewed periodically. If you believe any figure on this site is wrong or misleading, we genuinely want to know —
+        email <a href="mailto:contact@safetyandcrime.com">contact@safetyandcrime.com</a> (more on the <a href="/about">About page</a>) and I'll investigate. When something is corrected, the change is noted on the page it affects.
+      </p>
+      <p style="font-size:13px;color:#6b7280;">
+        Last updated December 30, 2026. FBI crime data currently runs through August 2026.
       </p>
     </div>
 
