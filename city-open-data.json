@@ -1,0 +1,251 @@
+{
+ "san-francisco": {
+  "slug": "san-francisco",
+  "city": "San Francisco",
+  "state": "CA",
+  "police_dept": "San Francisco Police Department",
+  "source": "San Francisco Police Department incident reports (DataSF)",
+  "source_url": "https://data.sfgov.org/d/wg3w-h783",
+  "data_through": "08-2026",
+  "window": {
+   "from": "2025-09-01",
+   "to_exclusive": "2026-09-01"
+  },
+  "population": 873965,
+  "population_note": "2020 Census count",
+  "violent": {
+   "ttm_count": 3937,
+   "prior_ttm_count": 4606,
+   "yoy_change_pct": -14.5,
+   "ttm_rate_per_100k": 450.5
+  },
+  "property": {
+   "ttm_count": 27520,
+   "prior_ttm_count": 32368,
+   "yoy_change_pct": -15,
+   "ttm_rate_per_100k": 3148.9
+  },
+  "categories": {
+   "homicide": {
+    "ttm_count": 36,
+    "prior_ttm_count": 21,
+    "yoy_change_pct": 71.4,
+    "ttm_rate_per_100k": 4.1
+   },
+   "rape": {
+    "ttm_count": 18,
+    "prior_ttm_count": 36,
+    "yoy_change_pct": -50,
+    "ttm_rate_per_100k": 2.1
+   },
+   "robbery": {
+    "ttm_count": 1610,
+    "prior_ttm_count": 2015,
+    "yoy_change_pct": -20.1,
+    "ttm_rate_per_100k": 184.2
+   },
+   "aggravated_assault": {
+    "ttm_count": 2273,
+    "prior_ttm_count": 2534,
+    "yoy_change_pct": -10.3,
+    "ttm_rate_per_100k": 260.1
+   },
+   "burglary": {
+    "ttm_count": 3924,
+    "prior_ttm_count": 5169,
+    "yoy_change_pct": -24.1,
+    "ttm_rate_per_100k": 449
+   },
+   "larceny_theft": {
+    "ttm_count": 19788,
+    "prior_ttm_count": 21935,
+    "yoy_change_pct": -9.8,
+    "ttm_rate_per_100k": 2264.2
+   },
+   "motor_vehicle_theft": {
+    "ttm_count": 3509,
+    "prior_ttm_count": 4994,
+    "yoy_change_pct": -29.7,
+    "ttm_rate_per_100k": 401.5
+   },
+   "arson": {
+    "ttm_count": 299,
+    "prior_ttm_count": 270,
+    "yoy_change_pct": 10.7,
+    "ttm_rate_per_100k": 34.2
+   }
+  },
+  "notes": [
+   "Counts distinct incidents by category across all of an incident's reports. An incident with several offenses counts once in each category.",
+   "SFPD says this dataset is not its official count of crime. Rape counts look low next to the FBI's broader definition.",
+   "Aggravated assault only (simple assault excluded). Homicide excludes manslaughter."
+  ],
+  "pulled_at": "2026-12-31T00:36:57.172Z"
+ },
+ "oakland": {
+  "slug": "oakland",
+  "city": "Oakland",
+  "state": "CA",
+  "police_dept": "Oakland Police Department",
+  "source": "Oakland Police Department CrimeWatch data (City of Oakland open data)",
+  "source_url": "https://data.oaklandca.gov/Public-Safety/CrimeWatch-Data/ppgh-7dqv",
+  "data_through": "08-2026",
+  "window": {
+   "from": "2025-09-01",
+   "to_exclusive": "2026-09-01"
+  },
+  "population": 440646,
+  "population_note": "2020 Census count",
+  "violent": {
+   "ttm_count": 2451,
+   "prior_ttm_count": 3283,
+   "yoy_change_pct": -25.3,
+   "ttm_rate_per_100k": 556.2
+  },
+  "property": {
+   "ttm_count": 21747,
+   "prior_ttm_count": 24000,
+   "yoy_change_pct": -9.4,
+   "ttm_rate_per_100k": 4935.3
+  },
+  "categories": {
+   "homicide": {
+    "ttm_count": 47,
+    "prior_ttm_count": 53,
+    "yoy_change_pct": -11.3,
+    "ttm_rate_per_100k": 10.7
+   },
+   "rape": {
+    "ttm_count": 154,
+    "prior_ttm_count": 196,
+    "yoy_change_pct": -21.4,
+    "ttm_rate_per_100k": 34.9
+   },
+   "robbery": {
+    "ttm_count": 1201,
+    "prior_ttm_count": 1956,
+    "yoy_change_pct": -38.6,
+    "ttm_rate_per_100k": 272.6
+   },
+   "aggravated_assault": {
+    "ttm_count": 1049,
+    "prior_ttm_count": 1078,
+    "yoy_change_pct": -2.7,
+    "ttm_rate_per_100k": 238.1
+   },
+   "burglary": {
+    "ttm_count": 7942,
+    "prior_ttm_count": 9540,
+    "yoy_change_pct": -16.8,
+    "ttm_rate_per_100k": 1802.4
+   },
+   "larceny_theft": {
+    "ttm_count": 8167,
+    "prior_ttm_count": 8049,
+    "yoy_change_pct": 1.5,
+    "ttm_rate_per_100k": 1853.4
+   },
+   "motor_vehicle_theft": {
+    "ttm_count": 5513,
+    "prior_ttm_count": 6257,
+    "yoy_change_pct": -11.9,
+    "ttm_rate_per_100k": 1251.1
+   },
+   "arson": {
+    "ttm_count": 125,
+    "prior_ttm_count": 154,
+    "yoy_change_pct": -18.8,
+    "ttm_rate_per_100k": 28.4
+   }
+  },
+  "notes": [
+   "Oakland's data labels offenses with a broad crime type that does not always match the offense listed, so we classify each record from its offense description.",
+   "Counts are cases by offense. Shots-fired reports without an injured victim and domestic-violence battery are not counted as aggravated assault.",
+   "OPD describes its published crime data as unaudited, so treat the totals as approximate."
+  ],
+  "pulled_at": "2026-12-31T00:30:28.759Z"
+ },
+ "indianapolis": {
+  "slug": "indianapolis",
+  "city": "Indianapolis",
+  "state": "IN",
+  "police_dept": "Indianapolis Metropolitan Police Department",
+  "source": "Indianapolis Metropolitan Police Department public incident data",
+  "source_url": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/1",
+  "data_through": "08-2026",
+  "window": {
+   "from": "2025-09-01",
+   "to_exclusive": "2026-09-01"
+  },
+  "population": 887642,
+  "population_note": "2020 Census count",
+  "violent": {
+   "ttm_count": 5173,
+   "prior_ttm_count": 5841,
+   "yoy_change_pct": -11.4,
+   "ttm_rate_per_100k": 582.8
+  },
+  "property": {
+   "ttm_count": 23287,
+   "prior_ttm_count": 26468,
+   "yoy_change_pct": -12,
+   "ttm_rate_per_100k": 2623.5
+  },
+  "categories": {
+   "homicide": {
+    "ttm_count": 113,
+    "prior_ttm_count": 142,
+    "yoy_change_pct": -20.4,
+    "ttm_rate_per_100k": 12.7
+   },
+   "rape": {
+    "ttm_count": 0,
+    "prior_ttm_count": 0,
+    "yoy_change_pct": null,
+    "ttm_rate_per_100k": 0
+   },
+   "robbery": {
+    "ttm_count": 846,
+    "prior_ttm_count": 1170,
+    "yoy_change_pct": -27.7,
+    "ttm_rate_per_100k": 95.3
+   },
+   "aggravated_assault": {
+    "ttm_count": 4214,
+    "prior_ttm_count": 4529,
+    "yoy_change_pct": -7,
+    "ttm_rate_per_100k": 474.7
+   },
+   "burglary": {
+    "ttm_count": 2957,
+    "prior_ttm_count": 3662,
+    "yoy_change_pct": -19.3,
+    "ttm_rate_per_100k": 333.1
+   },
+   "larceny_theft": {
+    "ttm_count": 15924,
+    "prior_ttm_count": 17347,
+    "yoy_change_pct": -8.2,
+    "ttm_rate_per_100k": 1794
+   },
+   "motor_vehicle_theft": {
+    "ttm_count": 4242,
+    "prior_ttm_count": 5290,
+    "yoy_change_pct": -19.8,
+    "ttm_rate_per_100k": 477.9
+   },
+   "arson": {
+    "ttm_count": 164,
+    "prior_ttm_count": 169,
+    "yoy_change_pct": -3,
+    "ttm_rate_per_100k": 18.5
+   }
+  },
+  "notes": [
+   "Counts offenses by NIBRS class from IMPD's public incident layer, by date the offense occurred.",
+   "IMPD's public data leaves out rape and other sex offenses, so the violent crime total is understated compared with the FBI's definition.",
+   "Murder counts exclude justifiable and negligent homicide."
+  ],
+  "pulled_at": "2026-12-31T00:30:31.489Z"
+ }
+}

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Francisco Crime Rate and Safety (City Police Data) — Safety & Crime</title>
+  <meta name="description" content="San Francisco crime rates from the San Francisco Police Department&#x27;s own records for September 2025 through August 2026, with year-over-year change, rough comparison with the U.S., and local hazards." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safetyandcrime.com/san-francisco" />
+  <meta property="og:title" content="San Francisco Crime Rate and Safety (City Police Data) — Safety & Crime" />
+  <meta property="og:description" content="San Francisco crime rates from the San Francisco Police Department&#x27;s own records for September 2025 through August 2026, with year-over-year change, rough comparison with the U.S., and local hazards." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950673745643467" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is San Francisco safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Crime in San Francisco is higher compared with national FBI rates, as far as we can tell. The San Francisco Police Department's own data shows about 450 violent and 3,149 property crimes per 100,000 residents in the 12 months through August 2026. Conditions vary a lot by neighborhood, so look at the specific area, not only the citywide number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why doesn't San Francisco have a safety score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our safety score uses FBI data compared with national FBI rates. For San Francisco we use the city police department's own records, whose offense categories differ from the FBI's, so a score would not be comparable with other cities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do these San Francisco numbers come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the San Francisco Police Department's published records (DataSF), for September 2025 through August 2026, grouped by us into violent and property crime. See the notes on this page for what each category includes and leaves out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is crime in San Francisco going down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this data, violent crime fell about 14.5% and property crime fell about 15.0% compared with the prior 12 months. Treat any one-year change cautiously, since reporting changes can also move the numbers."
+      }
+    }
+  ]
+}
+</script>
+  <style>
+    .page-wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+    .page-wrap h1{font-size:26px;color:var(--green);margin-bottom:6px;}
+    .page-wrap .sub{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+    .zip-table{display:flex;flex-direction:column;gap:8px;margin:20px 0;}
+    .zip-row{display:grid;grid-template-columns:90px 1fr 100px 120px;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:transform .15s,box-shadow .15s;cursor:pointer;}
+    .zip-row:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);}
+    .zip-row.low{border-left:3px solid #16a34a;}
+    .zip-row.medium{border-left:3px solid #d97706;}
+    .zip-row.high{border-left:3px solid #dc2626;}
+    .zip-num{font-size:16px;font-weight:700;}
+    .zip-hood{font-size:13px;color:#555;}
+    .zip-score{font-size:16px;font-weight:700;}
+    .zip-grade{font-size:13px;font-weight:600;}
+    .zip-risk{font-size:12px;font-weight:600;text-align:right;}
+    .low-text{color:#16a34a;}.medium-text{color:#d97706;}.high-text{color:#dc2626;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--green);text-decoration:none;margin-bottom:24px;}
+    .back-link:hover{text-decoration:underline;}
+    .search-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:24px 0;text-align:center;}
+    .search-cta p{font-size:14px;color:#15803d;margin-bottom:12px;}
+    .search-cta a{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;}
+    .city-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}
+    .city-link{background:#f3f4f6;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .city-link:hover{background:#e5e7eb;}
+    .city-link.active{background:var(--green);color:#fff;border-color:var(--green);}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f3f4f6;font-size:12px;font-weight:700;color:#374151;flex-shrink:0;}
+    .rank-badge.gold{background:#fef3c7;color:#92400e;}
+    .rank-badge.silver{background:#f1f5f9;color:#475569;}
+    .rank-badge.bronze{background:#fef3c7;color:#92400e;}
+    @media(max-width:600px){.zip-row{grid-template-columns:70px 1fr;gap:6px;}.zip-score,.zip-risk{grid-column:span 1;}}
+
+    /* --- Priority 1 additions below --- */
+    .quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0;}
+    .qf-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;}
+    .qf-label{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .qf-value{font-size:15px;font-weight:700;color:#111827;}
+    .section-h2{font-size:19px;color:var(--green);margin:32px 0 12px;}
+    .region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0 8px;}
+    .region-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+    .region-card h4{font-size:14px;color:var(--green);margin-bottom:6px;}
+    .region-card p{font-size:13px;line-height:1.65;color:#444;}
+    .tool-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+    .tool-link{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--text);text-decoration:none;}
+    .tool-link:hover{background:#f3f4f6;}
+    .faq-item{border-bottom:1px solid var(--border);padding:14px 0;}
+    .faq-item:last-child{border-bottom:none;}
+    .faq-item summary{font-size:14px;font-weight:600;color:#1f2937;cursor:pointer;}
+    .faq-item p{font-size:13px;line-height:1.7;color:#444;margin-top:8px;}
+  </style>
+  <style>
+    .page-wrap p.body{font-size:14px;line-height:1.8;color:#444;margin-bottom:14px;}
+    .tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0;}
+    table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;}
+    table.data th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:10px 12px;border-bottom:1px solid var(--border);background:#f9fafb;}
+    table.data th:first-child,table.data td:first-child{text-align:left;}
+    table.data td{text-align:right;padding:9px 12px;border-bottom:1px solid #f1f5f9;color:#374151;}
+    table.data tr:last-child td{border-bottom:none;}
+    table.data tr.ref td{color:#6b7280;}
+    table.data td a{color:var(--green);text-decoration:none;font-weight:600;}
+    td.down{color:#16a34a;font-weight:600;} td.up{color:#dc2626;font-weight:600;}
+    .note{font-size:12px;color:#6b7280;line-height:1.6;margin:6px 2px 14px;}
+  </style>
+<link rel="stylesheet" href="/hub-nav.css" /></head>
+<body style="background:#f3f4f6;">
+  <div id="hub-header"></div>
+  <div style="padding-top:var(--topbar-h);">
+    <div class="page-wrap">
+      <a href="/crime" class="back-link">← Search any ZIP code</a>
+      <h1>San Francisco, CA — Crime Rate and Safety</h1>
+      <p class="sub">Crime numbers from the San Francisco Police Department's own published records: how San Francisco compares with the U.S. and whether crime is going up or down.</p>
+
+      <div style="margin-bottom:8px;">
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Cities</div>
+        <div class="city-links"><a href="/houston" class="city-link">Houston</a><a href="/new-york" class="city-link">New York</a><a href="/los-angeles" class="city-link">Los Angeles</a><a href="/chicago" class="city-link">Chicago</a><a href="/phoenix" class="city-link">Phoenix</a><a href="/philadelphia" class="city-link">Philadelphia</a><a href="/san-antonio" class="city-link">San Antonio</a><a href="/san-diego" class="city-link">San Diego</a><a href="/dallas" class="city-link">Dallas</a><a href="/san-jose" class="city-link">San Jose</a></div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">States</div>
+        <div class="city-links"><a href="/texas" class="city-link">Texas</a><a href="/california" class="city-link">California</a><a href="/florida" class="city-link">Florida</a><a href="/new-york-state" class="city-link">New York</a><a href="/pennsylvania" class="city-link">Pennsylvania</a><a href="/illinois" class="city-link">Illinois</a><a href="/ohio" class="city-link">Ohio</a><a href="/georgia" class="city-link">Georgia</a><a href="/north-carolina" class="city-link">North Carolina</a><a href="/michigan" class="city-link">Michigan</a></div>
+      </div>
+      <div class="quick-facts">
+        <div class="qf-item"><div class="qf-label">Violent crime</div><div class="qf-value ">450</div><div class="qf-sub">per 100,000 · U.S. 316.6</div></div>
+        <div class="qf-item"><div class="qf-label">Property crime</div><div class="qf-value ">3,149</div><div class="qf-sub">per 100,000 · U.S. 1,453</div></div>
+        <div class="qf-item"><div class="qf-label">Violent crime, year over year</div><div class="qf-value down">-14.5%</div><div class="qf-sub">vs. the prior 12 months</div></div>
+        <div class="qf-item"><div class="qf-label">Homicides</div><div class="qf-value ">36</div><div class="qf-sub">+71.4% vs. prior 12 months</div></div>
+      </div>
+      <div class="search-cta" style="text-align:left;background:#fffbeb;border-color:#fde68a;">
+        <p style="color:#92400e;margin-bottom:0;font-size:13px;line-height:1.7;"><b>About these numbers:</b> unlike our FBI-based city pages, this page uses the San Francisco Police Department's own published records, grouped into violent and property crime by us. The city's categories do not match the FBI's exactly, so we show no safety score or ranking and leave San Francisco out of the city comparison tool. <a href="/methodology" style="color:inherit;font-weight:600;">How we handle this</a></p>
+      </div>
+      <h2 class="section-h2">San Francisco's crime rate in plain terms</h2>
+      <p class="body">In the 12 months from September 2025 through August 2026, the San Francisco Police Department recorded about 3,937 violent crimes and 27,520 property crimes in its own published data. That is roughly 450 violent crimes and 3,149 property crimes per 100,000 residents, using the 2020 Census population of 873,965.</p>
+      <p class="body">Per resident, San Francisco's violent crime rate as counted here is about 1.4 times the U.S. rate of 316.6 per 100,000, and its property crime rate is about 2.2 times the U.S. rate of 1,453. The U.S. rates are the FBI national figures for the 12 months through August 2026, shown for rough context only, because the city's categories differ from the FBI's. San Francisco's rape counts look low next to the FBI's definition, so the violent total may be slightly understated.</p>
+      <p class="body">Compared with the previous 12 months, violent crime fell about 14.5% and property crime fell about 15.0%. Changes in how a department records incidents can move the numbers without a real change in crime. San Francisco's homicide count is small, so a change of a handful of cases moves the percentage a lot.</p>
+      <h2 class="section-h2">Every offense, compared with the U.S.</h2>
+      <div class="tbl-wrap"><table class="data">
+        <thead><tr><th>Offense</th><th>Reported (12 mo.)</th><th>Rate per 100,000</th><th>U.S. rate (FBI)</th><th>vs. prior year</th></tr></thead>
+        <tbody>
+<tr class="tot"><td>All violent crime (as counted here)</td><td>3,937</td><td>450.5</td><td>316.6</td><td class="down">-14.5%</td></tr>
+<tr class=""><td>Homicide</td><td>36</td><td>4.1</td><td>3.9</td><td class="up">+71.4%</td></tr>
+<tr class=""><td>Rape</td><td>18</td><td>2.1</td><td>—</td><td class="down">-50.0%</td></tr>
+<tr class=""><td>Robbery</td><td>1,610</td><td>184.2</td><td>44.4</td><td class="down">-20.1%</td></tr>
+<tr class=""><td>Aggravated assault</td><td>2,273</td><td>260.1</td><td>232.8</td><td class="down">-10.3%</td></tr>
+<tr class="tot"><td>All property crime (as counted here)</td><td>27,520</td><td>3,148.9</td><td>1,453</td><td class="down">-15.0%</td></tr>
+<tr class=""><td>Burglary</td><td>3,924</td><td>449.0</td><td>176.2</td><td class="down">-24.1%</td></tr>
+<tr class=""><td>Larceny / theft</td><td>19,788</td><td>2,264.2</td><td>1,096.7</td><td class="down">-9.8%</td></tr>
+<tr class=""><td>Motor vehicle theft</td><td>3,509</td><td>401.5</td><td>171.0</td><td class="down">-29.7%</td></tr>
+<tr class=""><td>Arson</td><td>299</td><td>34.2</td><td>8.8</td><td class="up">+10.7%</td></tr>
+</tbody></table></div>
+      <p class="note">Counts are offenses or incidents the San Francisco Police Department recorded between September 2025 and August 2026, versus the 12 months before. Rates use the 2020 Census population of 873,965. U.S. rates are the FBI national rates for the 12 months through August 2026, shown for rough context. Definitions differ, so do not read small gaps as meaningful.</p>
+      <h2 class="section-h2">Where these numbers come from, and their limits</h2>
+      <p class="body">Our safety score compares a city's FBI-reported crime with the national FBI rate for the same 12 months. For San Francisco we use the department's own published records instead, so the offense definitions are not the same as the FBI's, and a score built from them would not be comparable with the scores for other cities.</p>
+      <p class="body">What to keep in mind when reading this page:</p>
+<ul style="margin:0 0 14px 20px;"><li style="font-size:14px;line-height:1.7;color:#374151;margin-bottom:6px;">San Francisco&#x27;s dataset counts incident reports. The department says it is not its official count of crime.</li><li style="font-size:14px;line-height:1.7;color:#374151;margin-bottom:6px;">Rape counts look low next to the FBI&#x27;s broader definition, so the violent crime total may be understated.</li><li style="font-size:14px;line-height:1.7;color:#374151;margin-bottom:6px;">Aggravated assault only. Simple assault is not included, and homicide excludes manslaughter.</li></ul>
+      <p class="body">The data comes from <a href="https://data.sfgov.org/d/wg3w-h783" style="color:var(--green);" rel="noopener">DataSF</a>. The figures on this page are a snapshot of the city's data for the window shown above, and we update the page when we refresh our data. When the FBI's data for San Francisco becomes complete, we will move this page to the standard FBI-based format.</p>
+      <h2 class="section-h2">Where to find neighborhood-level detail</h2>
+      <p class="body">For incident-level detail, DataSF publishes the San Francisco Police Department's incident reports, updated daily, with locations mapped to nearby intersections. The department's own crime dashboards are another place to look.</p>
+      <h2 class="section-h2">About Safety Research in San Francisco</h2>
+      <p class="body">San Francisco is a compact city, and conditions differ a great deal between neighborhoods, so a citywide figure says little about any single block. The Bay Area also sits on active earthquake faults, so earthquake preparedness belongs on any safety checklist alongside crime.</p>
+      <h2 class="section-h2">Check Hazard Data for San Francisco</h2>
+      <div class="tool-links">
+        <a href="/flood?zip=94103" class="tool-link">🌊 San Francisco Flood Risk</a>
+        <a href="/weather?zip=94103" class="tool-link">🌦️ San Francisco Weather &amp; Alerts</a>
+        <a href="/calculator" class="tool-link">💵 Income Calculator</a>
+        <a href="/crime?zip=94103" class="tool-link">🔍 San Francisco ZIP Search</a>
+        <a href="/safest-cities" class="tool-link">🏆 Safest Cities</a>
+        <a href="/crime-by-state" class="tool-link">🗺️ Crime by State</a>
+      </div>
+      <h2 class="section-h2">Common Questions About Safety in San Francisco</h2>
+      <details class="faq-item">
+        <summary>Is San Francisco safe?</summary>
+        <p>Crime in San Francisco is higher compared with national FBI rates, as far as we can tell. The San Francisco Police Department&#x27;s own data shows about 450 violent and 3,149 property crimes per 100,000 residents in the 12 months through August 2026. Conditions vary a lot by neighborhood, so look at the specific area, not only the citywide number.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why doesn&#x27;t San Francisco have a safety score?</summary>
+        <p>Our safety score uses FBI data compared with national FBI rates. For San Francisco we use the city police department&#x27;s own records, whose offense categories differ from the FBI&#x27;s, so a score would not be comparable with other cities.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where do these San Francisco numbers come from?</summary>
+        <p>From the San Francisco Police Department&#x27;s published records (DataSF), for September 2025 through August 2026, grouped by us into violent and property crime. See the notes on this page for what each category includes and leaves out.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is crime in San Francisco going down?</summary>
+        <p>In this data, violent crime fell about 14.5% and property crime fell about 15.0% compared with the prior 12 months. Treat any one-year change cautiously, since reporting changes can also move the numbers.</p>
+      </details>
+
+      <div class="search-cta">
+        <p>Look up any U.S. ZIP code to see the safety report for its city or police department.</p>
+        <a href="/crime">Search any ZIP code →</a>
+      </div>
+      <footer style="margin-top:32px;font-size:12px;color:var(--muted);text-align:center;">
+        Data: <b>San Francisco Police Department published records (DataSF)</b>, September 2025 through August 2026 · Snapshot, updated periodically · For informational purposes only.<br>
+        <a href="/about" style="color:var(--green);margin-right:10px;">About</a> <a href="/methodology" style="color:var(--green);margin-right:10px;">Data &amp; Methodology</a>
+        <a href="/privacy" style="color:var(--green);margin-right:10px;">Privacy Policy</a>
+        <a href="/terms" style="color:var(--green);">Terms of Service</a>
+      </footer>
+    </div>
+  </div>
+<script src="/hub-nav.js"></script>
+</body>
+</html>
