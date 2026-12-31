@@ -97,6 +97,7 @@ async function geoResolveToZip(raw) {
 // `comingSoon: true` tabs render disabled with a "Soon" badge and no link.
 const HUB_TABS = [
   { label: "ZIP Code Search", icon: "🚨", href: "/crime.html",       match: ["crime.html", "index.html", ""] },
+  { label: "Compare Cities",  icon: "⚖️", href: "/compare",           match: ["compare", "compare.html"] },
   { label: "Weather",         icon: "🌦️", href: "/weather.html",      match: ["weather.html"] },
   { label: "Earthquake Risk", icon: "🌎", href: "/earthquake.html",   match: ["earthquake.html"] },
   { label: "Flood Risk",      icon: "🌊", href: "/flood.html",        match: ["flood.html"] },
