@@ -246,10 +246,12 @@
 /* Compare two cities using fbi-crime-data.json. Used in the browser and (for the static fallback) in Node. */
 (function (root) {
   var MONTHS = {"01":"January","02":"February","03":"March","04":"April","05":"May","06":"June","07":"July","08":"August","09":"September","10":"October","11":"November","12":"December"};
-  var PAGES = {"Houston|TX":"houston","Dallas|TX":"dallas","San Antonio|TX":"san-antonio","Phoenix|AZ":"phoenix","Philadelphia|PA":"philadelphia","San Diego|CA":"san-diego","Los Angeles|CA":"los-angeles","San Jose|CA":"san-jose","New York|NY":"new-york","Austin|TX":"austin","Fort Worth|TX":"fort-worth","Jacksonville|FL":"jacksonville","Columbus|OH":"columbus","Charlotte|NC":"charlotte","Seattle|WA":"seattle","Denver|CO":"denver","Nashville|TN":"nashville","Boston|MA":"boston","Detroit|MI":"detroit"};
+  var PAGES = {"Houston|TX":"houston","Dallas|TX":"dallas","San Antonio|TX":"san-antonio","Phoenix|AZ":"phoenix","Philadelphia|PA":"philadelphia","San Diego|CA":"san-diego","Los Angeles|CA":"los-angeles","San Jose|CA":"san-jose","New York|NY":"new-york","Austin|TX":"austin","Fort Worth|TX":"fort-worth","Jacksonville|FL":"jacksonville","Columbus|OH":"columbus","Charlotte|NC":"charlotte","Seattle|WA":"seattle","Denver|CO":"denver","Nashville|TN":"nashville","Boston|MA":"boston","Detroit|MI":"detroit","Las Vegas|NV":"las-vegas","Oklahoma City|OK":"oklahoma-city","El Paso|TX":"el-paso","Louisville|KY":"louisville","Portland|OR":"portland","Memphis|TN":"memphis","Baltimore|MD":"baltimore","Milwaukee|WI":"milwaukee","Albuquerque|NM":"albuquerque","Tucson|AZ":"tucson"};
   // Series we do not show a change for, because the FBI counts for that city are unreliable year to year.
-  var HIDE = {"CA0194200":["property_crime","larceny_theft","motor_vehicle_theft"],"NY0303000":["violent_crime"]};
+  var HIDE = {"TN0190100":["homicide"],"KY0568000":["homicide"],"CA0194200":["property_crime","larceny_theft","motor_vehicle_theft"],"NY0303000":["violent_crime"]};
   var NOTES = {
+    "TN0190100":"Nashville: no homicide change is shown, because the FBI homicide count does not match what the city reports.",
+    "KY0568000":"Louisville: no homicide change is shown, because the FBI homicide count does not match what the police department reports.",
     "CA0194200":"Los Angeles: no property-crime change is shown, because the FBI's property counts for 2024 are incomplete after the police department changed records systems.",
     "NY0303000":"New York City: no violent-crime change is shown, and its violent rate should be read with care, because the FBI's reported rape counts for the city are inconsistent from year to year."
   };
